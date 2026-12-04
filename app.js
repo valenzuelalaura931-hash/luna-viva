@@ -46604,6 +46604,139 @@ function removeAccents(str) {
     .trim();
 }
 
+// ============================================================================
+// UTILIDADES DE TONO / VARIANTE & SELECTOR MULTI-TONO
+// ============================================================================
+function parseToneFromProductName(name) {
+  if (!name || typeof name !== "string") return null;
+  const trimmed = name.trim();
+  const match = trimmed.match(/[-–—/]?\s*\btono\b\s*[:#]?\s*(.+)$/i);
+  if (!match) return null;
+  const baseName = trimmed.slice(0, match.index).replace(/[-–—/:]+$/, "").trim();
+  const tone = match[1].trim();
+  if (!baseName || !tone) return null;
+  return { baseName, tone };
+}
+
+function getProductDisplayName(p) {
+  if (!p) return "";
+  const base = (p.name || "").trim();
+  const tone = (p.tone || "").trim();
+  return tone ? `${base} — Tono ${tone}` : base;
+}
+
+function migrateProductTonesInPlace(productsList) {
+  if (!Array.isArray(productsList)) return 0;
+  let migrated = 0;
+  for (const p of productsList) {
+    if (!p || typeof p !== "object") continue;
+    const existingTone = (p.tone || "").toString().trim();
+    if (existingTone) {
+      p.tone = existingTone;
+      continue;
+    }
+    const parsed = parseToneFromProductName(p.name);
+    if (parsed) {
+      p.name = parsed.baseName;
+      p.tone = parsed.tone;
+      migrated++;
+    } else if (p.tone === undefined) {
+      p.tone = "";
+    }
+  }
+  return migrated;
+}
+
+let activeTonePickerKeyHandler = null;
+
+function closeTonePickerModal() {
+  const modal = document.getElementById("modal-tone-picker");
+  if (modal) modal.style.display = "none";
+  if (activeTonePickerKeyHandler) {
+    document.removeEventListener("keydown", activeTonePickerKeyHandler);
+    activeTonePickerKeyHandler = null;
+  }
+}
+
+function openTonePickerModal(matches, barcode, onSelect) {
+  const modal = document.getElementById("modal-tone-picker");
+  const titleEl = document.getElementById("tone-picker-title");
+  const subEl = document.getElementById("tone-picker-subtitle");
+  const listEl = document.getElementById("tone-picker-list");
+  if (!modal || !listEl) {
+    if (matches[0] && onSelect) onSelect(matches[0]);
+    return;
+  }
+
+  const first = matches[0];
+  if (titleEl) titleEl.textContent = `Selecciona el tono (${first.name})`;
+  if (subEl) subEl.textContent = `Código ${barcode} · ${matches.length} tonos registrados (clic o tecla 1–${Math.min(9, matches.length)})`;
+
+  listEl.innerHTML = matches.map((p, idx) => {
+    const stockClass = p.stock <= 0 ? "out" : (p.stock <= p.minStock ? "low" : "ok");
+    const stockText = p.stock <= 0 ? "Agotado (0)" : `${p.stock} unid.`;
+    const toneLabel = p.tone ? `Tono ${p.tone}` : p.name;
+    return `
+      <button type="button" class="tone-picker-option" data-idx="${idx}">
+        <div class="tone-picker-left">
+          <span class="tone-picker-key">${idx + 1}</span>
+          <div class="tone-picker-info">
+            <span class="tone-picker-name">${toneLabel}</span>
+            <span class="tone-picker-meta">${p.name} · ${p.brand}</span>
+          </div>
+        </div>
+        <div class="tone-picker-right">
+          <span class="tone-picker-price">${formatCOP(p.price)}</span>
+          <span class="badge-stock ${stockClass}">${stockText}</span>
+        </div>
+      </button>
+    `;
+  }).join("");
+
+  const selectIndex = (idx) => {
+    const chosen = matches[idx];
+    closeTonePickerModal();
+    if (chosen && typeof onSelect === "function") onSelect(chosen);
+  };
+
+  listEl.querySelectorAll(".tone-picker-option").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = parseInt(btn.getAttribute("data-idx"), 10);
+      selectIndex(idx);
+    });
+  });
+
+  const btnClose = document.getElementById("btn-close-tone-picker");
+  const btnCancel = document.getElementById("btn-cancel-tone-picker");
+  if (btnClose) btnClose.onclick = closeTonePickerModal;
+  if (btnCancel) btnCancel.onclick = closeTonePickerModal;
+  modal.onclick = (e) => {
+    if (e.target === modal) closeTonePickerModal();
+  };
+
+  if (activeTonePickerKeyHandler) {
+    document.removeEventListener("keydown", activeTonePickerKeyHandler);
+  }
+  activeTonePickerKeyHandler = (e) => {
+    if (modal.style.display === "none") return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeTonePickerModal();
+    } else if (/^[1-9]$/.test(e.key)) {
+      const idx = parseInt(e.key, 10) - 1;
+      if (idx >= 0 && idx < matches.length) {
+        e.preventDefault();
+        selectIndex(idx);
+      }
+    }
+  };
+  document.addEventListener("keydown", activeTonePickerKeyHandler);
+
+  modal.style.display = "flex";
+  if (window.lucide) lucide.createIcons();
+  setTimeout(() => listEl.querySelector(".tone-picker-option")?.focus(), 40);
+}
+
 function loadState() {
   const BACKUP_STAMP = "2026-11-12_LV_V6_CLEAN_ACCOUNTS";
   const currentStamp = localStorage.getItem("LV_DATA_STAMP");
@@ -46655,6 +46788,12 @@ function loadState() {
     state.kardex = INITIAL_KARDEX.map(k => ({ ...k }));
   }
 
+  // Migración automática segura de tonos ("... tono X" -> campo tone) sin perder stocks ni datos
+  const migratedTones = migrateProductTonesInPlace(state.products);
+  if (migratedTones > 0) {
+    console.log(`🌸 Migrados ${migratedTones} productos al campo Tono dedicado.`);
+  }
+
   saveProducts(false);
   saveKardex(false);
   loadAccountsState();
@@ -46677,6 +46816,7 @@ async function syncFromDiskIfAvailable() {
           diskProds.forEach(dp => {
             if (!map.has(dp.id)) { state.products.push(dp); map.set(dp.id, dp); chg = true; }
           });
+          if (migrateProductTonesInPlace(state.products) > 0) chg = true;
           if (chg) {
             saveProducts(false);
             populateBrandFilters();
@@ -46837,10 +46977,10 @@ function processScannedBarcode(rawBarcode) {
     feedbackEl.textContent = `Escaneado: ${barcode}`;
   }
 
-  // Buscar producto en la base de datos
-  const product = state.products.find(p => p.barcode === barcode || p.id === barcode);
+  // Buscar todos los productos con ese código (pueden existir varios tonos con el mismo código)
+  const matches = state.products.filter(p => p.barcode === barcode || p.id === barcode);
 
-  if (!product) {
+  if (matches.length === 0) {
     state.audio.playError();
     showToast(`Código no encontrado: ${barcode}`, "warning");
     if (feedbackEl) {
@@ -46856,12 +46996,27 @@ function processScannedBarcode(rawBarcode) {
     return;
   }
 
+  if (matches.length > 1) {
+    openTonePickerModal(matches, barcode, (chosen) => {
+      processScannedProduct(chosen);
+    });
+    return;
+  }
+
+  processScannedProduct(matches[0]);
+}
+
+function processScannedProduct(product) {
+  if (!product) return;
+  const feedbackEl = document.getElementById("scan-feedback");
+  const displayName = getProductDisplayName(product);
+
   // 1. Si estamos en la pestaña Cuentas & Salidas (POS)
   if (state.activeTab === "tab-pos-accounts") {
     addProductToActiveAccount(product, 1);
     if (feedbackEl) {
       feedbackEl.className = "feedback-badge success";
-      feedbackEl.textContent = `Agregado a la cuenta: ${product.name}`;
+      feedbackEl.textContent = `Agregado a la cuenta: ${displayName}`;
       setTimeout(() => {
         feedbackEl.className = "feedback-badge ready";
         feedbackEl.textContent = "Listo para escanear";
@@ -46884,7 +47039,7 @@ function processScannedBarcode(rawBarcode) {
     const salidaTarget = document.getElementById("scan-salida-target")?.value;
     if (salidaTarget === "cuenta") {
       addProductToActiveAccount(product, qty);
-      showToast(`✨ Agregado a la cuenta de ${getActiveAccount()?.customerName || 'Cliente'}: ${product.name} (x${qty})`, "success");
+      showToast(`✨ Agregado a la cuenta de ${getActiveAccount()?.customerName || 'Cliente'}: ${displayName} (x${qty})`, "success");
       saveProducts();
       renderScannedProductCard(product, state.activeMode, qty, prevStock, prevStock, reason);
       addRecentScan(product, state.activeMode, qty);
@@ -46893,7 +47048,7 @@ function processScannedBarcode(rawBarcode) {
 
     if (product.stock < qty) {
       state.audio.playError();
-      const proceed = confirm(`¡Atención Luna Viva!\n"${product.name}" solo tiene ${product.stock} unidades disponibles.\n¿Deseas registrar la salida de ${qty} de todas formas?`);
+      const proceed = confirm(`¡Atención Luna Viva!\n"${displayName}" solo tiene ${product.stock} unidades disponibles.\n¿Deseas registrar la salida de ${qty} de todas formas?`);
       if (!proceed) return;
     }
     newStock = Math.max(0, product.stock - qty);
@@ -46901,18 +47056,18 @@ function processScannedBarcode(rawBarcode) {
     product.updated_at = new Date().toISOString();
     recordKardexMovement("SALIDA", product, qty, prevStock, newStock, reason);
     state.audio.playSuccess();
-    showToast(`Salida registrada: -${qty} ${product.name} (Quedan: ${newStock})`, "success");
+    showToast(`Salida registrada: -${qty} ${displayName} (Quedan: ${newStock})`, "success");
   } else if (state.activeMode === "entrada") {
     newStock = product.stock + qty;
     product.stock = newStock;
     product.updated_at = new Date().toISOString();
     recordKardexMovement("ENTRADA", product, qty, prevStock, newStock, reason);
     state.audio.playSuccess();
-    showToast(`Entrada registrada: +${qty} ${product.name} (Total: ${newStock})`, "success");
+    showToast(`Entrada registrada: +${qty} ${displayName} (Total: ${newStock})`, "success");
   } else {
     // Modo Consulta
     state.audio.playSuccess();
-    showToast(`Consulta: ${product.name} - Stock: ${product.stock} | Precio: ${formatCOP(product.price)}`, "info");
+    showToast(`Consulta: ${displayName} - Stock: ${product.stock} | Precio: ${formatCOP(product.price)}`, "info");
   }
 
   if (state.activeMode === "salida" || state.activeMode === "entrada") {
@@ -46931,7 +47086,7 @@ function processScannedBarcode(rawBarcode) {
 
   if (feedbackEl) {
     feedbackEl.className = "feedback-badge success";
-    feedbackEl.textContent = `Éxito: ${product.name}`;
+    feedbackEl.textContent = `Éxito: ${displayName}`;
     setTimeout(() => {
       feedbackEl.className = "feedback-badge ready";
       feedbackEl.textContent = "Listo para escanear";
@@ -46948,7 +47103,7 @@ function recordKardexMovement(type, product, qty, prevStock, newStock, reason, n
     timestamp: new Date().toISOString(),
     type: type,
     productId: product.id,
-    productName: product.name,
+    productName: getProductDisplayName(product),
     barcode: product.barcode,
     quantity: qty,
     prevStock: prevStock,
@@ -47000,7 +47155,7 @@ function renderRecentScansList() {
       <div class="scan-item-main">
         <span class="scan-type-badge ${item.mode}">${item.mode}</span>
         <div>
-          <span class="scan-item-prod">${item.product.name}</span>
+          <span class="scan-item-prod">${getProductDisplayName(item.product)}</span>
           <span class="scan-item-meta"> · ${item.product.brand} · ${item.mode === 'consulta' ? 'Consulta' : (item.mode === 'salida' ? `-${item.qty}` : `+${item.qty}`)} unid.</span>
         </div>
       </div>
@@ -47033,7 +47188,7 @@ function renderScannedProductCard(product, mode, qty, prevStock, newStock, reaso
   document.getElementById("scanned-avatar").textContent = avatar;
   document.getElementById("scanned-brand").textContent = product.brand;
   document.getElementById("scanned-category").textContent = product.category;
-  document.getElementById("scanned-name").textContent = product.name;
+  document.getElementById("scanned-name").textContent = getProductDisplayName(product);
   document.getElementById("scanned-code").textContent = product.barcode;
   document.getElementById("scanned-price").textContent = formatCOP(product.price);
   document.getElementById("scanned-cost").textContent = formatCOP(product.cost);
@@ -47090,13 +47245,13 @@ function renderScannedProductCard(product, mode, qty, prevStock, newStock, reaso
   btnDec.onclick = () => {
     state.activeMode = "salida";
     updateModePills();
-    processScannedBarcode(product.barcode);
+    processScannedProduct(product);
   };
 
   btnInc.onclick = () => {
     state.activeMode = "entrada";
     updateModePills();
-    processScannedBarcode(product.barcode);
+    processScannedProduct(product);
   };
 
   btnEdit.onclick = () => {
@@ -47125,12 +47280,16 @@ function renderCatalogTable() {
   // Filtrado compuesto con bsqueda insensible a tildes y maysculas
   const filtered = state.products.filter(p => {
     const normName = removeAccents(p.name);
+    const normTone = removeAccents(p.tone || "");
     const normBarcode = removeAccents(p.barcode);
     const normBrand = removeAccents(p.brand);
     const normCat = removeAccents(p.category);
+    const normFull = `${normName} ${normTone} ${normBrand}`.trim();
 
     const matchesSearch = !normSearch ||
       normName.includes(normSearch) ||
+      normTone.includes(normSearch) ||
+      normFull.includes(normSearch) ||
       normBarcode.includes(normSearch) ||
       normBrand.includes(normSearch) ||
       normCat.includes(normSearch);
@@ -47157,7 +47316,7 @@ function renderCatalogTable() {
   // Render Tabla (Optimizado con paginación fluida)
   if (tbody) {
     if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:2rem; color:var(--text-muted);">No se encontraron productos que coincidan con la búsqueda.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:2rem; color:var(--text-muted);">No se encontraron productos que coincidan con la búsqueda.</td></tr>`;
     } else {
       const limit = window.catalogDisplayLimit || 80;
       const toDisplay = filtered.slice(0, limit);
@@ -47188,6 +47347,7 @@ function renderCatalogTable() {
                 <span class="prod-sub">${p.location || 'Boutique'}</span>
               </div>
             </td>
+            <td>${p.tone ? `<span class="badge-tone">${p.tone}</span>` : `<span style="color:var(--text-muted); font-size:0.78rem;">—</span>`}</td>
             <td><span class="badge-tag">${p.category}</span></td>
             <td><span class="badge-tag badge-brand">${p.brand}</span></td>
             <td>${formatCOP(p.cost)}</td>
@@ -47211,7 +47371,7 @@ function renderCatalogTable() {
       }).join("");
 
       if (filtered.length > limit) {
-        html += `<tr><td colspan="11" style="text-align:center; padding:1.25rem;"><button type="button" class="btn btn-outline-sm" onclick="window.catalogDisplayLimit = (window.catalogDisplayLimit || 80) + 80; renderCatalogTable();">Mostrando ${limit} de ${filtered.length} productos · Cargar más</button></td></tr>`;
+        html += `<tr><td colspan="13" style="text-align:center; padding:1.25rem;"><button type="button" class="btn btn-outline-sm" onclick="window.catalogDisplayLimit = (window.catalogDisplayLimit || 80) + 80; renderCatalogTable();">Mostrando ${limit} de ${filtered.length} productos · Cargar más</button></td></tr>`;
       }
       tbody.innerHTML = html;
     }
@@ -47228,7 +47388,10 @@ function renderCatalogTable() {
           <span class="barcode-badge-mono">${p.barcode}</span>
         </div>
         <h4 class="grid-card-name">${p.name}</h4>
-        <span class="badge-tag">${p.category}</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <span class="badge-tag">${p.category}</span>
+          ${p.tone ? `<span class="badge-tone">Tono ${p.tone}</span>` : ''}
+        </div>
         <div class="grid-card-pricing">
           <div>
             <div style="font-size:0.7rem; color:var(--text-muted);">VENTA</div>
@@ -47334,7 +47497,7 @@ window.quickAdjustStock = function (productId, delta) {
   renderKardexTable();
   updateBadgesAndKPIs();
   state.audio.playSuccess();
-  showToast(`${type === 'ENTRADA' ? '+1' : '-1'} en ${p.name}. Stock: ${newStock}`, "success");
+  showToast(`${type === 'ENTRADA' ? '+1' : '-1'} en ${getProductDisplayName(p)}. Stock: ${newStock}`, "success");
 };
 
 window.editProduct = function (productId) {
@@ -47345,14 +47508,14 @@ window.editProduct = function (productId) {
 window.deleteProduct = function (productId) {
   const p = state.products.find(item => item.id === productId);
   if (!p) return;
-  if (confirm(`¿Estás segura de eliminar "${p.name}" del catálogo de Luna Viva?\nEsta acción no se puede deshacer.`)) {
+  if (confirm(`¿Estás segura de eliminar "${getProductDisplayName(p)}" del catálogo de Luna Viva?\nEsta acción no se puede deshacer.`)) {
     deleteDirectFromSupabase("products", productId);
     state.products = state.products.filter(item => item.id !== productId);
     saveProducts();
     populateBrandFilters();
     updateBadgesAndKPIs();
     renderCatalogTable();
-    showToast(`Producto eliminado: ${p.name}`, "warning");
+    showToast(`Producto eliminado: ${getProductDisplayName(p)}`, "warning");
   }
 };
 
@@ -47444,7 +47607,7 @@ function initBarcodeGeneratorTab() {
   // Llenar selector de productos conservando selección si es posible
   const currentVal = select.value;
   select.innerHTML = state.products.map(p => `
-      <option value="${p.id}">${p.brand} - ${p.name} (${p.barcode})</option>
+      <option value="${p.id}">${p.brand} - ${getProductDisplayName(p)} (${p.barcode})</option>
     `).join("");
   if (currentVal && state.products.some(p => p.id === currentVal)) {
     select.value = currentVal;
@@ -47503,7 +47666,7 @@ function updateStickerPreview() {
   const showBrand = document.getElementById("label-show-brand")?.checked ?? true;
 
   document.getElementById("preview-brand-tag").textContent = showBrand ? p.brand : "";
-  document.getElementById("preview-product-name").textContent = p.name;
+  document.getElementById("preview-product-name").textContent = getProductDisplayName(p);
   document.getElementById("preview-category-text").textContent = p.category;
   document.getElementById("preview-price-text").textContent = showPrice ? formatCOP(p.price) : "";
 
@@ -47544,7 +47707,7 @@ function renderPrintSheet() {
         <span class="sticker-brand-name">LUNA VIVA</span>
         <span class="sticker-brand-tag">${p.brand}</span>
       </div>
-      <div class="sticker-product-name">${p.name}</div>
+      <div class="sticker-product-name">${getProductDisplayName(p)}</div>
       <svg id="batch-barcode-${idx}"></svg>
       <div class="sticker-footer">
         <span class="sticker-cat">${p.category}</span>
@@ -48303,6 +48466,7 @@ function initProductModal() {
     const id = document.getElementById("prod-id").value;
     let barcode = document.getElementById("prod-barcode").value.trim();
     const name = document.getElementById("prod-name").value.trim();
+    const tone = (document.getElementById("prod-tone")?.value || "").trim();
     const category = document.getElementById("prod-category").value;
     const brand = document.getElementById("prod-brand").value.trim();
     const cost = parseFloat(costInput.value) || 0;
@@ -48323,11 +48487,19 @@ function initProductModal() {
       barcode = `770${randomSuffix}`;
     }
 
-    // Validar código duplicado con otro producto
-    const existing = state.products.find(p => p.barcode === barcode && p.id !== id);
-    if (existing) {
-      alert(`El código de barras "${barcode}" ya pertenece a otro producto: ${existing.name}`);
-      return;
+    // Validar código duplicado: se permite el MISMO código si el tono es diferente
+    const sameBarcodeList = state.products.filter(p => p.barcode === barcode && p.id !== id);
+    if (sameBarcodeList.length > 0) {
+      const normTone = removeAccents(tone);
+      const exactConflict = sameBarcodeList.find(p => removeAccents(p.tone || "") === normTone);
+      if (exactConflict) {
+        if (!normTone) {
+          alert(`El código de barras "${barcode}" ya pertenece a "${getProductDisplayName(exactConflict)}".\n\nSi es otro tono del mismo producto, escribe el tono en la casilla "Tono / Variante" para poder usar el mismo código.`);
+        } else {
+          alert(`El código de barras "${barcode}" ya está registrado para "${exactConflict.name}" con el mismo tono (${exactConflict.tone}).\nIngresa un tono diferente para guardar esta variante.`);
+        }
+        return;
+      }
     }
 
     if (id) {
@@ -48369,6 +48541,7 @@ function initProductModal() {
           ...prevProduct,
           barcode,
           name,
+          tone,
           category,
           brand,
           cost,
@@ -48378,7 +48551,7 @@ function initProductModal() {
           location,
           notes: preservedNotes
         };
-        showToast(`Producto actualizado: ${name}`, "success");
+        showToast(`Producto actualizado: ${getProductDisplayName(state.products[idx])}`, "success");
         saveProducts(true, state.products[idx]);
       }
     } else {
@@ -48397,6 +48570,7 @@ function initProductModal() {
         id: `LV-${nextIdNum}`,
         barcode,
         name,
+        tone,
         category,
         brand: brand || "Luna Viva",
         cost,
@@ -48408,7 +48582,7 @@ function initProductModal() {
       };
       state.products.unshift(newProduct);
       recordKardexMovement("ENTRADA", newProduct, stock, 0, stock, "Inventario Inicial", "Alta de nuevo producto en catálogo");
-      showToast(`✨ Nuevo producto guardado con éxito: ${name}`, "success");
+      showToast(`✨ Nuevo producto guardado con éxito: ${getProductDisplayName(newProduct)}`, "success");
       saveProducts(true, newProduct);
     }
     populateBrandFilters();
@@ -48451,7 +48625,7 @@ function openProductModal(product = null) {
   }
 
   if (product) {
-    title.textContent = `Editar Producto: ${product.name}`;
+    title.textContent = `Editar Producto: ${getProductDisplayName(product)}`;
     document.getElementById("prod-id").value = product.id;
     const prodPhoto = getProductImage(product.id);
     const formPhotoPreview = document.getElementById("prod-photo-preview");
@@ -48460,6 +48634,8 @@ function openProductModal(product = null) {
     if (formPhotoUrl) formPhotoUrl.value = hasRealPhoto(product.id) ? prodPhoto : "";
     document.getElementById("prod-barcode").value = product.barcode;
     document.getElementById("prod-name").value = product.name;
+    const toneEl = document.getElementById("prod-tone");
+    if (toneEl) toneEl.value = product.tone || "";
     document.getElementById("prod-category").value = product.category;
     document.getElementById("prod-brand").value = product.brand;
     document.getElementById("prod-cost").value = product.cost;
@@ -48483,6 +48659,8 @@ function openProductModal(product = null) {
     const formPhotoUrl = document.getElementById("prod-image-url");
     if (formPhotoUrl) formPhotoUrl.value = "";
     document.getElementById("prod-id").value = "";
+    const toneEl = document.getElementById("prod-tone");
+    if (toneEl) toneEl.value = "";
     document.getElementById("prod-stock").value = "5";
     document.getElementById("prod-min-stock").value = "2";
     // Generar automáticamente código único EAN listo para usar
@@ -48627,7 +48805,12 @@ function initImportExportModule() {
 
       // Mapear campos
       const barcode = rowObj["codigo_barras"] || rowObj["codigo"] || rowObj["barcode"] || `770${Math.floor(100000000 + Math.random() * 900000000)}`;
-      const name = rowObj["nombre"] || rowObj["producto"] || rowObj["name"] || "Producto Sin Nombre";
+      let name = rowObj["nombre"] || rowObj["producto"] || rowObj["name"] || "Producto Sin Nombre";
+      let tone = (rowObj["tono"] || rowObj["tone"] || rowObj["variante"] || "").trim();
+      if (!tone) {
+        const parsed = parseToneFromProductName(name);
+        if (parsed) { name = parsed.baseName; tone = parsed.tone; }
+      }
       const category = rowObj["categoria"] || rowObj["category"] || "Maquillaje";
       const brand = rowObj["marca"] || rowObj["brand"] || "Trendy";
       const cost = parseFloat(rowObj["precio_costo"] || rowObj["costo"] || 0);
@@ -48639,6 +48822,7 @@ function initImportExportModule() {
         id: "LV-" + (state.products.length + parsedImportRows.length + 1001),
         barcode,
         name,
+        tone,
         category,
         brand,
         cost,
@@ -48674,9 +48858,11 @@ function initImportExportModule() {
 
     let addedCount = 0;
     parsedImportRows.forEach(importedProd => {
-      const existingIdx = state.products.findIndex(p => p.barcode === importedProd.barcode);
+      const existingIdx = state.products.findIndex(
+        p => p.barcode === importedProd.barcode && removeAccents(p.tone || "") === removeAccents(importedProd.tone || "")
+      );
       if (existingIdx !== -1) {
-        state.products[existingIdx] = { ...state.products[existingIdx], ...importedProd };
+        state.products[existingIdx] = { ...state.products[existingIdx], ...importedProd, id: state.products[existingIdx].id };
       } else {
         state.products.push(importedProd);
         addedCount++;
@@ -48693,10 +48879,10 @@ function initImportExportModule() {
 
   // Exportar Catálogo Completo a Excel CSV
   document.getElementById("btn-export-csv")?.addEventListener("click", () => {
-    let csv = "\uFEFFcodigo_barras,nombre,categoria,marca,precio_costo,precio_venta,margen_pct,stock_actual,stock_minimo,ubicacion\n";
+    let csv = "\uFEFFcodigo_barras,nombre,tono,categoria,marca,precio_costo,precio_venta,margen_pct,stock_actual,stock_minimo,ubicacion\n";
     state.products.forEach(p => {
       const margin = p.price > 0 ? Math.round(((p.price - p.cost) / p.price) * 100) : 0;
-      csv += `"${p.barcode}","${p.name}","${p.category}","${p.brand}",${p.cost},${p.price},${margin}%,${p.stock},${p.minStock},"${p.location || ''}"\n`;
+      csv += `"${p.barcode}","${p.name}","${p.tone || ''}","${p.category}","${p.brand}",${p.cost},${p.price},${margin}%,${p.stock},${p.minStock},"${p.location || ''}"\n`;
     });
 
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -49032,9 +49218,10 @@ function addProductToActiveAccount(product, qty = 1) {
   const existing = account.items.find(item => item.productId === product.id);
 
   const currentInAccount = existing ? existing.quantity : 0;
+  const displayName = getProductDisplayName(product);
   if (currentInAccount + qty > product.stock) {
     state.audio.playError();
-    const proceed = confirm(`¡Atención Luna Viva!\n"${product.name}" solo tiene ${product.stock} unidades disponibles en inventario.\nActualmente hay ${currentInAccount} en esta cuenta.\n¿Deseas agregar ${qty} más de todas formas?`);
+    const proceed = confirm(`¡Atención Luna Viva!\n"${displayName}" solo tiene ${product.stock} unidades disponibles en inventario.\nActualmente hay ${currentInAccount} en esta cuenta.\n¿Deseas agregar ${qty} más de todas formas?`);
     if (!proceed) return;
   }
 
@@ -49044,6 +49231,7 @@ function addProductToActiveAccount(product, qty = 1) {
     account.items.push({
       productId: product.id,
       name: product.name,
+      tone: product.tone || "",
       brand: product.brand,
       category: product.category,
       barcode: product.barcode,
@@ -49057,7 +49245,7 @@ function addProductToActiveAccount(product, qty = 1) {
   state.audio.playSuccess();
   saveAccountsState();
   renderPOS();
-  showToast(`+${qty} ${product.name} en cuenta de ${account.customerName}`, "success");
+  showToast(`+${qty} ${displayName} en cuenta de ${account.customerName}`, "success");
 }
 
 window.addProductToActiveAccountById = function (productId, qty = 1) {
@@ -49215,7 +49403,7 @@ function renderActiveAccountItems() {
           <div class="cart-item-prod">
             <div class="cart-item-avatar">💄</div>
             <div class="cart-item-details">
-              <span class="cart-item-name">${item.name}</span>
+              <span class="cart-item-name">${item.name}${item.tone ? `<span class="badge-tone-sm">Tono ${item.tone}</span>` : ''}</span>
               <div class="cart-item-submeta">
                 <span class="cart-brand-tag">${item.brand}</span>
                 <span>Cód: ${item.barcode}</span>
@@ -49315,21 +49503,36 @@ function initPOSSearchAndBarcode() {
       return;
     }
 
-    // Buscar por código exacto o coincidencia de texto
-    const exactBarcode = state.products.find(p => p.barcode === q || p.id.toLowerCase() === q);
-    if (exactBarcode && input.dataset.scanned === "true") {
-      addProductToActiveAccount(exactBarcode, 1);
+    // Buscar por código exacto o coincidencia de texto (soporta múltiples tonos con el mismo código)
+    const exactBarcodeMatches = state.products.filter(p => p.barcode === q || p.id.toLowerCase() === q);
+    if (exactBarcodeMatches.length > 0 && input.dataset.scanned === "true") {
       input.value = "";
       dropdown.style.display = "none";
+      if (exactBarcodeMatches.length === 1) {
+        addProductToActiveAccount(exactBarcodeMatches[0], 1);
+      } else {
+        openTonePickerModal(exactBarcodeMatches, q, (chosen) => {
+          addProductToActiveAccount(chosen, 1);
+          input.focus();
+        });
+      }
       return;
     }
 
-    const matches = state.products.filter(p =>
-      p.name.toLowerCase().includes(q) ||
-      p.brand.toLowerCase().includes(q) ||
-      p.barcode.includes(q) ||
-      p.category.toLowerCase().includes(q)
-    ).slice(0, 7);
+    const normQ = removeAccents(q);
+    const matches = state.products.filter(p => {
+      const nName = removeAccents(p.name);
+      const nTone = removeAccents(p.tone || "");
+      const nBrand = removeAccents(p.brand);
+      const nCat = removeAccents(p.category);
+      const nFull = `${nName} ${nTone} ${nBrand}`;
+      return nName.includes(normQ) ||
+        nTone.includes(normQ) ||
+        nFull.includes(normQ) ||
+        nBrand.includes(normQ) ||
+        p.barcode.includes(q) ||
+        nCat.includes(normQ);
+    }).slice(0, 10);
 
     if (matches.length === 0) {
       dropdown.innerHTML = `<div style="padding:0.75rem 1rem; color:var(--text-muted); font-size:0.84rem;">No se encontraron productos para "${q}". Presiona Enter para registrarlo si es un código nuevo.</div>`;
@@ -49346,7 +49549,7 @@ function initPOSSearchAndBarcode() {
       return `
         <div class="pos-search-item ${idx === 0 ? 'highlighted' : ''}" data-product-id="${p.id}">
           <div class="search-item-info">
-            <span class="search-item-title">${p.name}</span>
+            <span class="search-item-title">${p.name}${p.tone ? `<span class="badge-tone-sm">Tono ${p.tone}</span>` : ''}</span>
             <div class="search-item-meta">
               <span class="search-item-brand">${p.brand}</span>
               <span>· ${p.category}</span>
@@ -49388,12 +49591,20 @@ function initPOSSearchAndBarcode() {
       const q = input.value.trim();
       if (!q) return;
 
-      // 1. Probar coincidencia exacta por código
-      const exactMatch = state.products.find(p => p.barcode === q || p.id.toLowerCase() === q.toLowerCase());
-      if (exactMatch) {
-        addProductToActiveAccount(exactMatch, 1);
+      // 1. Probar coincidencia exacta por código (soporta varios tonos con el mismo código)
+      const exactMatches = state.products.filter(p => p.barcode === q || p.id.toLowerCase() === q.toLowerCase());
+      if (exactMatches.length === 1) {
+        addProductToActiveAccount(exactMatches[0], 1);
         input.value = "";
         dropdown.style.display = "none";
+        return;
+      } else if (exactMatches.length > 1) {
+        input.value = "";
+        dropdown.style.display = "none";
+        openTonePickerModal(exactMatches, q, (chosen) => {
+          addProductToActiveAccount(chosen, 1);
+          input.focus();
+        });
         return;
       }
 
@@ -49425,7 +49636,18 @@ function initPOSSearchAndBarcode() {
   submitBtn?.addEventListener("click", () => {
     const q = input.value.trim();
     if (q) {
-      const match = state.products.find(p => p.barcode === q || p.id === q || p.name.toLowerCase().includes(q.toLowerCase()));
+      const exactMatches = state.products.filter(p => p.barcode === q || p.id === q);
+      if (exactMatches.length > 1) {
+        input.value = "";
+        dropdown.style.display = "none";
+        openTonePickerModal(exactMatches, q, (chosen) => {
+          addProductToActiveAccount(chosen, 1);
+          input.focus();
+        });
+        return;
+      }
+      const normQ = removeAccents(q);
+      const match = exactMatches[0] || state.products.find(p => `${removeAccents(p.name)} ${removeAccents(p.tone || "")}`.includes(normQ));
       if (match) {
         addProductToActiveAccount(match, 1);
         input.value = "";
@@ -49648,7 +49870,7 @@ function openReceiptModal(sale) {
   if (listEl) {
     listEl.innerHTML = sale.items.map(it => `
       <div class="rec-item-row">
-        <span class="rec-item-name">${it.quantity}x ${it.name} <small style="color:#777;">(${it.brand})</small></span>
+        <span class="rec-item-name">${it.quantity}x ${it.name}${it.tone ? ` (Tono ${it.tone})` : ''} <small style="color:#777;">(${it.brand})</small></span>
         <span class="rec-item-unit">${formatCOP(it.price)}</span>
         <span class="rec-item-total">${formatCOP(it.price * it.quantity)}</span>
       </div>
@@ -49704,7 +49926,7 @@ function sendTicketWhatsApp(sale) {
   const d = new Date(sale.timestamp);
   const dateFormatted = `${d.toLocaleDateString('es-CO')} ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
 
-  const itemsText = (sale.items || []).map(it => `• ${it.quantity}x ${it.name} (${it.brand}) - ${formatCOP(it.price * it.quantity)}`).join("\n");
+  const itemsText = (sale.items || []).map(it => `• ${it.quantity}x ${it.name}${it.tone ? ` (Tono ${it.tone})` : ''} (${it.brand}) - ${formatCOP(it.price * it.quantity)}`).join("\n");
 
   const messageText = `🌸 *LUNA VIVA - Boutique de Belleza* 🌸
 📍 Calarcá, Quindío · Colombia
