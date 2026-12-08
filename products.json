@@ -1,21 +1,247 @@
 [
   {
+    "id": "LV-1752",
+    "barcode": "770711922795",
+    "name": "Kit de Crecimiento",
+    "tone": "",
+    "category": "Capilar",
+    "brand": "Click Hair",
+    "cost": 81030,
+    "price": 128900,
+    "stock": 1,
+    "minStock": 1,
+    "location": "Vitrina Kits",
+    "isKit": true,
+    "kitItems": [
+      {
+        "productId": "LV-1027",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1028",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1041",
+        "qty": 1
+      }
+    ],
+    "notes": "{\"isKit\":true,\"kitItems\":[{\"productId\":\"LV-1027\",\"qty\":1},{\"productId\":\"LV-1028\",\"qty\":1},{\"productId\":\"LV-1041\",\"qty\":1}]}",
+    "created_at": "2026-12-08T21:31:23.508Z",
+    "updated_at": "2026-12-08T21:31:23.508Z",
+    "mainImage": "/catalogo-img/Click Hair/capilar/click hair - shampoo - aji con ajies.webp",
+    "images": [
+      "/catalogo-img/Click Hair/capilar/click hair - shampoo - aji con ajies.webp",
+      "/catalogo-img/Click Hair/capilar/click hair - acondicionador - aji con ajies.webp",
+      "/catalogo-img/Click Hair/capilar/click hair - tonico - aji nueva presentacion.webp"
+    ],
+    "description": "Kit de Crecimiento de Click Hair. Incluye: Shampoo de aji, Acondicionador de aji y Tonico capilar de aji. Rutina completa en combo con productos 100% originales."
+  },
+  {
+    "id": "LV-1751",
+    "barcode": "770861609877",
+    "name": "Kit Brillo Intenso Completo",
+    "tone": "",
+    "category": "Capilar",
+    "brand": "Click Hair",
+    "cost": 180453,
+    "price": 283900,
+    "stock": 1,
+    "minStock": 1,
+    "location": "Vitrina Kits",
+    "isKit": true,
+    "kitItems": [
+      {
+        "productId": "LV-1029",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1030",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1031",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1032",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1034",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1035",
+        "qty": 1
+      }
+    ],
+    "notes": "{\"isKit\":true,\"kitItems\":[{\"productId\":\"LV-1029\",\"qty\":1},{\"productId\":\"LV-1030\",\"qty\":1},{\"productId\":\"LV-1031\",\"qty\":1},{\"productId\":\"LV-1032\",\"qty\":1},{\"productId\":\"LV-1034\",\"qty\":1},{\"productId\":\"LV-1035\",\"qty\":1}]}",
+    "created_at": "2026-12-08T21:30:28.041Z",
+    "updated_at": "2026-12-08T21:30:28.041Z",
+    "mainImage": "/catalogo-img/Click Hair/capilar/click hair - shampoo - miel producto.webp",
+    "images": [
+      "/catalogo-img/Click Hair/capilar/click hair - shampoo - miel producto.webp",
+      "/catalogo-img/Click Hair/capilar/click hair - acondicionador - miel con panal.webp",
+      "/catalogo-img/Click Hair/capilar/click hair - mascarilla - miel con panal y rosa.webp",
+      "/catalogo-img/Click Hair/capilar/click hair - termoprotector - leche y miel paisaje.webp",
+      "/catalogo-img/Click Hair/capilar/click hair - mini miel para el cabello - portada infografia.webp",
+      "/catalogo-img/Click Hair/capilar/click hair - perfume capilar - miel botella.webp"
+    ],
+    "description": "Kit Brillo Intenso Completo de Click Hair. Incluye: Shampoo de miel, Acondicionador de miel, Mascarilla de miel, Termoprotector bifasico leche y miel, Mini miel capilar y Perfume capilar miel. Rutina completa en combo con productos 100% originales."
+  },
+  {
+    "id": "LV-1750",
+    "barcode": "770493635877",
+    "name": "Kit brillo intenso basico",
+    "tone": "",
+    "category": "Capilar",
+    "brand": "Click Hair",
+    "cost": 91153,
+    "price": 142900,
+    "stock": 2,
+    "minStock": 1,
+    "location": "Vitrina Kits",
+    "isKit": true,
+    "kitItems": [
+      {
+        "productId": "LV-1029",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1030",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1031",
+        "qty": 1
+      }
+    ],
+    "notes": "{\"isKit\":true,\"kitItems\":[{\"productId\":\"LV-1029\",\"qty\":1},{\"productId\":\"LV-1030\",\"qty\":1},{\"productId\":\"LV-1031\",\"qty\":1}]}",
+    "created_at": "2026-12-08T21:29:15.024Z",
+    "updated_at": "2026-12-08T21:29:15.024Z",
+    "mainImage": "/catalogo-img/Click Hair/capilar/click hair - shampoo - miel producto.webp",
+    "images": [
+      "/catalogo-img/Click Hair/capilar/click hair - shampoo - miel producto.webp",
+      "/catalogo-img/Click Hair/capilar/click hair - acondicionador - miel con panal.webp",
+      "/catalogo-img/Click Hair/capilar/click hair - mascarilla - miel con panal y rosa.webp"
+    ],
+    "description": "Kit brillo intenso basico de Click Hair. Incluye: Shampoo de miel, Acondicionador de miel y Mascarilla de miel. Rutina completa en combo con productos 100% originales."
+  },
+  {
+    "id": "LV-1749",
+    "barcode": "770130559016",
+    "name": "Kit de Brillo Miel Rosada",
+    "tone": "",
+    "category": "Capilar",
+    "brand": "Lluvia de Estrellas",
+    "cost": 76385,
+    "price": 119900,
+    "stock": 3,
+    "minStock": 1,
+    "location": "Vitrina Kits",
+    "isKit": true,
+    "kitItems": [
+      {
+        "productId": "LV-1001",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1002",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1006",
+        "qty": 1
+      }
+    ],
+    "notes": "{\"isKit\":true,\"kitItems\":[{\"productId\":\"LV-1001\",\"qty\":1},{\"productId\":\"LV-1002\",\"qty\":1},{\"productId\":\"LV-1006\",\"qty\":1}]}",
+    "created_at": "2026-12-08T21:28:15.599Z",
+    "updated_at": "2026-12-08T21:28:15.599Z",
+    "mainImage": "/catalogo-img/Lluvia de Estrellas/capilar/lluvia de estrellas - shampoo miel rosada - frente.webp",
+    "images": [
+      "/catalogo-img/Lluvia de Estrellas/capilar/lluvia de estrellas - shampoo miel rosada - frente.webp",
+      "/catalogo-img/Lluvia de Estrellas/capilar/lluvia de estrellas - acondicionador de miel - frente.webp",
+      "/catalogo-img/Lluvia de Estrellas/capilar/lluvia de estrellas - mascarilla miel rosada - frente.webp"
+    ],
+    "description": "Kit de Brillo Miel Rosada de Lluvia de Estrellas. Incluye: Shampoo miel rosada, Acondicionador de miel y Mascarilla miel rosada. Rutina completa en combo con productos 100% originales."
+  },
+  {
+    "id": "LV-1748",
+    "barcode": "770295705490",
+    "name": "Kit de Reparacion Chocolate rosado",
+    "tone": "",
+    "category": "Capilar",
+    "brand": "Lluvia de Estrellas",
+    "cost": 79360,
+    "price": 120900,
+    "stock": 1,
+    "minStock": 1,
+    "location": "Vitrina Kits",
+    "isKit": true,
+    "kitItems": [
+      {
+        "productId": "LV-1003",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1004",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1005",
+        "qty": 1
+      }
+    ],
+    "notes": "{\"isKit\":true,\"kitItems\":[{\"productId\":\"LV-1003\",\"qty\":1},{\"productId\":\"LV-1004\",\"qty\":1},{\"productId\":\"LV-1005\",\"qty\":1}]}",
+    "created_at": "2026-12-08T21:27:42.147Z",
+    "updated_at": "2026-12-08T21:27:42.147Z",
+    "mainImage": "/catalogo-img/Lluvia de Estrellas/capilar/lluvia de estrellas - acondicionador de chocolate - frente.webp",
+    "images": [
+      "/catalogo-img/Lluvia de Estrellas/capilar/lluvia de estrellas - acondicionador de chocolate - frente.webp",
+      "/catalogo-img/Lluvia de Estrellas/capilar/lluvia de estrellas - shampoo chocolate rosado - frente.webp",
+      "/catalogo-img/Lluvia de Estrellas/capilar/lluvia de estrellas - mascarilla chocolate rosado - frente.webp"
+    ],
+    "description": "Kit de Reparacion Chocolate rosado de Lluvia de Estrellas. Incluye: Acondicionador de chocolate, Shampoo chocolate rosado y Mascarilla chocolate rosado. Rutina completa en combo con productos 100% originales."
+  },
+  {
     "id": "LV-1747",
-    "barcode": "770695377953",
-    "name": "Kit de Jalea Real",
+    "barcode": "770371884759",
+    "name": "Kit Jalea Real",
     "tone": "",
     "category": "Capilar",
     "brand": "Origen Botánico",
-    "cost": 85000,
+    "cost": 85120,
     "price": 118000,
     "stock": 3,
     "minStock": 1,
-    "location": "Boutique",
-    "notes": "",
+    "location": "Vitrina Kits",
+    "isKit": true,
+    "kitItems": [
+      {
+        "productId": "LV-1670",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1010",
+        "qty": 1
+      },
+      {
+        "productId": "LV-1011",
+        "qty": 1
+      }
+    ],
+    "notes": "{\"isKit\":true,\"kitItems\":[{\"productId\":\"LV-1670\",\"qty\":1},{\"productId\":\"LV-1010\",\"qty\":1},{\"productId\":\"LV-1011\",\"qty\":1}]}",
+    "created_at": "2026-12-08T21:05:21.967Z",
+    "updated_at": "2026-12-08T21:05:21.967Z",
     "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla jalea real - linea.webp",
     "images": [
-      "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla jalea real - linea.webp"
-    ]
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla jalea real - linea.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla jalea real - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - tratamiento jalea real - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - shampoo jalea real - frente.webp"
+    ],
+    "description": "Kit Jalea Real de Origen Botánico. Incluye: Mascarilla de Jalea Real, Tratamiento jalea real y Shampoo jalea real. Rutina completa en combo con productos 100% originales."
   },
   {
     "id": "LV-1746",
@@ -1086,7 +1312,7 @@
     "brand": "Trendy",
     "cost": 8000,
     "price": 15000,
-    "stock": 4,
+    "stock": 3,
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
@@ -2684,7 +2910,7 @@
     "brand": "La Poción",
     "cost": 36575,
     "price": 44900,
-    "stock": 3,
+    "stock": 2,
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
@@ -3695,7 +3921,7 @@
     "brand": "Purpure",
     "cost": 17000,
     "price": 29000,
-    "stock": 5,
+    "stock": 4,
     "minStock": 2,
     "location": "Boutique",
     "notes": "",
@@ -3946,7 +4172,7 @@
     "brand": "Purpure",
     "cost": 16500,
     "price": 28000,
-    "stock": 1,
+    "stock": 0,
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
@@ -4245,7 +4471,7 @@
     "brand": "Bloomshell",
     "cost": 33820,
     "price": 59000,
-    "stock": 1,
+    "stock": 0,
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
@@ -4267,7 +4493,7 @@
     "brand": "Bloomshell",
     "cost": 23750,
     "price": 40000,
-    "stock": 1,
+    "stock": 0,
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
@@ -7159,7 +7385,7 @@
     "brand": "Lula",
     "cost": 14850,
     "price": 28000,
-    "stock": 4,
+    "stock": 3,
     "minStock": 2,
     "location": "Boutique",
     "notes": "",
@@ -10003,7 +10229,7 @@
     "brand": "Milagros",
     "cost": 29450,
     "price": 39900,
-    "stock": 2,
+    "stock": 1,
     "minStock": 1,
     "location": "Boutique",
     "notes": "{\"mainImage\":\"https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp\",\"images\":[\"https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp\"]}",
@@ -10025,7 +10251,7 @@
     "brand": "Milagros",
     "cost": 31920,
     "price": 39900,
-    "stock": 4,
+    "stock": 3,
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
@@ -10733,12 +10959,12 @@
     "brand": "Purpure",
     "cost": 12000,
     "price": 20000,
-    "stock": 5,
+    "stock": 4,
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
     "created_at": "2026-11-10T01:39:55.182201+00:00",
-    "updated_at": "2026-11-10T01:39:55.182201+00:00",
+    "updated_at": "2026-12-08T22:01:37.712Z",
     "tone": "",
     "mainImage": "/catalogo-img/Purpure/labios/purpure - serum tinta - cherry tint.webp",
     "images": [
@@ -11808,7 +12034,7 @@
     "brand": "Ruby face",
     "cost": 2400,
     "price": 5000,
-    "stock": 3,
+    "stock": 2,
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
