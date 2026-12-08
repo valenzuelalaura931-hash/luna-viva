@@ -46451,7 +46451,10 @@ async function fetchCloudSync(silent = false) {
           const idxB = orderMap.has(b.id) ? orderMap.get(b.id) : 999999;
           return idxA - idxB;
         });
+        if (typeof hydrateKitsFromNotes === "function") hydrateKitsFromNotes(state.products);
+        if (typeof recalculateAllKitsStock === "function") recalculateAllKitsStock();
         try { localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(state.products)); } catch (e) { }
+        if (typeof renderKitsView === "function" && state.activeTab === "tab-kits") renderKitsView();
       }
     }
 
@@ -46737,6 +46740,222 @@ function openTonePickerModal(matches, barcode, onSelect) {
   setTimeout(() => listEl.querySelector(".tone-picker-option")?.focus(), 40);
 }
 
+// ============================================================================
+// MOTOR DE KITS & COMBOS (STOCK DINÁMICO DESDE PRODUCTOS POR UNIDAD)
+// ============================================================================
+function isProductKit(p) {
+  return Boolean(p && (p.isKit === true || (Array.isArray(p.kitItems) && p.kitItems.length > 0)));
+}
+window.isProductKit = isProductKit;
+
+function normalizeKitItems(items) {
+  if (!Array.isArray(items)) return [];
+  const merged = new Map();
+  items.forEach(item => {
+    if (!item || !item.productId) return;
+    const pid = String(item.productId).trim();
+    const qty = Math.max(1, parseInt(item.qty, 10) || 1);
+    if (!pid) return;
+    merged.set(pid, (merged.get(pid) || 0) + qty);
+  });
+  return Array.from(merged.entries()).map(([productId, qty]) => ({ productId, qty }));
+}
+
+function hydrateKitsFromNotes(productsList) {
+  if (!Array.isArray(productsList)) return 0;
+  let hydrated = 0;
+  for (const p of productsList) {
+    if (!p || typeof p !== "object") continue;
+    let meta = null;
+    if (typeof p.notes === "string" && p.notes.trim().startsWith("{")) {
+      try { meta = JSON.parse(p.notes); } catch (e) { meta = null; }
+    }
+
+    if (meta && (meta.isKit === true || (Array.isArray(meta.kitItems) && meta.kitItems.length > 0))) {
+      p.isKit = true;
+      p.kitItems = normalizeKitItems(p.kitItems && p.kitItems.length > 0 ? p.kitItems : meta.kitItems);
+      hydrated++;
+    } else if (p.isKit === true && Array.isArray(p.kitItems)) {
+      p.kitItems = normalizeKitItems(p.kitItems);
+      // Asegurar persistencia en notes JSON para compatibilidad con Supabase
+      const nextMeta = meta ? { ...meta } : {};
+      if (!meta && typeof p.notes === "string" && p.notes.trim()) {
+        nextMeta.userNote = p.notes.trim();
+      }
+      nextMeta.isKit = true;
+      nextMeta.kitItems = p.kitItems;
+      p.notes = JSON.stringify(nextMeta);
+      hydrated++;
+    }
+  }
+  return hydrated;
+}
+
+function getKitComponentsInfo(kit) {
+  const rawItems = normalizeKitItems(kit?.kitItems || []);
+  if (rawItems.length === 0) {
+    return {
+      items: [],
+      effectiveStock: 0,
+      totalCost: 0,
+      totalRetail: 0,
+      shortItems: [],
+      availableItems: [],
+      limitingItem: null
+    };
+  }
+
+  const byId = new Map((state.products || []).map(p => [p.id, p]));
+  let minKits = Infinity;
+  let totalCost = 0;
+  let totalRetail = 0;
+  let limitingItem = null;
+
+  const items = rawItems.map(entry => {
+    const prod = byId.get(entry.productId) || null;
+    const stock = prod ? Math.max(0, Number(prod.stock) || 0) : 0;
+    const price = prod ? (Number(prod.price) || 0) : 0;
+    const cost = prod ? (Number(prod.cost) || 0) : 0;
+    const maxKits = prod ? Math.floor(stock / entry.qty) : 0;
+    const isMissing = !prod;
+    const isShort = isMissing || stock < entry.qty;
+
+    totalCost += cost * entry.qty;
+    totalRetail += price * entry.qty;
+
+    const resolved = {
+      productId: entry.productId,
+      qty: entry.qty,
+      product: prod,
+      name: prod ? getProductDisplayName(prod) : `Producto eliminado (${entry.productId})`,
+      shortName: prod ? prod.name : `Eliminado (${entry.productId})`,
+      brand: prod ? (prod.brand || "") : "",
+      stock,
+      price,
+      cost,
+      maxKits,
+      isMissing,
+      isShort
+    };
+
+    if (maxKits < minKits) {
+      minKits = maxKits;
+      limitingItem = resolved;
+    }
+    return resolved;
+  });
+
+  const effectiveStock = Number.isFinite(minKits) ? Math.max(0, minKits) : 0;
+  return {
+    items,
+    effectiveStock,
+    totalCost,
+    totalRetail,
+    shortItems: items.filter(i => i.isShort),
+    availableItems: items.filter(i => !i.isShort),
+    limitingItem
+  };
+}
+window.getKitComponentsInfo = getKitComponentsInfo;
+
+function getKitEffectiveStock(product) {
+  if (!product) return 0;
+  if (isProductKit(product)) {
+    return getKitComponentsInfo(product).effectiveStock;
+  }
+  return Math.max(0, Number(product.stock) || 0);
+}
+window.getKitEffectiveStock = getKitEffectiveStock;
+
+function recalculateAllKitsStock() {
+  if (!Array.isArray(state.products)) return [];
+  const changed = [];
+  for (const p of state.products) {
+    if (!isProductKit(p)) continue;
+    const info = getKitComponentsInfo(p);
+    const prevStock = Number(p.stock) || 0;
+    const nextStock = info.effectiveStock;
+    const nextCost = Math.round(info.totalCost);
+    if (prevStock !== nextStock || Number(p.cost) !== nextCost) {
+      p.stock = nextStock;
+      p.cost = nextCost;
+      changed.push(p);
+    } else {
+      p.stock = nextStock;
+      p.cost = nextCost;
+    }
+  }
+  return changed;
+}
+window.recalculateAllKitsStock = recalculateAllKitsStock;
+
+function getKitCartDemandCheck(account, product, addedQty = 1) {
+  const demandByProductId = new Map();
+  const addDemand = (prod, count) => {
+    if (!prod || count <= 0) return;
+    if (isProductKit(prod)) {
+      const info = getKitComponentsInfo(prod);
+      info.items.forEach(comp => {
+        demandByProductId.set(comp.productId, (demandByProductId.get(comp.productId) || 0) + (comp.qty * count));
+      });
+    } else {
+      demandByProductId.set(prod.id, (demandByProductId.get(prod.id) || 0) + count);
+    }
+  };
+
+  const byId = new Map((state.products || []).map(p => [p.id, p]));
+  (account?.items || []).forEach(item => {
+    const p = byId.get(item.productId);
+    if (p) addDemand(p, item.quantity);
+  });
+  addDemand(product, addedQty);
+
+  const relevantIds = new Set();
+  if (isProductKit(product)) {
+    getKitComponentsInfo(product).items.forEach(c => relevantIds.add(c.productId));
+  } else if (product) {
+    relevantIds.add(product.id);
+  }
+
+  const shortages = [];
+  relevantIds.forEach(pid => {
+    const comp = byId.get(pid);
+    const available = comp ? Math.max(0, Number(comp.stock) || 0) : 0;
+    const needed = demandByProductId.get(pid) || 0;
+    if (needed > available) {
+      shortages.push({
+        productId: pid,
+        name: comp ? getProductDisplayName(comp) : `Producto (${pid})`,
+        available,
+        needed
+      });
+    }
+  });
+
+  return { ok: shortages.length === 0, shortages };
+}
+
+function serializeKitNotes(existingNotes, userNote, kitItems, photoVal) {
+  let meta = {};
+  if (typeof existingNotes === "string" && existingNotes.trim().startsWith("{")) {
+    try { meta = JSON.parse(existingNotes); } catch (e) { meta = {}; }
+  }
+  meta.isKit = true;
+  meta.kitItems = normalizeKitItems(kitItems);
+  const cleanNote = (userNote || "").trim();
+  if (cleanNote && !cleanNote.startsWith("{")) {
+    meta.userNote = cleanNote;
+  } else if (!cleanNote) {
+    delete meta.userNote;
+  }
+  if (photoVal) {
+    meta.mainImage = photoVal;
+    if (!Array.isArray(meta.images)) meta.images = [];
+    if (!meta.images.includes(photoVal)) meta.images.unshift(photoVal);
+  }
+  return JSON.stringify(meta);
+}
+
 function loadState() {
   const BACKUP_STAMP = "2026-11-12_LV_V6_CLEAN_ACCOUNTS";
   const currentStamp = localStorage.getItem("LV_DATA_STAMP");
@@ -46794,6 +47013,10 @@ function loadState() {
     console.log(`🌸 Migrados ${migratedTones} productos al campo Tono dedicado.`);
   }
 
+  // Hidratar y recalcular stock automático de todos los Kits & Combos
+  hydrateKitsFromNotes(state.products);
+  recalculateAllKitsStock();
+
   saveProducts(false);
   saveKardex(false);
   loadAccountsState();
@@ -46817,10 +47040,13 @@ async function syncFromDiskIfAvailable() {
             if (!map.has(dp.id)) { state.products.push(dp); map.set(dp.id, dp); chg = true; }
           });
           if (migrateProductTonesInPlace(state.products) > 0) chg = true;
+          hydrateKitsFromNotes(state.products);
+          recalculateAllKitsStock();
           if (chg) {
             saveProducts(false);
             populateBrandFilters();
             renderCatalogTable();
+            if (typeof renderKitsView === "function") renderKitsView();
             updateBadgesAndKPIs();
           }
         }
@@ -46847,12 +47073,18 @@ async function syncFromDiskIfAvailable() {
 }
 
 function saveProducts(syncServer = true, changedProduct = null) {
+  if (typeof recalculateAllKitsStock === "function") {
+    recalculateAllKitsStock();
+  }
   try {
     localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(state.products));
   } catch (err) {
     console.error("Error guardando productos en almacenamiento local:", err);
   }
   updateBadgesAndKPIs();
+  if (typeof renderKitsView === "function" && state.activeTab === "tab-kits") {
+    renderKitsView();
+  }
 
   if (syncServer) {
     if (changedProduct) {
@@ -47046,6 +47278,54 @@ function processScannedProduct(product) {
       return;
     }
 
+    if (isProductKit(product)) {
+      const kitInfo = getKitComponentsInfo(product);
+      const effStock = kitInfo.effectiveStock;
+      if (effStock < qty) {
+        state.audio.playError();
+        const missingList = kitInfo.items
+          .filter(c => c.maxKits < qty)
+          .map(c => `• ${c.name}: disp. ${c.stock}, requiere ${c.qty * qty}`)
+          .join("\n");
+        const proceed = confirm(`¡Atención Luna Viva!\nEl kit "${displayName}" solo tiene ${effStock} kit(s) disponibles.\n\nProductos limitantes:\n${missingList}\n\n¿Deseas registrar la salida de ${qty} kit(s) de todas formas?`);
+        if (!proceed) return;
+      }
+
+      const modifiedKitProds = [];
+      kitInfo.items.forEach(comp => {
+        if (!comp.product) return;
+        const deduct = comp.qty * qty;
+        const cPrev = Number(comp.product.stock) || 0;
+        const cNew = Math.max(0, cPrev - deduct);
+        comp.product.stock = cNew;
+        comp.product.updated_at = new Date().toISOString();
+        modifiedKitProds.push(comp.product);
+        recordKardexMovement("SALIDA", comp.product, deduct, cPrev, cNew, `${reason} (Kit: ${displayName} x${qty})`);
+      });
+
+      recalculateAllKitsStock();
+      newStock = product.stock;
+      product.updated_at = new Date().toISOString();
+      modifiedKitProds.push(product);
+      state.audio.playSuccess();
+      showToast(`Salida Kit registrada: -${qty} ${displayName} (Kits restantes: ${newStock})`, "success");
+      saveProducts(true, modifiedKitProds);
+      renderScannedProductCard(product, state.activeMode, qty, prevStock, newStock, reason);
+      addRecentScan(product, state.activeMode, qty);
+      renderCatalogTable();
+      if (typeof renderKitsView === "function") renderKitsView();
+      renderKardexTable();
+      if (feedbackEl) {
+        feedbackEl.className = "feedback-badge success";
+        feedbackEl.textContent = `Éxito: ${displayName}`;
+        setTimeout(() => {
+          feedbackEl.className = "feedback-badge ready";
+          feedbackEl.textContent = "Listo para escanear";
+        }, 2500);
+      }
+      return;
+    }
+
     if (product.stock < qty) {
       state.audio.playError();
       const proceed = confirm(`¡Atención Luna Viva!\n"${displayName}" solo tiene ${product.stock} unidades disponibles.\n¿Deseas registrar la salida de ${qty} de todas formas?`);
@@ -47058,6 +47338,12 @@ function processScannedProduct(product) {
     state.audio.playSuccess();
     showToast(`Salida registrada: -${qty} ${displayName} (Quedan: ${newStock})`, "success");
   } else if (state.activeMode === "entrada") {
+    if (isProductKit(product)) {
+      state.audio.playError();
+      showToast(`"${displayName}" es un Kit: agrega stock a los productos individuales que lo componen.`, "info");
+      openKitModal(product);
+      return;
+    }
     newStock = product.stock + qty;
     product.stock = newStock;
     product.updated_at = new Date().toISOString();
@@ -47067,7 +47353,8 @@ function processScannedProduct(product) {
   } else {
     // Modo Consulta
     state.audio.playSuccess();
-    showToast(`Consulta: ${displayName} - Stock: ${product.stock} | Precio: ${formatCOP(product.price)}`, "info");
+    const labelUnit = isProductKit(product) ? "kits" : "unid.";
+    showToast(`Consulta: ${displayName} - Stock: ${product.stock} ${labelUnit} | Precio: ${formatCOP(product.price)}`, "info");
   }
 
   if (state.activeMode === "salida" || state.activeMode === "entrada") {
@@ -47303,6 +47590,7 @@ function renderCatalogTable() {
     if (stockFilter === "LOW") matchesStock = stock > 0 && stock <= minStock;
     else if (stockFilter === "OUT") matchesStock = stock <= 0;
     else if (stockFilter === "HEALTHY") matchesStock = stock > minStock;
+    else if (stockFilter === "KITS") matchesStock = isProductKit(p);
 
     return matchesSearch && matchesCat && matchesBrand && matchesStock;
   });
@@ -47321,16 +47609,24 @@ function renderCatalogTable() {
       const limit = window.catalogDisplayLimit || 80;
       const toDisplay = filtered.slice(0, limit);
       let html = toDisplay.map(p => {
+        const isKit = isProductKit(p);
+        const kitInfo = isKit ? getKitComponentsInfo(p) : null;
         const margin = p.price > 0 ? Math.round(((p.price - p.cost) / p.price) * 100) : 0;
         let stockClass = "ok";
-        let stockLabel = `${p.stock} unid.`;
+        let stockLabel = isKit ? `${p.stock} kits` : `${p.stock} unid.`;
         if (p.stock <= 0) {
           stockClass = "out";
           stockLabel = "Agotado (0)";
         } else if (p.stock <= p.minStock) {
           stockClass = "low";
-          stockLabel = `Bajo (${p.stock})`;
+          stockLabel = isKit ? `Bajo (${p.stock} kit)` : `Bajo (${p.stock})`;
         }
+
+        const kitPillsHtml = isKit && kitInfo
+          ? `<div class="catalog-kit-mini-pills">${kitInfo.items.map(c =>
+              `<span class="catalog-kit-mini-pill ${c.isShort ? 'out' : 'ok'}" title="${c.name} — Stock individual: ${c.stock}">${c.qty}x ${c.shortName} (${c.isShort ? 'Agotado' : c.stock + ' disp.'})</span>`
+            ).join("")}</div>`
+          : "";
 
         const prodImg = getProductImage(p.id);
         return `
@@ -47343,8 +47639,9 @@ function renderCatalogTable() {
             <td><span class="barcode-badge-mono">${p.barcode}</span></td>
             <td>
               <div class="prod-title-group">
-                <span class="prod-name">${p.name}</span>
+                <span class="prod-name">${p.name}${isKit ? '<span class="badge-kit">🎁 KIT</span>' : ''}</span>
                 <span class="prod-sub">${p.location || 'Boutique'}</span>
+                ${kitPillsHtml}
               </div>
             </td>
             <td>${p.tone ? `<span class="badge-tone">${p.tone}</span>` : `<span style="color:var(--text-muted); font-size:0.78rem;">—</span>`}</td>
@@ -47354,15 +47651,18 @@ function renderCatalogTable() {
             <td><strong>${formatCOP(p.price)}</strong></td>
             <td><span style="color:var(--success); font-weight:700;">${margin}%</span></td>
             <td><span class="badge-stock ${stockClass}">${stockLabel}</span></td>
-            <td>${p.stock > p.minStock ? '<span style="color:var(--success); font-size:0.75rem;">● Óptimo</span>' : '<span style="color:var(--warning); font-size:0.75rem;">▲ Reponer</span>'}</td>
+            <td>${p.stock > p.minStock ? '<span style="color:var(--success); font-size:0.75rem;">● Óptimo</span>' : (p.stock <= 0 ? '<span style="color:var(--danger); font-size:0.75rem;">● Agotado</span>' : '<span style="color:var(--warning); font-size:0.75rem;">▲ Reponer</span>')}</td>
             <td>
               <div class="row-actions">
                 <button class="btn-catalog-to-account" title="Agregar a la cuenta de la clienta" onclick="addProductToActiveAccountById('${p.id}', 1)"><i data-lucide="shopping-bag"></i> + A Cuenta</button>
-                <button class="btn-action-icon" title="Salida rápida (-1)" onclick="quickAdjustStock('${p.id}', -1)"><i data-lucide="minus"></i></button>
-                <button class="btn-action-icon" title="Entrada rápida (+1)" onclick="quickAdjustStock('${p.id}', 1)"><i data-lucide="plus"></i></button>
+                ${isKit
+                  ? `<button class="btn-action-icon" title="Editar productos del Kit" onclick="editProduct('${p.id}')"><i data-lucide="gift"></i></button>`
+                  : `<button class="btn-action-icon" title="Salida rápida (-1)" onclick="quickAdjustStock('${p.id}', -1)"><i data-lucide="minus"></i></button>
+                     <button class="btn-action-icon" title="Entrada rápida (+1)" onclick="quickAdjustStock('${p.id}', 1)"><i data-lucide="plus"></i></button>`
+                }
                 <button class="btn-action-icon" title="Generar Etiqueta" onclick="prepareStickerPrint('${p.id}')"><i data-lucide="printer"></i></button>
                 <button class="btn-action-icon" title="Editar Foto" onclick="openPhotoModal('${p.id}')"><i data-lucide="camera"></i></button>
-                <button class="btn-action-icon" title="Editar producto" onclick="editProduct('${p.id}')"><i data-lucide="edit-2"></i></button>
+                <button class="btn-action-icon" title="${isKit ? 'Editar kit' : 'Editar producto'}" onclick="editProduct('${p.id}')"><i data-lucide="edit-2"></i></button>
                 <button class="btn-action-icon danger" title="Eliminar del catálogo" onclick="deleteProduct('${p.id}')"><i data-lucide="trash-2"></i></button>
               </div>
             </td>
@@ -47381,13 +47681,15 @@ function renderCatalogTable() {
   if (gridContainer) {
     const limit = window.catalogDisplayLimit || 80;
     const toDisplay = filtered.slice(0, limit);
-    gridContainer.innerHTML = toDisplay.map(p => `
+    gridContainer.innerHTML = toDisplay.map(p => {
+      const isKit = isProductKit(p);
+      return `
       <div class="product-grid-card">
         <div class="grid-card-header">
           <span class="badge-tag badge-brand">${p.brand}</span>
           <span class="barcode-badge-mono">${p.barcode}</span>
         </div>
-        <h4 class="grid-card-name">${p.name}</h4>
+        <h4 class="grid-card-name">${p.name}${isKit ? '<span class="badge-kit">🎁 KIT</span>' : ''}</h4>
         <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
           <span class="badge-tag">${p.category}</span>
           ${p.tone ? `<span class="badge-tone">Tono ${p.tone}</span>` : ''}
@@ -47399,17 +47701,21 @@ function renderCatalogTable() {
           </div>
           <div>
             <div style="font-size:0.7rem; color:var(--text-muted);">STOCK</div>
-            <span class="badge-stock ${p.stock <= 0 ? 'out' : (p.stock <= p.minStock ? 'low' : 'ok')}">${p.stock} unid.</span>
+            <span class="badge-stock ${p.stock <= 0 ? 'out' : (p.stock <= p.minStock ? 'low' : 'ok')}">${p.stock} ${isKit ? 'kits' : 'unid.'}</span>
           </div>
         </div>
         <div style="display:flex; gap:0.4rem; margin-top:auto; padding-top:0.75rem; flex-wrap:wrap;">
           <button class="btn-catalog-to-account" style="width:100%; margin:0 0 0.35rem 0; justify-content:center;" onclick="addProductToActiveAccountById('${p.id}', 1)"><i data-lucide="shopping-bag"></i> + A la Cuenta</button>
-          <button class="btn btn-outline-sm flex-1" onclick="quickAdjustStock('${p.id}', -1)">-1 Venta</button>
-          <button class="btn btn-outline-sm flex-1" onclick="quickAdjustStock('${p.id}', 1)">+1 Entrada</button>
+          ${isKit
+            ? `<button class="btn btn-outline-sm flex-1" onclick="editProduct('${p.id}')">🎁 Ver / Editar Kit</button>`
+            : `<button class="btn btn-outline-sm flex-1" onclick="quickAdjustStock('${p.id}', -1)">-1 Venta</button>
+               <button class="btn btn-outline-sm flex-1" onclick="quickAdjustStock('${p.id}', 1)">+1 Entrada</button>`
+          }
           <button class="btn-action-icon" onclick="editProduct('${p.id}')"><i data-lucide="edit-2"></i></button>
         </div>
       </div>
-    `).join("");
+    `;
+    }).join("");
   }
 
   if (window.lucide) lucide.createIcons();
@@ -47480,6 +47786,12 @@ window.quickAdjustStock = function (productId, delta) {
   const p = state.products.find(item => item.id === productId);
   if (!p) return;
 
+  if (isProductKit(p)) {
+    showToast(`"${p.name}" es un Kit: su stock depende de los productos individuales que incluye.`, "info");
+    openKitModal(p);
+    return;
+  }
+
   const prevStock = p.stock;
   const newStock = Math.max(0, p.stock + delta);
   p.stock = newStock;
@@ -47494,6 +47806,7 @@ window.quickAdjustStock = function (productId, delta) {
   initPhotosManagerEvents();
   updatePhotosBadge();
   renderCatalogTable();
+  if (typeof renderKitsView === "function") renderKitsView();
   renderKardexTable();
   updateBadgesAndKPIs();
   state.audio.playSuccess();
@@ -47502,20 +47815,32 @@ window.quickAdjustStock = function (productId, delta) {
 
 window.editProduct = function (productId) {
   const p = state.products.find(item => item.id === productId);
-  if (p) openProductModal(p);
+  if (!p) return;
+  if (isProductKit(p)) {
+    openKitModal(p);
+  } else {
+    openProductModal(p);
+  }
 };
 
 window.deleteProduct = function (productId) {
   const p = state.products.find(item => item.id === productId);
   if (!p) return;
-  if (confirm(`¿Estás segura de eliminar "${getProductDisplayName(p)}" del catálogo de Luna Viva?\nEsta acción no se puede deshacer.`)) {
+  const affectedKits = !isProductKit(p)
+    ? state.products.filter(k => isProductKit(k) && (k.kitItems || []).some(ci => ci.productId === productId))
+    : [];
+  const extraWarning = affectedKits.length > 0
+    ? `\n\n⚠️ Nota: Este producto hace parte de ${affectedKits.length} kit(s): ${affectedKits.map(k => k.name).join(", ")}. Esos kits pasarán a Agotado hasta que los edites.`
+    : "";
+  if (confirm(`¿Estás segura de eliminar "${getProductDisplayName(p)}" del catálogo de Luna Viva?\nEsta acción no se puede deshacer.${extraWarning}`)) {
     deleteDirectFromSupabase("products", productId);
     state.products = state.products.filter(item => item.id !== productId);
     saveProducts();
     populateBrandFilters();
     updateBadgesAndKPIs();
     renderCatalogTable();
-    showToast(`Producto eliminado: ${getProductDisplayName(p)}`, "warning");
+    if (typeof renderKitsView === "function") renderKitsView();
+    showToast(`${isProductKit(p) ? 'Kit eliminado' : 'Producto eliminado'}: ${getProductDisplayName(p)}`, "warning");
   }
 };
 
@@ -47737,10 +48062,14 @@ function renderPrintSheet() {
 // 12. MÉTRICAS, REPORTES & ALERTAS (KPIs)
 // ============================================================================
 function updateBadgesAndKPIs() {
+  const physicalProducts = state.products.filter(p => !isProductKit(p));
+  const kitProducts = state.products.filter(p => isProductKit(p));
+
   const totalSKUs = state.products.length;
-  const totalUnits = state.products.reduce((acc, p) => acc + p.stock, 0);
-  const totalCost = state.products.reduce((acc, p) => acc + (p.cost * p.stock), 0);
-  const totalRetail = state.products.reduce((acc, p) => acc + (p.price * p.stock), 0);
+  // Evitar doble conteo: las unidades y valorización física se calculan solo sobre productos individuales
+  const totalUnits = physicalProducts.reduce((acc, p) => acc + (Number(p.stock) || 0), 0);
+  const totalCost = physicalProducts.reduce((acc, p) => acc + ((Number(p.cost) || 0) * (Number(p.stock) || 0)), 0);
+  const totalRetail = physicalProducts.reduce((acc, p) => acc + ((Number(p.price) || 0) * (Number(p.stock) || 0)), 0);
 
   // Alertas
   const outOfStock = state.products.filter(p => p.stock <= 0);
@@ -47750,6 +48079,9 @@ function updateBadgesAndKPIs() {
   // Actualizar badges
   const badgeProd = document.getElementById("badge-total-products");
   if (badgeProd) badgeProd.textContent = totalSKUs;
+
+  const badgeKits = document.getElementById("badge-total-kits");
+  if (badgeKits) badgeKits.textContent = kitProducts.length;
 
   const badgeAlerts = document.getElementById("badge-alerts");
   if (badgeAlerts) {
@@ -47784,15 +48116,19 @@ function updateBadgesAndKPIs() {
     } else {
       alertsList.innerHTML = allAlerts.map(p => {
         const isOut = p.stock <= 0;
+        const isKit = isProductKit(p);
         return `
           <div class="alert-item">
             <div>
-              <strong style="color:var(--rose-deep); font-size:0.86rem;">${p.name}</strong>
+              <strong style="color:var(--rose-deep); font-size:0.86rem;">${p.name}${isKit ? '<span class="badge-kit-sm">🎁 KIT</span>' : ''}</strong>
               <div style="font-size:0.74rem; color:var(--text-muted);">${p.brand} · ${p.category}</div>
             </div>
             <div style="text-align:right;">
               <span class="badge-stock ${isOut ? 'out' : 'low'}">${isOut ? 'Agotado (0)' : `Quedan ${p.stock} (Mín: ${p.minStock})`}</span>
-              <button class="btn-outline-sm" style="margin-left:0.5rem; font-size:0.7rem;" onclick="quickAdjustStock('${p.id}', 5)">+5 Reponer</button>
+              ${isKit
+                ? `<button class="btn-outline-sm" style="margin-left:0.5rem; font-size:0.7rem;" onclick="editProduct('${p.id}')">Ver Kit</button>`
+                : `<button class="btn-outline-sm" style="margin-left:0.5rem; font-size:0.7rem;" onclick="quickAdjustStock('${p.id}', 5)">+5 Reponer</button>`
+              }
             </div>
           </div>
         `;
@@ -47800,13 +48136,13 @@ function updateBadgesAndKPIs() {
     }
   }
 
-  // Desglose por Categoría
+  // Desglose por Categoría (solo productos físicos para no duplicar unidades)
   const catBreakdown = document.getElementById("category-breakdown");
   if (catBreakdown) {
     const categories = ["Maquillaje", "Skincare", "Capilar", "Accesorios de Maquillaje", "Corporal"];
     catBreakdown.innerHTML = categories.map(cat => {
-      const prodsInCat = state.products.filter(p => p.category === cat);
-      const unitsInCat = prodsInCat.reduce((acc, p) => acc + p.stock, 0);
+      const prodsInCat = physicalProducts.filter(p => p.category === cat);
+      const unitsInCat = prodsInCat.reduce((acc, p) => acc + (Number(p.stock) || 0), 0);
       const pct = totalUnits > 0 ? Math.round((unitsInCat / totalUnits) * 100) : 0;
       return `
         <div class="cat-bar-item">
@@ -47822,12 +48158,12 @@ function updateBadgesAndKPIs() {
     }).join("");
   }
 
-  // Presencia por Marcas
+  // Presencia por Marcas (solo productos físicos)
   const brandsDistribution = document.getElementById("brands-distribution");
   if (brandsDistribution) {
     const brandMap = {};
-    state.products.forEach(p => {
-      brandMap[p.brand] = (brandMap[p.brand] || 0) + p.stock;
+    physicalProducts.forEach(p => {
+      brandMap[p.brand] = (brandMap[p.brand] || 0) + (Number(p.stock) || 0);
     });
 
     const sortedBrands = Object.entries(brandMap).sort((a, b) => b[1] - a[1]);
@@ -48684,6 +49020,579 @@ function openProductModal(product = null) {
 window.openProductModal = openProductModal;
 
 // ============================================================================
+// 13B. APARTADO KITS & COMBOS (VISTA DE TARJETAS + MODAL CREAR/EDITAR KIT)
+// ============================================================================
+let kitModalDraftItems = [];
+
+function renderKitsView() {
+  const container = document.getElementById("kits-grid-container");
+  if (!container) return;
+
+  recalculateAllKitsStock();
+  const allKits = state.products.filter(p => isProductKit(p));
+  const availableKits = allKits.filter(k => (Number(k.stock) || 0) > 0);
+  const outKits = allKits.filter(k => (Number(k.stock) || 0) <= 0);
+
+  const elTotal = document.getElementById("kpi-kits-total");
+  const elAvail = document.getElementById("kpi-kits-available");
+  const elOut = document.getElementById("kpi-kits-out");
+  if (elTotal) elTotal.textContent = allKits.length;
+  if (elAvail) elAvail.textContent = availableKits.length;
+  if (elOut) elOut.textContent = outKits.length;
+
+  const searchVal = removeAccents((document.getElementById("kits-search-input")?.value || "").trim());
+  const statusFilter = document.getElementById("kits-filter-status")?.value || "ALL";
+
+  const filtered = allKits.filter(kit => {
+    const stock = Number(kit.stock) || 0;
+    if (statusFilter === "AVAILABLE" && stock <= 0) return false;
+    if (statusFilter === "OUT" && stock > 0) return false;
+
+    if (!searchVal) return true;
+    const info = getKitComponentsInfo(kit);
+    const haystack = [
+      kit.name,
+      kit.brand,
+      kit.category,
+      kit.barcode,
+      ...info.items.map(i => `${i.name} ${i.brand}`)
+    ].map(removeAccents).join(" ");
+    return haystack.includes(searchVal);
+  });
+
+  if (allKits.length === 0) {
+    container.innerHTML = `
+      <div class="kits-empty-state">
+        <div class="kits-empty-icon"><i data-lucide="gift" style="width:30px;height:30px;"></i></div>
+        <h3 style="margin:0; color:var(--text-primary);">Aún no tienes Kits o Combos creados</h3>
+        <p style="margin:0; max-width:480px; color:var(--text-muted); font-size:0.88rem;">
+          Agrupa varios productos individuales en un solo Kit. Cuando cualquiera de los productos incluidos se agote, el kit pasará automáticamente a <strong>Agotado</strong>, mientras las unidades disponibles de los otros productos seguirán listas para venderse por separado.
+        </p>
+        <button type="button" class="btn btn-kit" onclick="openKitModal()">
+          <i data-lucide="gift"></i> Crear mi primer Kit
+        </button>
+      </div>
+    `;
+    if (window.lucide) lucide.createIcons();
+    return;
+  }
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="kits-empty-state">
+        <p style="margin:0; color:var(--text-muted);">No se encontraron kits que coincidan con el filtro actual.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = filtered.map(kit => {
+    const info = getKitComponentsInfo(kit);
+    const isOut = info.effectiveStock <= 0;
+    const prodImg = getProductImage(kit.id);
+    const savings = info.totalRetail - (Number(kit.price) || 0);
+    const savingsHtml = savings > 0
+      ? `<span class="kit-savings-pill">Ahorra ${formatCOP(savings)}</span>`
+      : "";
+
+    const outBannerHtml = isOut
+      ? `<div class="kit-status-banner-out">
+           <strong>Kit agotado:</strong> falta ${info.shortItems.map(s => `<strong>${s.name}</strong>`).join(", ")}.
+           ${info.availableItems.length > 0 ? "Los demás productos siguen disponibles por unidad abajo." : ""}
+         </div>`
+      : "";
+
+    const compRowsHtml = info.items.map(c => {
+      const canSellUnit = !c.isMissing && c.stock > 0;
+      return `
+        <div class="kit-comp-row ${c.isShort ? 'is-short' : ''}">
+          <div class="kit-comp-left">
+            <span class="kit-comp-qty-pill">${c.qty}x</span>
+            <span class="kit-comp-name" title="${c.name}">${c.name}</span>
+          </div>
+          <div class="kit-comp-right">
+            <span class="kit-comp-stock ${c.isShort ? 'out' : 'ok'}">
+              ${c.isMissing ? 'Eliminado' : (c.stock <= 0 ? '✗ Agotado (0)' : `✓ ${c.stock} disp.`)}
+            </span>
+            ${canSellUnit
+              ? `<button type="button" class="kit-comp-sell-unit-btn" title="Agregar 1 unidad individual a la cuenta" onclick="addProductToActiveAccountById('${c.productId}', 1)">+1 Unid.</button>`
+              : ''}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="kit-card ${isOut ? 'is-out' : ''}">
+        <div class="kit-card-top">
+          <div class="kit-card-thumb" onclick="openPhotoModal('${kit.id}')" title="Cambiar foto del Kit">
+            <img src="${prodImg}" alt="${kit.name}" onerror="this.src='https://catalogo-luna-viva.vercel.app/img/Logo%20luna%20sin%20fondo.png'">
+          </div>
+          <div class="kit-card-head-info">
+            <h3 class="kit-card-title">${kit.name}<span class="badge-kit">🎁 KIT</span></h3>
+            <div class="kit-card-meta-row">
+              <span class="badge-tag badge-brand">${kit.brand}</span>
+              <span class="badge-tag">${kit.category}</span>
+              <span class="barcode-badge-mono">${kit.barcode}</span>
+            </div>
+            <div>
+              <span class="badge-stock ${isOut ? 'out' : (info.effectiveStock <= (kit.minStock || 1) ? 'low' : 'ok')}">
+                ${isOut ? 'Agotado (0 kits)' : `${info.effectiveStock} ${info.effectiveStock === 1 ? 'kit disponible' : 'kits disponibles'}`}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kit-card-price-row">
+          <div>
+            <span class="kit-price-main">${formatCOP(kit.price)}</span>${savingsHtml}
+            <span class="kit-price-compare">Por separado: ${formatCOP(info.totalRetail)}</span>
+          </div>
+          <div class="admin-only-field" style="text-align:right; font-size:0.75rem; color:var(--text-muted);">
+            <div>Costo: <strong>${formatCOP(info.totalCost)}</strong></div>
+            <div>Margen: <strong style="color:var(--success);">${kit.price > 0 ? Math.round(((kit.price - info.totalCost) / kit.price) * 100) : 0}%</strong></div>
+          </div>
+        </div>
+
+        ${outBannerHtml}
+
+        <div class="kit-components-breakdown">
+          <div class="kit-breakdown-title">
+            <span>Productos del kit (${info.items.length})</span>
+            <span>Disponibilidad individual</span>
+          </div>
+          ${compRowsHtml}
+        </div>
+
+        <div class="kit-card-actions">
+          <button type="button" class="btn-catalog-to-account" style="flex:1; justify-content:center; margin:0;" onclick="addProductToActiveAccountById('${kit.id}', 1)">
+            <i data-lucide="shopping-bag"></i> + Kit a Cuenta
+          </button>
+          <button type="button" class="btn-action-icon" title="Imprimir Etiqueta" onclick="prepareStickerPrint('${kit.id}')"><i data-lucide="printer"></i></button>
+          <button type="button" class="btn-action-icon" title="Editar Kit" onclick="openKitModal(state.products.find(x => x.id === '${kit.id}'))"><i data-lucide="edit-2"></i></button>
+          <button type="button" class="btn-action-icon danger" title="Eliminar Kit (no borra los productos individuales)" onclick="deleteProduct('${kit.id}')"><i data-lucide="trash-2"></i></button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  if (window.lucide) lucide.createIcons();
+}
+window.renderKitsView = renderKitsView;
+
+function updateKitModalLiveSummary() {
+  const listEl = document.getElementById("kit-components-list");
+  const stockEl = document.getElementById("kit-calc-stock");
+  const limiterEl = document.getElementById("kit-calc-limiter");
+  const retailEl = document.getElementById("kit-calc-retail-sum");
+  const costEl = document.getElementById("kit-calc-cost-sum");
+  const marginEl = document.getElementById("kit-calc-margin");
+  const priceInput = document.getElementById("kit-price");
+
+  const tempKit = { isKit: true, kitItems: kitModalDraftItems };
+  const info = getKitComponentsInfo(tempKit);
+
+  if (listEl) {
+    if (info.items.length === 0) {
+      listEl.innerHTML = `<div class="kit-empty-components">Aún no has agregado productos a este kit. Usa el buscador de arriba para incluirlos.</div>`;
+    } else {
+      listEl.innerHTML = info.items.map(c => `
+        <div class="kit-selected-item ${c.isShort ? 'is-short' : ''}">
+          <div class="kit-selected-info">
+            <div class="kit-selected-title">${c.name}</div>
+            <div class="kit-selected-sub">
+              ${c.brand || 'Sin marca'} · Precio unit: ${formatCOP(c.price)} ·
+              <strong style="color:${c.isShort ? 'var(--danger)' : 'var(--success)'};">
+                ${c.isMissing ? 'No encontrado' : (c.stock <= 0 ? 'Agotado (0)' : `Stock disp: ${c.stock}`)}
+              </strong>
+            </div>
+          </div>
+          <div class="kit-selected-controls">
+            <div class="kit-qty-stepper">
+              <button type="button" onclick="adjustKitDraftItemQty('${c.productId}', -1)" title="Disminuir cantidad">−</button>
+              <span>${c.qty}</span>
+              <button type="button" onclick="adjustKitDraftItemQty('${c.productId}', 1)" title="Aumentar cantidad">+</button>
+            </div>
+            <button type="button" class="btn-action-icon danger" onclick="removeKitDraftItem('${c.productId}')" title="Quitar del kit">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+        </div>
+      `).join("");
+      if (window.lucide) lucide.createIcons();
+    }
+  }
+
+  if (stockEl) {
+    stockEl.textContent = `${info.effectiveStock} ${info.effectiveStock === 1 ? 'kit' : 'kits'}`;
+    stockEl.style.color = info.effectiveStock > 0 ? "var(--success)" : "var(--danger)";
+  }
+  if (limiterEl) {
+    if (info.items.length === 0) {
+      limiterEl.textContent = "Agrega productos";
+    } else if (info.effectiveStock <= 0 && info.shortItems.length > 0) {
+      limiterEl.textContent = `Agotado por: ${info.shortItems[0].shortName}`;
+    } else if (info.limitingItem) {
+      limiterEl.textContent = `Limitado por: ${info.limitingItem.shortName} (${info.limitingItem.stock} disp.)`;
+    } else {
+      limiterEl.textContent = "";
+    }
+  }
+  if (retailEl) retailEl.textContent = formatCOP(info.totalRetail);
+  if (costEl) costEl.textContent = formatCOP(info.totalCost);
+
+  const salePrice = parseFloat(priceInput?.value) || 0;
+  if (marginEl) {
+    const m = salePrice > 0 ? Math.round(((salePrice - info.totalCost) / salePrice) * 100) : 0;
+    marginEl.textContent = `Margen: ${m}%`;
+    marginEl.style.color = m >= 35 ? "var(--success)" : "var(--warning)";
+  }
+}
+
+window.adjustKitDraftItemQty = function (productId, delta) {
+  const idx = kitModalDraftItems.findIndex(i => i.productId === productId);
+  if (idx === -1) return;
+  const nextQty = kitModalDraftItems[idx].qty + delta;
+  if (nextQty <= 0) {
+    kitModalDraftItems.splice(idx, 1);
+  } else {
+    kitModalDraftItems[idx].qty = nextQty;
+  }
+  updateKitModalLiveSummary();
+};
+
+window.removeKitDraftItem = function (productId) {
+  kitModalDraftItems = kitModalDraftItems.filter(i => i.productId !== productId);
+  updateKitModalLiveSummary();
+};
+
+function addKitDraftItem(productId) {
+  const existing = kitModalDraftItems.find(i => i.productId === productId);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    kitModalDraftItems.push({ productId, qty: 1 });
+  }
+  // Auto-sugerir marca y categoría del primer componente si están vacías
+  const prod = state.products.find(p => p.id === productId);
+  if (prod && kitModalDraftItems.length === 1) {
+    const brandInput = document.getElementById("kit-brand");
+    const catSelect = document.getElementById("kit-category");
+    if (brandInput && !brandInput.value.trim()) brandInput.value = prod.brand || "";
+    if (catSelect && prod.category) catSelect.value = prod.category;
+  }
+  updateKitModalLiveSummary();
+}
+
+function openKitModal(kit = null) {
+  const modal = document.getElementById("modal-kit");
+  const title = document.getElementById("modal-kit-title");
+  if (!modal) return;
+
+  if (window.history && window.history.pushState) {
+    window.history.pushState({ modalId: "modal-kit" }, "");
+  }
+
+  const searchInput = document.getElementById("kit-component-search");
+  const resultsDrop = document.getElementById("kit-component-results");
+  if (searchInput) searchInput.value = "";
+  if (resultsDrop) resultsDrop.style.display = "none";
+
+  if (kit && isProductKit(kit)) {
+    title.textContent = `🎁 Editar Kit: ${kit.name}`;
+    document.getElementById("kit-id").value = kit.id;
+    document.getElementById("kit-name").value = kit.name || "";
+    document.getElementById("kit-category").value = kit.category || "Capilar";
+    document.getElementById("kit-barcode").value = kit.barcode || "";
+    document.getElementById("kit-brand").value = kit.brand || "";
+    document.getElementById("kit-price").value = kit.price || 0;
+    document.getElementById("kit-min-stock").value = kit.minStock ?? 1;
+    document.getElementById("kit-location").value = kit.location || "Vitrina Kits";
+
+    const kitPhoto = getProductImage(kit.id);
+    const preview = document.getElementById("kit-photo-preview");
+    const urlInput = document.getElementById("kit-image-url");
+    if (preview) preview.src = kitPhoto;
+    if (urlInput) urlInput.value = hasRealPhoto(kit.id) ? kitPhoto : "";
+
+    let displayNote = "";
+    if (typeof kit.notes === "string" && kit.notes.trim().startsWith("{")) {
+      try { displayNote = JSON.parse(kit.notes).userNote || ""; } catch (e) {}
+    } else {
+      displayNote = kit.notes || "";
+    }
+    document.getElementById("kit-notes").value = displayNote;
+    kitModalDraftItems = normalizeKitItems(kit.kitItems || []).map(i => ({ ...i }));
+  } else {
+    title.textContent = "🎁 Crear Nuevo Kit / Combo";
+    document.getElementById("form-kit")?.reset();
+    document.getElementById("kit-id").value = "";
+    document.getElementById("kit-min-stock").value = "1";
+    document.getElementById("kit-location").value = "Vitrina Kits";
+    const preview = document.getElementById("kit-photo-preview");
+    const urlInput = document.getElementById("kit-image-url");
+    if (preview) preview.src = DEFAULT_LOGO_FALLBACK;
+    if (urlInput) urlInput.value = "";
+    const randomSuffix = Math.floor(100000000 + Math.random() * 900000000);
+    document.getElementById("kit-barcode").value = `770${randomSuffix}`;
+    kitModalDraftItems = [];
+  }
+
+  updateKitModalLiveSummary();
+  modal.style.display = "flex";
+  if (window.lucide) lucide.createIcons();
+}
+window.openKitModal = openKitModal;
+
+function initKitModal() {
+  const modal = document.getElementById("modal-kit");
+  const form = document.getElementById("form-kit");
+  const btnClose = document.getElementById("btn-close-modal-kit");
+  const btnCancel = document.getElementById("btn-cancel-modal-kit");
+  const btnAutogen = document.getElementById("btn-kit-autogen-barcode");
+  const btnUseSum = document.getElementById("btn-kit-use-sum");
+  const priceInput = document.getElementById("kit-price");
+  const searchInput = document.getElementById("kit-component-search");
+  const resultsDrop = document.getElementById("kit-component-results");
+
+  const photoPreview = document.getElementById("kit-photo-preview");
+  const photoUrlInput = document.getElementById("kit-image-url");
+  const btnUploadPhoto = document.getElementById("btn-kit-upload-photo");
+  const btnClearPhoto = document.getElementById("btn-kit-clear-photo");
+  const fileInput = document.getElementById("kit-form-file-input");
+
+  const closeModal = () => {
+    if (modal) modal.style.display = "none";
+    if (resultsDrop) resultsDrop.style.display = "none";
+  };
+
+  btnClose?.addEventListener("click", closeModal);
+  btnCancel?.addEventListener("click", closeModal);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  btnAutogen?.addEventListener("click", () => {
+    const randomSuffix = Math.floor(100000000 + Math.random() * 900000000);
+    document.getElementById("kit-barcode").value = `770${randomSuffix}`;
+  });
+
+  priceInput?.addEventListener("input", updateKitModalLiveSummary);
+
+  btnUseSum?.addEventListener("click", () => {
+    const info = getKitComponentsInfo({ isKit: true, kitItems: kitModalDraftItems });
+    if (priceInput && info.totalRetail > 0) {
+      priceInput.value = Math.round(info.totalRetail);
+      updateKitModalLiveSummary();
+    }
+  });
+
+  btnUploadPhoto?.addEventListener("click", () => fileInput?.click());
+  fileInput?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      showToast("Procesando foto del kit...", "info");
+      const dataUrl = await compressAndReadImage(file);
+      if (photoPreview) photoPreview.src = dataUrl;
+      if (photoUrlInput) photoUrlInput.value = dataUrl;
+      showToast("Foto cargada para el kit.", "success");
+    } catch (err) {
+      showToast(err.message || "Error al procesar imagen", "danger");
+    }
+    fileInput.value = "";
+  });
+
+  photoUrlInput?.addEventListener("input", () => {
+    const u = photoUrlInput.value.trim();
+    if (photoPreview) photoPreview.src = u ? resolveCatalogImageUrl(u) : DEFAULT_LOGO_FALLBACK;
+  });
+
+  btnClearPhoto?.addEventListener("click", () => {
+    if (photoPreview) photoPreview.src = DEFAULT_LOGO_FALLBACK;
+    if (photoUrlInput) photoUrlInput.value = "";
+  });
+
+  const renderComponentSearchResults = () => {
+    if (!searchInput || !resultsDrop) return;
+    const rawQ = searchInput.value.trim();
+    const q = removeAccents(rawQ);
+    if (!q) {
+      resultsDrop.style.display = "none";
+      return;
+    }
+
+    const candidates = state.products
+      .filter(p => !isProductKit(p))
+      .filter(p => {
+        const hay = removeAccents(`${p.name} ${p.tone || ""} ${p.brand || ""} ${p.barcode || ""} ${p.category || ""}`);
+        return hay.includes(q);
+      })
+      .slice(0, 12);
+
+    if (candidates.length === 0) {
+      resultsDrop.innerHTML = `<div style="padding:0.75rem; font-size:0.82rem; color:var(--text-muted);">No se encontraron productos individuales para "${rawQ}".</div>`;
+      resultsDrop.style.display = "block";
+      return;
+    }
+
+    resultsDrop.innerHTML = candidates.map(p => {
+      const already = kitModalDraftItems.find(i => i.productId === p.id);
+      const stockNum = Number(p.stock) || 0;
+      return `
+        <div class="kit-picker-result-item" data-prod-id="${p.id}">
+          <div>
+            <div class="kit-picker-result-name">${getProductDisplayName(p)} ${already ? `<span class="badge-kit-sm">En kit (${already.qty}x)</span>` : ''}</div>
+            <div class="kit-picker-result-meta">${p.brand} · ${p.category} · ${p.barcode} · ${formatCOP(p.price)}</div>
+          </div>
+          <span class="kit-comp-stock ${stockNum <= 0 ? 'out' : 'ok'}">${stockNum <= 0 ? 'Agotado (0)' : `${stockNum} disp.`}</span>
+        </div>
+      `;
+    }).join("");
+
+    resultsDrop.style.display = "block";
+    resultsDrop.querySelectorAll(".kit-picker-result-item").forEach(el => {
+      el.addEventListener("click", () => {
+        const pid = el.getAttribute("data-prod-id");
+        if (pid) {
+          addKitDraftItem(pid);
+          searchInput.value = "";
+          resultsDrop.style.display = "none";
+          searchInput.focus();
+        }
+      });
+    });
+  };
+
+  searchInput?.addEventListener("input", renderComponentSearchResults);
+  searchInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const first = resultsDrop?.querySelector(".kit-picker-result-item");
+      if (first) first.click();
+    } else if (e.key === "Escape") {
+      if (resultsDrop) resultsDrop.style.display = "none";
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (resultsDrop && searchInput && !resultsDrop.contains(e.target) && e.target !== searchInput) {
+      resultsDrop.style.display = "none";
+    }
+  });
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = document.getElementById("kit-id").value.trim();
+    const name = document.getElementById("kit-name").value.trim();
+    const category = document.getElementById("kit-category").value;
+    let barcode = document.getElementById("kit-barcode").value.trim();
+    const brand = document.getElementById("kit-brand").value.trim() || "Luna Viva";
+    const price = parseFloat(document.getElementById("kit-price").value) || 0;
+    const minStock = parseInt(document.getElementById("kit-min-stock").value, 10) || 1;
+    const location = document.getElementById("kit-location").value.trim() || "Vitrina Kits";
+    const userNote = document.getElementById("kit-notes").value.trim();
+    const photoVal = document.getElementById("kit-image-url")?.value.trim() || "";
+
+    const totalCompUnits = kitModalDraftItems.reduce((sum, i) => sum + i.qty, 0);
+    if (!name) {
+      showToast("Ingresa un nombre para el kit.", "warning");
+      return;
+    }
+    if (kitModalDraftItems.length === 0 || totalCompUnits < 2) {
+      showToast("Agrega al menos 2 productos por unidad (o 2 unidades) para crear el kit.", "warning");
+      return;
+    }
+
+    if (!barcode) {
+      const randomSuffix = Math.floor(100000000 + Math.random() * 900000000);
+      barcode = `770${randomSuffix}`;
+    }
+
+    const barcodeConflict = state.products.find(p => p.barcode === barcode && p.id !== id);
+    if (barcodeConflict) {
+      alert(`El código de barras "${barcode}" ya pertenece a "${getProductDisplayName(barcodeConflict)}". Usa "Auto" para generar uno nuevo.`);
+      return;
+    }
+
+    const cleanItems = normalizeKitItems(kitModalDraftItems);
+    const info = getKitComponentsInfo({ isKit: true, kitItems: cleanItems });
+
+    let savedKit = null;
+    if (id) {
+      const idx = state.products.findIndex(p => p.id === id);
+      if (idx !== -1) {
+        const prev = state.products[idx];
+        if (photoVal) setProductImage(id, photoVal);
+        const notesJson = serializeKitNotes(prev.notes, userNote, cleanItems, photoVal);
+        state.products[idx] = {
+          ...prev,
+          barcode,
+          name,
+          tone: "",
+          category,
+          brand,
+          cost: Math.round(info.totalCost),
+          price,
+          stock: info.effectiveStock,
+          minStock,
+          location,
+          isKit: true,
+          kitItems: cleanItems,
+          notes: notesJson,
+          updated_at: new Date().toISOString()
+        };
+        savedKit = state.products[idx];
+        showToast(`🎁 Kit actualizado: ${savedKit.name} (${savedKit.stock} disp.)`, "success");
+      }
+    } else {
+      const maxIdNum = state.products.reduce((max, p) => {
+        const match = p.id && p.id.match(/^LV-(\d+)$/);
+        return match ? Math.max(max, parseInt(match[1], 10)) : max;
+      }, 1000);
+      let nextIdNum = maxIdNum + 1;
+      while (state.products.some(p => p.id === `LV-${nextIdNum}`)) nextIdNum++;
+
+      const newId = `LV-${nextIdNum}`;
+      if (photoVal) setProductImage(newId, photoVal);
+      const notesJson = serializeKitNotes("", userNote, cleanItems, photoVal);
+
+      savedKit = {
+        id: newId,
+        barcode,
+        name,
+        tone: "",
+        category,
+        brand,
+        cost: Math.round(info.totalCost),
+        price,
+        stock: info.effectiveStock,
+        minStock,
+        location,
+        isKit: true,
+        kitItems: cleanItems,
+        notes: notesJson,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString()
+      };
+      state.products.unshift(savedKit);
+      showToast(`🎁 Kit creado con éxito: ${savedKit.name} (${savedKit.stock} kits disp.)`, "success");
+    }
+
+    if (savedKit) {
+      saveProducts(true, savedKit);
+    }
+    populateBrandFilters();
+    renderKitsView();
+    renderCatalogTable();
+    renderPOS();
+    initBarcodeGeneratorTab();
+    closeModal();
+    switchTab("tab-kits", false);
+  });
+}
+
+// ============================================================================
 // 14. IMPORTACIÓN & EXPORTACIÓN EXCEL / CSV
 // ============================================================================
 let parsedImportRows = [];
@@ -49219,9 +50128,17 @@ function addProductToActiveAccount(product, qty = 1) {
 
   const currentInAccount = existing ? existing.quantity : 0;
   const displayName = getProductDisplayName(product);
-  if (currentInAccount + qty > product.stock) {
+  const demandCheck = getKitCartDemandCheck(account, product, qty);
+  if (!demandCheck.ok) {
     state.audio.playError();
-    const proceed = confirm(`¡Atención Luna Viva!\n"${displayName}" solo tiene ${product.stock} unidades disponibles en inventario.\nActualmente hay ${currentInAccount} en esta cuenta.\n¿Deseas agregar ${qty} más de todas formas?`);
+    const isKit = isProductKit(product);
+    const detailLines = demandCheck.shortages
+      .map(s => `• ${s.name}: disponibles ${s.available}, requeridos ${s.needed}`)
+      .join("\n");
+    const msg = isKit
+      ? `¡Atención Luna Viva!\nEl kit "${displayName}" no tiene suficientes unidades disponibles en sus productos:\n\n${detailLines}\n\nLos productos que sí tienen stock siguen disponibles por unidad.\n¿Deseas agregar ${qty} kit(s) a la cuenta de todas formas?`
+      : `¡Atención Luna Viva!\n"${displayName}" solo tiene ${product.stock} unidades disponibles en inventario.\n\n${detailLines}\n¿Deseas agregar ${qty} más de todas formas?`;
+    const proceed = confirm(msg);
     if (!proceed) return;
   }
 
@@ -49238,7 +50155,8 @@ function addProductToActiveAccount(product, qty = 1) {
       price: product.price,
       cost: product.cost,
       quantity: qty,
-      stockAvailable: product.stock
+      stockAvailable: getKitEffectiveStock(product),
+      isKit: isProductKit(product)
     });
   }
 
@@ -49261,14 +50179,28 @@ function updateItemQtyInActiveAccount(productId, newQty) {
   if (!item) return;
 
   const product = state.products.find(p => p.id === productId);
-  const availableStock = product ? product.stock : 999;
+  const availableStock = product ? getKitEffectiveStock(product) : 999;
 
   if (newQty <= 0) {
     removeItemFromActiveAccount(productId);
     return;
   }
 
-  if (newQty > availableStock) {
+  const deltaQty = newQty - item.quantity;
+  if (product && deltaQty > 0) {
+    const demandCheck = getKitCartDemandCheck(account, product, deltaQty);
+    if (!demandCheck.ok) {
+      state.audio.playError();
+      const detailLines = demandCheck.shortages
+        .map(s => `• ${s.name}: disp. ${s.available}, requeridos ${s.needed}`)
+        .join("\n");
+      const proceed = confirm(`¡Atención!\nStock insuficiente para fijar "${item.name}" en ${newQty}:\n\n${detailLines}\n\n¿Deseas fijar la cantidad en ${newQty} de todas formas?`);
+      if (!proceed) {
+        renderActiveAccountItems();
+        return;
+      }
+    }
+  } else if (!product && newQty > availableStock) {
     state.audio.playError();
     const proceed = confirm(`¡Atención!\n"${item.name}" solo tiene ${availableStock} unidades en stock.\n¿Deseas fijar la cantidad en ${newQty}?`);
     if (!proceed) {
@@ -49393,7 +50325,8 @@ function renderActiveAccountItems() {
 
   tbody.innerHTML = acc.items.map(item => {
     const prod = state.products.find(p => p.id === item.productId);
-    const stock = prod ? prod.stock : item.stockAvailable;
+    const isKit = prod ? isProductKit(prod) : Boolean(item.isKit);
+    const stock = prod ? getKitEffectiveStock(prod) : item.stockAvailable;
     const isStockWarning = item.quantity >= stock;
     const itemSubtotal = item.price * item.quantity;
 
@@ -49401,13 +50334,13 @@ function renderActiveAccountItems() {
       <tr>
         <td>
           <div class="cart-item-prod">
-            <div class="cart-item-avatar">💄</div>
+            <div class="cart-item-avatar">${isKit ? '🎁' : '💄'}</div>
             <div class="cart-item-details">
-              <span class="cart-item-name">${item.name}${item.tone ? `<span class="badge-tone-sm">Tono ${item.tone}</span>` : ''}</span>
+              <span class="cart-item-name">${item.name}${isKit ? '<span class="badge-kit-sm">KIT</span>' : ''}${item.tone ? `<span class="badge-tone-sm">Tono ${item.tone}</span>` : ''}</span>
               <div class="cart-item-submeta">
                 <span class="cart-brand-tag">${item.brand}</span>
                 <span>Cód: ${item.barcode}</span>
-                <span class="cart-stock-hint ${isStockWarning ? 'warning' : ''}">Stock: ${stock} disp.</span>
+                <span class="cart-stock-hint ${isStockWarning ? 'warning' : ''}">Stock: ${stock} ${isKit ? 'kits' : 'disp.'}</span>
               </div>
             </div>
           </div>
@@ -49541,15 +50474,17 @@ function initPOSSearchAndBarcode() {
     }
 
     dropdown.innerHTML = matches.map((p, idx) => {
+      const isKit = isProductKit(p);
+      const effStock = getKitEffectiveStock(p);
       let stockClass = "ok";
-      let stockText = `${p.stock} en stock`;
-      if (p.stock <= 0) { stockClass = "out"; stockText = "Agotado"; }
-      else if (p.stock <= p.minStock) { stockClass = "low"; stockText = `Bajo (${p.stock})`; }
+      let stockText = isKit ? `${effStock} kits` : `${effStock} en stock`;
+      if (effStock <= 0) { stockClass = "out"; stockText = "Agotado"; }
+      else if (effStock <= p.minStock) { stockClass = "low"; stockText = `Bajo (${effStock})`; }
 
       return `
         <div class="pos-search-item ${idx === 0 ? 'highlighted' : ''}" data-product-id="${p.id}">
           <div class="search-item-info">
-            <span class="search-item-title">${p.name}${p.tone ? `<span class="badge-tone-sm">Tono ${p.tone}</span>` : ''}</span>
+            <span class="search-item-title">${p.name}${isKit ? '<span class="badge-kit-sm">🎁 KIT</span>' : ''}${p.tone ? `<span class="badge-tone-sm">Tono ${p.tone}</span>` : ''}</span>
             <div class="search-item-meta">
               <span class="search-item-brand">${p.brand}</span>
               <span>· ${p.category}</span>
@@ -49758,15 +50693,41 @@ function confirmCheckoutAndExit() {
   const cashReceived = parseFloat(document.getElementById("checkout-cash-received")?.value) || totals.grandTotal;
   const cashChange = Math.max(0, cashReceived - totals.grandTotal);
 
-  // 1. Validar y descontar stock del inventario
-  const modifiedProds = [];
+  // 1. Validar y descontar stock del inventario (si es Kit, descuenta cada producto componente)
+  const modifiedMap = new Map();
   for (const item of acc.items) {
     const prod = state.products.find(p => p.id === item.productId);
-    if (prod) {
+    if (!prod) continue;
+
+    if (isProductKit(prod)) {
+      const kitInfo = getKitComponentsInfo(prod);
+      kitInfo.items.forEach(comp => {
+        if (!comp.product) return;
+        const deduct = comp.qty * item.quantity;
+        const prevCompStock = Number(comp.product.stock) || 0;
+        const newCompStock = Math.max(0, prevCompStock - deduct);
+        comp.product.stock = newCompStock;
+        comp.product.updated_at = new Date().toISOString();
+        modifiedMap.set(comp.product.id, comp.product);
+
+        recordKardexMovement(
+          "SALIDA",
+          comp.product,
+          deduct,
+          prevCompStock,
+          newCompStock,
+          `Venta Kit "${getProductDisplayName(prod)}" (x${item.quantity}) — Cuenta #${acc.id} (${acc.customerName})`,
+          `Pago: ${paymentMethod}${reference ? ` Ref: ${reference}` : ''} | Canal: ${channel}`
+        );
+      });
+      prod.updated_at = new Date().toISOString();
+      modifiedMap.set(prod.id, prod);
+    } else {
       const prevStock = prod.stock;
       const newStock = Math.max(0, prod.stock - item.quantity);
       prod.stock = newStock;
-      modifiedProds.push(prod);
+      prod.updated_at = new Date().toISOString();
+      modifiedMap.set(prod.id, prod);
 
       // Registrar movimiento de salida en el Kardex
       recordKardexMovement(
@@ -49780,6 +50741,14 @@ function confirmCheckoutAndExit() {
       );
     }
   }
+
+  // Recalcular stock automático de todos los kits afectados por los componentes descontados
+  const recalculatedKits = recalculateAllKitsStock();
+  recalculatedKits.forEach(k => {
+    k.updated_at = new Date().toISOString();
+    modifiedMap.set(k.id, k);
+  });
+  const modifiedProds = Array.from(modifiedMap.values());
 
   // 2. Crear registro de venta formal para el historial
   const saleRecord = {
@@ -49830,6 +50799,7 @@ function confirmCheckoutAndExit() {
   initPhotosManagerEvents();
   updatePhotosBadge();
   renderCatalogTable();
+  if (typeof renderKitsView === "function") renderKitsView();
   renderKardexTable();
   renderSalesHistoryView();
   updateSalesHistoryBadge();
@@ -51074,8 +52044,12 @@ function initUIEvents() {
   document.getElementById("kardex-filter-user")?.addEventListener("change", renderKardexTable);
   document.getElementById("kardex-search-input")?.addEventListener("input", renderKardexTable);
 
-  // Botón Nuevo Producto en Header
+  // Botón Nuevo Producto y Nuevo Kit en Header & Pestaña Kits
   document.getElementById("btn-open-new-product")?.addEventListener("click", () => openProductModal());
+  document.getElementById("btn-open-new-kit")?.addEventListener("click", () => openKitModal());
+  document.getElementById("btn-tab-new-kit")?.addEventListener("click", () => openKitModal());
+  document.getElementById("kits-search-input")?.addEventListener("input", renderKitsView);
+  document.getElementById("kits-filter-status")?.addEventListener("change", renderKitsView);
 
   // Imprimir reporte de stock
   document.getElementById("btn-print-stock-report")?.addEventListener("click", () => window.print());
@@ -51401,6 +52375,7 @@ function switchTab(tabId, pushHistory = true) {
     "tab-pos-accounts": "Cuentas de Clientes & Sistema de Salidas",
     "tab-scanner": "Pistola / Escáner de Código de Barras",
     "tab-catalog": "Catálogo de Productos & Control de Stock",
+    "tab-kits": "🎁 Kits & Combos de Inventario",
     "tab-photos": "📸 Gestor de Fotos & Catálogo Visual",
     "tab-kardex": "Kardex / Historial de Movimientos",
     "tab-barcode-generator": "Impresión de Etiquetas con Código de Barras",
@@ -51418,6 +52393,9 @@ function switchTab(tabId, pushHistory = true) {
   if (tabId === "tab-catalog") {
     restoreCatalogFilters();
     renderCatalogTable();
+  }
+  if (tabId === "tab-kits") {
+    renderKitsView();
   }
   if (tabId === "tab-kardex") renderKardexTable();
   if (tabId === "tab-barcode-generator") initBarcodeGeneratorTab();
@@ -51525,6 +52503,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initAuthSystem();
   initPOSSearchAndBarcode();
   initProductModal();
+  initKitModal();
   initImportExportModule();
   initCameraScanner();
   populateBrandFilters();
@@ -51535,6 +52514,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initPhotosManagerEvents();
   updatePhotosBadge();
   renderCatalogTable();
+  renderKitsView();
   renderKardexTable();
   renderRecentScansList();
   initBarcodeGeneratorTab();
