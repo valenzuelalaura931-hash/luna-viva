@@ -1,5 +1,23 @@
 [
   {
+    "id": "LV-1747",
+    "barcode": "770695377953",
+    "name": "Kit de Jalea Real",
+    "tone": "",
+    "category": "Capilar",
+    "brand": "Origen Botánico",
+    "cost": 85000,
+    "price": 118000,
+    "stock": 3,
+    "minStock": 1,
+    "location": "Boutique",
+    "notes": "",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla jalea real - linea.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla jalea real - linea.webp"
+    ]
+  },
+  {
     "id": "LV-1746",
     "barcode": "736372981394",
     "name": "Lip gloss juicy lips",
@@ -1235,7 +1253,7 @@
     "brand": "Bloomshell",
     "cost": 9215,
     "price": 18000,
-    "stock": 2,
+    "stock": 1,
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
@@ -1389,7 +1407,16 @@
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla jalea real - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla jalea real - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla jalea real - ritual.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla jalea real - caja.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla jalea real - infusion.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla jalea real - linea.webp"
+    ],
+    "description": "Un ritual capilar con un 87,3 % de ingredientes de origen natural, diseñado para nutrir e hidratar profundamente, fortalecer la fibra capilar, reducir el frizz y prevenir el quiebre, favoreciendo un cabello cada día más largo, suave, saludable y lleno de brillo.\n\nCada mascarilla incluye una infusión de Jalea Real y un mezclador, para que puedas activar tu ritual capilar y disfrutar de una experiencia sensorial con una textura irresistible y una fragancia que enamora.\n\nIdeal para todo tipo de cabello, incluyendo cabellos tinturados y decolorados que necesitan nutrición, fuerza y cuidado adicional."
   },
   {
     "id": "LV-1669",
@@ -1782,7 +1809,7 @@
   {
     "id": "LV-1009",
     "barcode": "770472104000",
-    "name": "Tratamiento plex",
+    "name": "Tratamiento intensivo plex",
     "category": "Capilar",
     "brand": "Origen Botánico",
     "cost": 25935,
@@ -1790,10 +1817,17 @@
     "stock": 5,
     "minStock": 2,
     "location": "Boutique",
-    "notes": "",
+    "notes": "{\"mainImage\":\"https://catalogo-luna-viva.vercel.app/img/lluvia%20de%20estrellas%20chocolate%20shampoo.webp\",\"images\":[\"https://catalogo-luna-viva.vercel.app/img/lluvia%20de%20estrellas%20chocolate%20shampoo.webp\"]}",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-27T19:59:45.007Z",
-    "tone": ""
+    "tone": "",
+    "image": "https://catalogo-luna-viva.vercel.app/img/lluvia%20de%20estrellas%20chocolate%20shampoo.webp",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - tratamiento plex - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - tratamiento plex - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - tratamiento plex - beneficios.webp"
+    ],
+    "description": "El Tratamiento Intensivo Plex a base de aguacate, banano y argán es un ritual ultra reparador 3 en 1 que combina ingredientes de origen botánico para transformar cabellos secos, maltratados y sin vida.\n\nSu fórmula ayuda a reparar, hidratar y fortalecer profundamente la fibra capilar, mejorando su resistencia, elasticidad y apariencia. También contribuye a proteger la cutícula frente a las agresiones ocasionadas por procesos químicos y herramientas térmicas, mientras ayuda a controlar el frizz, mejorar la peinabilidad y recuperar el brillo y la suavidad."
   },
   {
     "id": "LV-1010",
@@ -1809,7 +1843,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-27T20:00:19.326Z",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - tratamiento jalea real - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - tratamiento jalea real - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - tratamiento jalea real - editorial.webp"
+    ],
+    "description": "Combina el poder nutritivo de la jalea real con una fórmula enriquecida con 11 aminoácidos, provitamina B5 y aceite biotecnológico de microalgas, diseñada para transformar el cabello seco, maltratado, poroso y sin vida.\n\nSu fórmula fortalece, hidrata y ayuda a reparar la fibra capilar, mientras contribuye a sellar la cutícula, reducir la ruptura causada por el estrés mecánico y facilitar el desenredo. También ayuda a controlar el frizz y aporta suavidad, elasticidad y brillo para devolverle al cabello una apariencia más saludable y manejable.\n\nSu versatilidad permite utilizarlo como pre-shampoo, tratamiento o acondicionador, adaptándose a las necesidades de cada cabello y convirtiendo el cuidado capilar en un verdadero ritual de nutrición."
   },
   {
     "id": "LV-1011",
@@ -1825,7 +1865,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-27T20:00:03.110Z",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - shampoo jalea real - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - shampoo jalea real - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - shampoo jalea real - editorial.webp"
+    ],
+    "description": "El Shampoo de Jalea Real limpia suavemente mientras nutre la fibra capilar a profundidad, ayudando a recuperar la apariencia de un cabello seco, maltratado, poroso y sin vida. Su fórmula combina el poder nutritivo de la jalea real con aceite de microalgas biotecnológico, provitamina B5 y 11 aminoácidos para aportar nutrición, fuerza, hidratación y elasticidad.\n\nSu acción ayuda a fortalecer y nutrir el cabello desde la raíz, mientras contribuye a reparar la fibra capilar, sellar la cutícula y mejorar su apariencia. El resultado es un cabello más suave, brillante, flexible y manejable, con menos frizz.\n\nIdeal para cabellos secos, maltratados, opacos, deshidratados, porosos, rebeldes y sin vida, así como para aquellos con poco crecimiento o tendencia a la caída."
   },
   {
     "id": "LV-1012",
@@ -1841,7 +1887,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-25T22:19:12.172Z",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - shampoo menta y aji - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - shampoo menta y aji - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - shampoo menta y aji - beneficios.webp"
+    ],
+    "description": "El Shampoo Control Caspa de Menta y Ají combina activos de origen botánico con un activo especializado que ayuda a estimular el crecimiento y reducir la caída, mientras contribuye a controlar la caspa, la descamación y el exceso de sebo sin resecar el cuero cabelludo ni la fibra capilar.\n\nSu fórmula proporciona una limpieza suave y una sensación de frescura, ayudando a mantener el cuero cabelludo equilibrado y confortable. Inspirado en la tendencia de skinification capilar, transforma la limpieza diaria en un ritual de cuidado integral del cuero cabelludo y el cabello.\n\nIdeal para cabellos con caspa, descamación, exceso de grasa, sin volumen, opacos y con tendencia a la caída y al crecimiento lento. Amigable con cabellos naturales, vírgenes y tratados químicamente, y compatible con tratamientos de keratina."
   },
   {
     "id": "LV-1013",
@@ -1857,7 +1909,12 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - shampoo cebolla y argan.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - shampoo cebolla y argan.webp"
+    ],
+    "description": "El Shampoo S.O.S. de Cebolla y Argán combina ingredientes de origen natural con un activo especializado que ayuda a estimular el crecimiento y reducir la caída, mientras fortalece, repara e hidrata intensamente la fibra capilar.\n\nSu fórmula ayuda a recuperar la suavidad, el brillo y la manejabilidad del cabello, además de favorecer la retención de humedad y proteger la cutícula capilar frente a las agresiones diarias, incluyendo el daño ocasionado por procesos químicos y herramientas térmicas.\n\nIdeal para cabellos vírgenes, teñidos, decolorados y tratados químicamente, incluso con keratina."
   },
   {
     "id": "LV-1014",
@@ -1873,7 +1930,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-27T20:00:41.873Z",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - shampoo romero y eucalipto - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - shampoo romero y eucalipto - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - shampoo romero y eucalipto - beneficios.webp"
+    ],
+    "description": "El Shampoo Control Grasa de Romero y Eucalipto combina activos de origen botánico con un activo especializado que ayuda a estimular el crecimiento y reducir la caída, mientras regula el exceso de sebo del cuero cabelludo sin resecar la fibra capilar.\n\nSu fórmula proporciona una limpieza suave y sensación de frescura, ayudando a mantener el cabello limpio, ligero y con una apariencia saludable por más tiempo. Además, contribuye a equilibrar el cuero cabelludo y a mantener una adecuada hidratación, evitando la sensación de resequedad que pueden dejar los productos para cabello graso."
   },
   {
     "id": "LV-1015",
@@ -1889,7 +1952,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Origen Botanico/corporal/origen botanico - mantequilla perfumada - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/corporal/origen botanico - mantequilla perfumada - frente.webp",
+      "/catalogo-img/Origen Botanico/corporal/origen botanico - mantequilla perfumada - beneficios.webp"
+    ],
+    "description": "La Mantequilla Perfumada Corporal combina la riqueza de la manteca de karité orgánica con ingredientes de origen botánico para envolver la piel en una experiencia de nutrición, hidratación y suavidad intensiva.\n\nSu textura cremosa y emoliente ayuda a hidratar profundamente, nutrir y suavizar la piel, contribuyendo a reducir la pérdida de humedad y a mantenerla flexible, confortable y visiblemente saludable, sin dejar una sensación grasosa.\n\nEnriquecida con feromonas y una fragancia cautivadora, transforma el cuidado corporal en un ritual sensorial que deja la piel suave, luminosa y delicadamente perfumada. Sus finas partículas de brillo aportan un sutil efecto glow que realza la apariencia de la piel."
   },
   {
     "id": "LV-1016",
@@ -1905,7 +1974,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-25T22:19:47.511Z",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla bomba botanica - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla bomba botanica - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - mascarilla bomba botanica - beneficios.webp"
+    ],
+    "description": "Es un tratamiento intensivo formulado con activos de origen natural y botánico, aminoácidos, péptidos, colágeno, biotina y aceites naturales de aguacate y Cacay. Su fórmula penetra en la fibra capilar para brindar un cuidado profundo, ayudando a recuperar la apariencia de cabellos secos, opacos, porosos y severamente maltratados.\n\nContribuye a reparar la fibra capilar y mejorar la elasticidad, mientras ayuda a reducir el frizz, suavizar las puntas y facilitar el desenredo. También aporta protección frente a las agresiones ambientales y ayuda a devolverle al cabello su brillo y vitalidad natural."
   },
   {
     "id": "LV-1017",
@@ -1921,7 +1996,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-12-04T00:41:21.206Z",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - termoprotector mini - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - termoprotector mini - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - termoprotector - beneficios.webp"
+    ],
+    "description": "Un dúo irresistible para perfumar y cuidar tu cabello. Dos perfumes capilares 3 en 1 con feromonas y sin alcohol que ayudan a controlar el frizz, proteger del calor y facilitar el desenredado, dejando una estela de aroma que enamora.\n\nSu fórmula con activos de origen botánico, a base de múltiples aminoácidos y antioxidantes, ayuda a proteger la fibra capilar frente a las agresiones del día a día, como el calor, la radiación solar, la contaminación, la sal y el cloro. Además, facilita el desenredo en cabello húmedo y seco, ayuda a controlar el frizz y aporta brillo, suavidad y una apariencia más saludable.\n\nSu sistema de protección antioxidante ayuda a cuidar el cabello frente al estrés ambiental y las agresiones externas, contribuyendo a preservar la calidad de la fibra capilar, mientras perfuma, protege y desenreda."
   },
   {
     "id": "LV-1018",
@@ -1937,7 +2018,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-12-04T00:41:31.687Z",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - termoprotector azul - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - termoprotector azul - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - termoprotector - beneficios.webp"
+    ],
+    "description": "El Perfume Termoprotector Desenredante es un perfume capilar 3 en 1, sin alcohol, enriquecido con feromonas y una irresistible fragancia sensual, suave y duradera que convierte cada movimiento de tu cabello en una experiencia de atracción.\n\nSu fórmula con activos de origen botánico, a base de múltiples aminoácidos y antioxidantes, ayuda a proteger la fibra capilar frente a las agresiones del día a día, como el calor, la radiación solar, la contaminación, la sal y el cloro. Además, facilita el desenredo en cabello húmedo y seco, ayuda a controlar el frizz y aporta brillo, suavidad y una apariencia más saludable.\n\nSu sistema de protección antioxidante ayuda a cuidar el cabello frente al estrés ambiental y las agresiones externas, contribuyendo a preservar la calidad de la fibra capilar, mientras perfuma, protege y desenreda."
   },
   {
     "id": "LV-1019",
@@ -1953,7 +2040,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - termoprotector rosado - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - termoprotector rosado - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - termoprotector - beneficios.webp"
+    ],
+    "description": "El Perfume Termoprotector Desenredante es un perfume capilar 3 en 1, sin alcohol, enriquecido con feromonas y una irresistible fragancia sensual, suave y duradera que convierte cada movimiento de tu cabello en una experiencia de atracción.\n\nSu fórmula con activos de origen botánico, a base de múltiples aminoácidos y antioxidantes, ayuda a proteger la fibra capilar frente a las agresiones del día a día, como el calor, la radiación solar, la contaminación, la sal y el cloro. Además, facilita el desenredo en cabello húmedo y seco, ayuda a controlar el frizz y aporta brillo, suavidad y una apariencia más saludable.\n\nSu sistema de protección antioxidante ayuda a cuidar el cabello frente al estrés ambiental y las agresiones externas, contribuyendo a preservar la calidad de la fibra capilar, mientras perfuma, protege y desenreda."
   },
   {
     "id": "LV-1020",
@@ -2381,7 +2474,7 @@
   {
     "id": "LV-1040",
     "barcode": "770770202507",
-    "name": "Keratina mediana",
+    "name": "Keratina x250ml mediana",
     "category": "Capilar",
     "brand": "Origen Botánico",
     "cost": 43130,
@@ -2389,10 +2482,17 @@
     "stock": 2,
     "minStock": 2,
     "location": "Boutique",
-    "notes": "",
+    "notes": "{\"mainImage\":\"https://catalogo-luna-viva.vercel.app/img/lluvia%20de%20estrellas%20chocolate%20shampoo.webp\",\"images\":[\"https://catalogo-luna-viva.vercel.app/img/lluvia%20de%20estrellas%20chocolate%20shampoo.webp\"]}",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-27T20:03:06.423Z",
-    "tone": ""
+    "tone": "",
+    "image": "https://catalogo-luna-viva.vercel.app/img/lluvia%20de%20estrellas%20chocolate%20shampoo.webp",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - keratina mediana - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - keratina mediana - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - keratina - antes y despues.webp"
+    ],
+    "description": "Transforma tu cabello y dale una nueva dimensión de suavidad, brillo y manejabilidad. Nuestro kit de Keratina (250 ml) es un tratamiento de alisado de origen botánico, libre de formol, vegano y sin testeo en animales, formulado con una poderosa combinación de 12 aceites naturales.\n\nSu fórmula ayuda a reducir el frizz y el encrespamiento, alinear la fibra capilar y facilitar el peinado, para conseguir un cabello visiblemente más liso, suave, brillante y manejable. Es ideal para quienes buscan disminuir el uso diario de herramientas térmicas y disfrutar de un cabello más fácil de controlar incluso después del lavado.\n\nSu resultado puede mantenerse entre 3 y 5 meses, dependiendo del tipo de cabello, la aplicación y los cuidados posteriores. Además, cuenta con dos métodos de aplicación que permiten adaptar el procedimiento a diferentes necesidades y tipos de cabello.\n\nCon una delicada fragancia de coco y sin olores fuertes, el Kit Keratina Evolución transforma el ritual de alisado en una experiencia de belleza más consciente."
   },
   {
     "id": "LV-1041",
@@ -3036,7 +3136,14 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Origen Botanico/corporal/origen botanico - bronceador zanahoria - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/corporal/origen botanico - bronceador zanahoria - frente.webp",
+      "/catalogo-img/Origen Botanico/corporal/origen botanico - bronceador zanahoria - playa 1.webp",
+      "/catalogo-img/Origen Botanico/corporal/origen botanico - bronceador zanahoria - playa 2.webp"
+    ],
+    "description": "Descubre Ritual de Sol, el bronceador con aceite de zanahoria que convierte la exposición al sol en un ritual de belleza inspirado en la naturaleza. Su fórmula combina el poder del sol con una selección de aceites botánicos provenientes de frutos y semillas, diseñados para acompañar tu piel durante el bronceado y ayudar a conseguir un tono dorado, uniforme, luminoso y de apariencia saludable.\n\nSu formato en spray facilita una aplicación cómoda y uniforme, mientras sus ingredientes de origen botánico envuelven la piel en una experiencia sensorial que celebra el encuentro entre el sol y la naturaleza."
   },
   {
     "id": "LV-1072",
@@ -7802,7 +7909,7 @@
     "brand": "Prosa",
     "cost": 10800,
     "price": 20000,
-    "stock": 2,
+    "stock": 1,
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
@@ -9777,7 +9884,7 @@
     "brand": "Bloomshell",
     "cost": 16340,
     "price": 30000,
-    "stock": 1,
+    "stock": 0,
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
@@ -10046,17 +10153,24 @@
     "id": "LV-1398",
     "barcode": "770770301200",
     "name": "Keratina x120ml pequeña",
-    "category": "Maquillaje",
+    "category": "Capilar",
     "brand": "Origen Botánico",
     "cost": 25175,
     "price": 37000,
     "stock": 5,
     "minStock": 1,
     "location": "Boutique",
-    "notes": "",
+    "notes": "{\"mainImage\":\"https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp\",\"images\":[\"https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp\"]}",
     "created_at": "2026-11-10T01:39:54.870774+00:00",
     "updated_at": "2026-11-30T01:08:05.349Z",
-    "tone": ""
+    "tone": "",
+    "image": "https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp",
+    "mainImage": "/catalogo-img/Origen Botanico/capilar/origen botanico - keratina x120ml - frente.webp",
+    "images": [
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - keratina x120ml - frente.webp",
+      "/catalogo-img/Origen Botanico/capilar/origen botanico - keratina - antes y despues.webp"
+    ],
+    "description": "Transforma tu cabello y dale una nueva dimensión de suavidad, brillo y manejabilidad. Nuestro kit de Keratina (120 ml) es un tratamiento de alisado de origen botánico, libre de formol, formulado con una poderosa combinación de 12 aceites naturales.\n\nSu fórmula ayuda a reducir el frizz y el encrespamiento, alinear la fibra capilar y facilitar el peinado, para conseguir un cabello visiblemente más liso, suave, brillante y manejable. Es ideal para quienes buscan disminuir el uso diario de herramientas térmicas y disfrutar de un cabello más fácil de controlar incluso después del lavado.\n\nSu resultado puede mantenerse entre 3 y 5 meses, dependiendo del tipo de cabello, la aplicación y los cuidados posteriores. Además, cuenta con dos métodos de aplicación que permiten adaptar el procedimiento a diferentes necesidades y tipos de cabello.\n\nCon una delicada fragancia de coco y sin olores fuertes, el Kit Keratina Evolución transforma el ritual de alisado en una experiencia de belleza más consciente."
   },
   {
     "id": "LV-1399",
