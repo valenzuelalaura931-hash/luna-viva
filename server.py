@@ -24,9 +24,8 @@ if len(sys.argv) > 1:
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Configuración de Nube Supabase (Luna Viva)
-import base64
-SUPABASE_URL = 'https://oytdvgeyvuxqafxmgtcp.supabase.co/rest/v1'
-SUPABASE_KEY = base64.b64decode('c2JfcHVibGlzaGFibGVfX29HOHNXNU4yVTdCZzAxOHdmUEwzd18zeFdpald0aA==').decode('utf-8')
+SUPABASE_URL = 'https://zjwvqwjcmskbavphmvqh.supabase.co/rest/v1'
+SUPABASE_KEY = 'sb_publishable_jJiN-s_KiE4k-AdHO03ZAw_smfxh7p1'
 SUPABASE_HEADERS = {
     'apikey': SUPABASE_KEY,
     'Authorization': f'Bearer {SUPABASE_KEY}',

@@ -441,10 +441,13 @@
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
-    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo - candy love tono 03.webp",
+    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo candy love - tono 01.avif",
     "images": [
-      "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo - candy love tono 03.webp"
-    ]
+      "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo candy love - tono 01.avif",
+      "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo candy love - tono 03.avif"
+    ],
+    "toneImage": "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo candy love - tono 03.avif",
+    "description": "💖 RUBOR EN POLVO CANDY LOVE – PÚRPURE ✨\n\nAñade un toque de frescura a tu rostro con el Rubor Candy Love de Purpure. Su fórmula suave y de acabado natural se difumina fácilmente sobre la piel, realzando tus mejillas con un tono dulce, vibrante y radiante.\n\n¡Dale vida y color a tu piel con un rubor que enamora!"
   },
   {
     "id": "LV-1734",
@@ -1503,7 +1506,13 @@
     "minStock": 1,
     "location": "Boutique",
     "notes": "",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Otros/accesorios/otros - kit de brochas rosadas x10 - set completo.webp",
+    "images": [
+      "/catalogo-img/Otros/accesorios/otros - kit de brochas rosadas x10 - set completo.webp",
+      "/catalogo-img/Otros/accesorios/otros - kit de brochas rosadas x10 - estuche.webp"
+    ],
+    "description": "¡Dale un toque de color a tu rutina de maquillaje! 💗 El Kit de Brochas Fucsias x 10 es perfecto para aplicar, difuminar y perfeccionar tu maquillaje con mayor precisión, tanto en el rostro como en los ojos.\n\nIncluye 10 brochas de diferentes tamaños y formas, ideales para trabajar productos como base, polvo, rubor, contorno, iluminador y sombras. Sus cerdas suaves facilitan una aplicación uniforme, mientras que sus mangos fucsias y detalles metálicos aportan un diseño moderno y llamativo.\n\nAdemás, viene en una práctica bolsa holográfica rosada, perfecta para mantener tus brochas organizadas, protegidas y listas para llevar a cualquier lugar."
   },
   {
     "id": "LV-1676",
@@ -3386,11 +3395,11 @@
     "updated_at": "2026-12-05T22:55:14.571Z",
     "tone": "",
     "image": "https://catalogo-luna-viva.vercel.app/catalogo-img/Girly/girly%20-%20gel%20hidratante%20aloe%20vera.webp",
-    "mainImage": "/catalogo-img/Girly/girly - gel hidratante aloe vera.webp",
+    "mainImage": "/catalogo-img/Purpure/skincare/purpure - gel hidratante aloe vera - frente.webp",
     "images": [
-      "/catalogo-img/Girly/girly - gel hidratante aloe vera.webp",
-      "/catalogo-img/Girly/girly - gel hidratante aloe vera1.webp"
-    ]
+      "/catalogo-img/Purpure/skincare/purpure - gel hidratante aloe vera - frente.webp"
+    ],
+    "description": "🌿 Gel de Aloe Vera 🌿\n\nUn gel refrescante y ligero para el cuidado facial y corporal. Formulado con Aloe vera, Ácido hialurónico y extractos naturales de caléndula y hamamelis, que ayudan a hidratar, calmar y revitalizar la piel.\n\n✨ Su combinación perfecta controla la humedad natural, dejando tu piel suave, fresca y saludable, sin sensación grasosa ni brillo."
   },
   {
     "id": "LV-1073",
@@ -3407,10 +3416,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Skincare/Purpure- Agua micelar con niacinamida - x220ml.webp",
+    "mainImage": "/catalogo-img/Purpure/skincare/purpure - agua micelar pepino y manzanilla - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Skincare/Purpure- Agua micelar con niacinamida - x220ml.webp"
-    ]
+      "/catalogo-img/Purpure/skincare/purpure - agua micelar pepino y manzanilla - frente.webp"
+    ],
+    "description": "El Agua Micelar con Pepino y Manzanilla de Purpure es un limpiador suave que desmaquilla, tonifica e hidrata la piel sin dejar sensación grasosa.\n\nInfundida con extractos naturales de pepino y manzanilla, refresca y calma, ayudando a remover el maquillaje y eliminar impurezas para dejar el rostro limpio, suave y revitalizado. Sin parabenos y dermatológicamente testada, ideal para todo tipo de piel, incluso las más sensibles. Contenido: 250 ml."
   },
   {
     "id": "LV-1074",
@@ -3469,10 +3479,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Bioaqua/Rosas y acido hialuronico/bioaqua - tonico facial - rosas y acido hialuronico.webp",
+    "mainImage": "/catalogo-img/Purpure/skincare/purpure - tonico facial de rosas colageno 250ml - frente.webp",
     "images": [
-      "/catalogo-img/Bioaqua/Rosas y acido hialuronico/bioaqua - tonico facial - rosas y acido hialuronico.webp"
-    ]
+      "/catalogo-img/Purpure/skincare/purpure - tonico facial de rosas colageno 250ml - frente.webp"
+    ],
+    "description": "🌹 AGUA DE ROSAS + COLÁGENO – TÓNICO FACIAL Y CORPORAL ✨\n\nRefresca y consiente tu piel con el Tónico Facial Agua de Rosas + Colágeno de Purpure. Su fórmula delicada ayuda a calmar, equilibrar y revitalizar la piel, dejándola fresca, suave y con un aspecto radiante. 🌸\n\nEs ideal para complementar tu rutina de limpieza diaria. Prepara la piel para recibir tu sérum o crema hidratante y te regala un momento de frescura con el suave aroma de las rosas. 💕\n\nPara todo tipo de piel · Contenido: 250 ml."
   },
   {
     "id": "LV-1077",
@@ -3489,11 +3500,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Bioaqua/Rosas y acido hialuronico/bioaqua - crema facial - rosas y acido hialuronico.webp",
+    "mainImage": "/catalogo-img/Purpure/skincare/purpure - espuma de rosas facial - frente.webp",
     "images": [
-      "/catalogo-img/Bioaqua/Rosas y acido hialuronico/bioaqua - crema facial - rosas y acido hialuronico.webp",
-      "/catalogo-img/Bioaqua/Rosas y acido hialuronico/bioaqua - crema facial - rosas y acido hialuronico1.webp"
-    ]
+      "/catalogo-img/Purpure/skincare/purpure - espuma de rosas facial - frente.webp"
+    ],
+    "description": "🌹 ROSAS – ESPUMA FACIAL ✨\n\nLimpia y consiente tu piel con la Espuma Facial de Rosas Purpure. Su textura ligera y suave, rica en extractos de rosa, elimina impurezas y residuos de maquillaje mientras ayuda a mantener la hidratación, dejando el rostro suave, nutrido y radiante. 💧\n\nEs perfecta para pieles secas y para iniciar tu rutina diaria de cuidado facial, con un toque de frescura en cada uso. 💕 Contenido: 200 ml."
   },
   {
     "id": "LV-1078",
@@ -3510,10 +3521,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Skincare/Purpure- Tonico de hamamelis - x250ml.webp",
+    "mainImage": "/catalogo-img/Purpure/skincare/purpure - espuma facial de hamamelis - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Skincare/Purpure- Tonico de hamamelis - x250ml.webp"
-    ]
+      "/catalogo-img/Purpure/skincare/purpure - espuma facial de hamamelis - frente.webp"
+    ],
+    "description": "🌿 HAMAMELIS – ESPUMA FACIAL ✨\n\nLimpia y equilibra tu piel con la Espuma Facial de Hamamelis Purpure. Su textura ligera y suave elimina impurezas y residuos de maquillaje mientras ayuda a controlar el exceso de grasa, dejando el rostro fresco, limpio y con un acabado mate. 💧\n\nEs perfecta para pieles grasas y para iniciar tu rutina diaria de cuidado facial, ayudando a reducir el brillo en cada uso. 💚 Contenido: 200 ml."
   },
   {
     "id": "LV-1079",
@@ -3596,10 +3608,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - llavero en splash - candy bum.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - body splash sweet candy infantil - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - llavero en splash - candy bum.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - body splash sweet candy infantil - frente.webp"
+    ],
+    "description": "El Body Splash Infantil Sweet Candy de Mini Purpure está diseñado para acompañar a los niños en su día a día con una fragancia suave, dulce, fresca y divertida.\n\nSu fórmula ligera deja una agradable sensación de frescura después del baño o antes de salir, permitiendo que los pequeños disfruten de un aroma encantador y delicado. ✨ Frescura, ternura y diversión en cada rociada. Contenido: 140 ml."
   },
   {
     "id": "LV-1083",
@@ -3620,7 +3633,8 @@
     "images": [
       "/catalogo-img/Purpure/Splash/purpure - splash mini nuevo- piña colada.webp",
       "/catalogo-img/Purpure/Splash/purpure - splash mini nuevo- piña colada1.webp"
-    ]
+    ],
+    "description": "🍍 PIÑA COLADA SPLASH CORPORAL ✨\n\nDéjate envolver por el lado más tropical y refrescante del verano con Piña Colada Splash Corporal de Purpure. Una fragancia fresca y dulce de piña y coco cremoso que refresca y perfuma la piel y el cabello, dejando un aroma delicioso para acompañarte durante todo el día.\n\nPerfecto para usar después del baño o reaplicar cada vez que quieras revivir su irresistible aroma tropical.\n\nAroma: Piña Colada · Contenido: 100 ml / 3.3 fl. oz."
   },
   {
     "id": "LV-1084",
@@ -3637,10 +3651,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash grande - birthday cake.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash corporal birthday cake 100ml - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash grande - birthday cake.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash corporal birthday cake 100ml - frente.webp"
+    ],
+    "description": "🍰 BIRTHDAY CAKE SPLASH CORPORAL ✨\n\nDéjate envolver por el lado más dulce y delicado del pastel de cumpleaños con Birthday Cake Splash Corporal de Purpure. Una fragancia dulce, delicada y sutil con hermosos destellos que refresca y perfuma la piel y el cabello, dejando un aroma delicioso para acompañarte durante todo el día.\n\nPerfecto para usar después del baño o reaplicar cada vez que quieras revivir su irresistible aroma a pastelito.\n\nAroma: Birthday Cake / Pastel de cumpleaños · Contenido: 100 ml / 3.3 fl. oz."
   },
   {
     "id": "LV-1085",
@@ -3661,7 +3676,8 @@
     "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash mini nuevo- maracuyazo.webp",
     "images": [
       "/catalogo-img/Purpure/Splash/purpure - splash mini nuevo- maracuyazo.webp"
-    ]
+    ],
+    "description": "🍈 MARACUYAZO SPLASH CORPORAL ✨\n\nDéjate envolver por el lado más tropical y vibrante del maracuyá con Maracuyazo Splash Corporal de Purpure. Una fragancia tropical, dulce y refrescante con hermosos destellos que refresca y perfuma la piel y el cabello, dejando un aroma delicioso para acompañarte durante todo el día.\n\nPerfecto para usar después del baño o reaplicar cada vez que quieras revivir su irresistible aroma a maracuyá.\n\nAroma: Maracuyazo / Maracuyá · Contenido: 100 ml / 3.3 fl. oz."
   },
   {
     "id": "LV-1086",
@@ -3678,11 +3694,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash grande nuevo- bubble gum.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash corporal bubble gum 100ml - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash grande nuevo- bubble gum.webp",
-      "/catalogo-img/Purpure/Splash/purpure - splash grande nuevo- bubble gum1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash corporal bubble gum 100ml - frente.webp"
+    ],
+    "description": "🍬 BUBBLE GUM – MINI SPLASH CORPORAL ✨\n\nDivertido, dulce y lleno de energía. Este mini splash corporal con aroma a chicle te envuelve en una fragancia fresca y azucarada que despierta recuerdos felices y sonrisas instantáneas.\n\nSu textura ligera refresca la piel y el cabello al instante, dejando un aroma alegre y juvenil que te acompaña todo el día. Gracias a su tamaño mini de 100 ml, es perfecto para llevar contigo a todos lados y reaplicar cuando quieras sentirte fresca, divertida y con un toque dulce irresistible."
   },
   {
     "id": "LV-1087",
@@ -3699,11 +3715,12 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash grande nuevo- caramel.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash corporal caramel crush 100ml - frente.avif",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash grande nuevo- caramel.webp",
-      "/catalogo-img/Purpure/Splash/purpure - splash grande nuevo- caramel1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash corporal caramel crush 100ml - frente.avif",
+      "/catalogo-img/Purpure/corporal/purpure - splash corporal caramel crush 100ml - caramelos.webp"
+    ],
+    "description": "🍬 CARAMEL CRUSH – SPLASH MINI CORPORAL ✨\n\nDéjate envolver por una fragancia dulce y juguetona que despierta sonrisas desde el primer instante. Este splash corporal con aroma a caramelo combina notas azucaradas y suaves que recuerdan a un dulce recién abierto. Su fórmula ligera refresca tu piel y cabello mientras deja un rastro irresistible, coqueto y delicioso.\n\nPerfecto para llevar contigo a todas partes, reaplicar durante el día y sentirte siempre fresca, dulce y llena de encanto. Ideal para quienes aman los aromas tiernos y divertidos. Contenido: 100 ml."
   },
   {
     "id": "LV-1088",
@@ -3720,11 +3737,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash grande - watermelon 1.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash corporal watermelon 100ml - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash grande - watermelon 1.webp",
-      "/catalogo-img/Purpure/Splash/purpure - splash grande - watermelon.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash corporal watermelon 100ml - frente.webp"
+    ],
+    "description": "🍉 WATERMELON SPLASH CORPORAL ✨\n\n¡Frescura que huele a verano! Watermelon Splash Corporal de Purpure envuelve tu piel y cabello con un delicioso aroma inspirado en la sandía: frutal, dulce, fresco y súper divertido.\n\nSu fórmula contiene vitaminas y está pensada para perfumar el cuerpo con una fragancia ligera y refrescante, perfecta para reaplicar durante el día. Su tamaño mini de 100 ml es ideal para llevar en la cartera, de viaje o a todas partes.\n\nAroma: Watermelon / Sandía · Contenido: 100 ml / 3.3 fl. oz."
   },
   {
     "id": "LV-1089",
@@ -3741,11 +3758,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-27T20:12:26.438Z",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla pequeña/purpure -mantequilla mini nueva - strawberry.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash corporal strawberry 100ml - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/mantequilla pequeña/purpure -mantequilla mini nueva - strawberry.webp",
-      "/catalogo-img/Purpure/mantequilla pequeña/purpure -mantequilla mini nueva - strawberry1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash corporal strawberry 100ml - frente.webp"
+    ],
+    "description": "🍓 STRAWBERRY SPLASH CORPORAL ✨\n\nDéjate envolver por el lado más dulce y divertido de la fresa con Strawberry Splash Corporal de Purpure. Una fragancia frutal, dulce y alegre que refresca y perfuma la piel y el cabello, dejando un aroma delicioso para acompañarte durante todo el día.\n\nPerfecto para usar después del baño o reaplicar cada vez que quieras revivir su irresistible aroma a fresa.\n\nAroma: Strawberry / Fresa · Contenido: 100 ml / 3.3 fl. oz."
   },
   {
     "id": "LV-1090",
@@ -3762,11 +3779,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - vainilla chill.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash 250ml vainilla dreams - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - vainilla chill.webp",
-      "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - vainilla chill1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash 250ml vainilla dreams - frente.webp"
+    ],
+    "description": "🍦 VAINILLA DREAMS – BODY SPLASH ✨\n\n¡Cálido, dulce y acogedor! Vainilla Dreams Body Splash de Purpure es una fragancia corporal creada para envolver tu piel con un aroma cálido y envolvente de vainilla, dulce y tentador.\n\nSu presentación en spray permite una aplicación ligera y práctica, perfecta para usar después del baño o reaplicar durante el día cuando quieras sentirte fresca y perfumada.\n\nContenido: 250 ml / 8.4 fl. oz."
   },
   {
     "id": "LV-1091",
@@ -3806,7 +3823,8 @@
     "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash grande - birthday cake.webp",
     "images": [
       "/catalogo-img/Purpure/Splash/purpure - splash grande - birthday cake.webp"
-    ]
+    ],
+    "description": "🎂 BIRTHDAY CAKE – BODY SPLASH ✨\n\n¡Dulce, alegre y para celebrar todos los días! Birthday Cake Body Splash de Purpure es una fragancia corporal creada para envolver tu piel con un delicioso aroma dulce inspirado en un pastel de cumpleaños.\n\nSu presentación en spray permite una aplicación ligera y práctica, perfecta para usar después del baño o reaplicar durante el día cuando quieras sentirte fresca y perfumada.\n\nContenido: 250 ml / 8.4 fl. oz."
   },
   {
     "id": "LV-1093",
@@ -3827,7 +3845,8 @@
     "images": [
       "/catalogo-img/Purpure/Splash/purpure - splash grande - sexy champagne.webp",
       "/catalogo-img/Purpure/Splash/purpure - splash grande - sexy champagne1.webp"
-    ]
+    ],
+    "description": "🥂 SEXY CHAMPAGNE – BODY SPLASH ✨\n\n¡Elegante, sofisticado y seductor! Sexy Champagne Body Splash de Purpure es una fragancia corporal creada para envolver tu piel con un aroma sofisticado inspirado en el champán.\n\nSu presentación en spray permite una aplicación ligera y práctica, perfecta para usar después del baño o reaplicar durante el día cuando quieras sentirte fresca y perfumada.\n\nContenido: 250 ml / 8.4 fl. oz."
   },
   {
     "id": "LV-1094",
@@ -3844,10 +3863,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-27T20:14:04.494Z",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash grande - birthday cake.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash nuevo 200ml birthday cake - frente.avif",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash grande - birthday cake.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash nuevo 200ml birthday cake - frente.avif"
+    ],
+    "description": "🍰 BIRTHDAY CAKE – SPLASH CORPORAL 💕✨\n\nDisfruta una fragancia dulce, suave y deliciosa con Birthday Cake de Purpure, un splash corporal diseñado para perfumar y refrescar la piel y el cabello con un aroma inspirado en un irresistible pastelito recién hecho, con hermosos destellos que dejan tu piel radiante. 🧁✨\n\nSu fórmula ligera es ideal para utilizar después del baño o en cualquier momento del día, dejando una sensación fresca y un aroma agradable. Además, su presentación de 200 ml es perfecta para disfrutar de tu fragancia favorita todos los días. 💦🌸\n\nAroma: Birthday Cake / Pastelito dulce 🍰 · Contenido: 200 ml / 6.7 fl. oz."
   },
   {
     "id": "LV-1095",
@@ -3864,11 +3884,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-12-05T22:48:23.335Z",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash grande nuevo- bubble gum.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash nuevo 200ml bubble gum - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash grande nuevo- bubble gum.webp",
-      "/catalogo-img/Purpure/Splash/purpure - splash grande nuevo- bubble gum1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash nuevo 200ml bubble gum - frente.webp"
+    ],
+    "description": "🍬 BUBBLE GUM – SPLASH CORPORAL 💕✨\n\nDisfruta una fragancia dulce, divertida y deliciosa con Bubble Gum de Purpure, un splash corporal diseñado para perfumar y refrescar la piel y el cabello con un aroma inspirado en el irresistible sabor del chicle. 🍬✨\n\nSu fórmula ligera con vitaminas es ideal para utilizar después del baño o en cualquier momento del día, dejando una sensación fresca y un aroma agradable. Además, su presentación de 200 ml es perfecta para disfrutar de tu fragancia favorita todos los días. 💦🌸\n\nAroma: Bubble Gum / Chicle 🍬 · Contenido: 200 ml / 6.7 fl. oz."
   },
   {
     "id": "LV-1096",
@@ -3885,11 +3905,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash grande - watermelon 1.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash nuevo 200ml watermelon - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash grande - watermelon 1.webp",
-      "/catalogo-img/Purpure/Splash/purpure - splash grande - watermelon.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash nuevo 200ml watermelon - frente.webp"
+    ],
+    "description": "🍉 WATERMELON – SPLASH CORPORAL 💕✨\n\nDisfruta una fragancia fresca, jugosa y deliciosa con Watermelon de Purpure, un splash corporal diseñado para perfumar y refrescar la piel y el cabello con un aroma inspirado en la irresistible frescura de la sandía. 🍉💧\n\nSu fórmula ligera con vitaminas es ideal para utilizar después del baño o en cualquier momento del día, dejando una sensación fresca y un aroma agradable. Además, su presentación de 200 ml es perfecta para disfrutar de tu fragancia favorita todos los días. 💦🌸\n\nAroma: Watermelon / Sandía 🍉 · Contenido: 200 ml / 6.7 fl. oz."
   },
   {
     "id": "LV-1097",
@@ -3907,10 +3927,11 @@
     "updated_at": "2026-12-05T22:52:30.267Z",
     "image": "https://catalogo-luna-viva.vercel.app/catalogo-img/Purpure/Splash/purpure%20-%20splash%20mini%20nuevo-%20maracuyazo.webp",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash mini nuevo- maracuyazo.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash nuevo 200ml maracuyazo - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash mini nuevo- maracuyazo.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash nuevo 200ml maracuyazo - frente.webp"
+    ],
+    "description": "🍈 MARACUYAZO – SPLASH CORPORAL 💛🌴\n\nDisfruta una fragancia tropical, dulce y fresca con Maracuyazo de Purpure, un splash corporal diseñado para perfumar y refrescar la piel y el cabello con un aroma inspirado en la irresistible frescura del maracuyá. 🍈✨\n\nSu fórmula ligera con vitaminas es ideal para utilizar después del baño o en cualquier momento del día, dejando una sensación fresca y un aroma agradable. Además, su presentación de 200 ml es perfecta para disfrutar de tu fragancia favorita todos los días. 💦🌸\n\nAroma: Maracuyazo / Maracuyá 🍈 · Contenido: 200 ml / 6.7 fl. oz."
   },
   {
     "id": "LV-1098",
@@ -3927,11 +3948,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-27T20:14:32.527Z",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash mini nuevo- piña colada.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash nuevo 200ml pina colada - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash mini nuevo- piña colada.webp",
-      "/catalogo-img/Purpure/Splash/purpure - splash mini nuevo- piña colada1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash nuevo 200ml pina colada - frente.webp"
+    ],
+    "description": "🍍 PIÑA COLADA – SPLASH CORPORAL 💕🥥\n\nDisfruta una fragancia tropical, dulce y deliciosa con Piña Colada de Purpure, un splash corporal diseñado para perfumar y refrescar la piel y el cabello con un aroma inspirado en la irresistible combinación de piña y coco. 🍍🥥✨\n\nAdemás, contiene hermosos destellos que aportan un brillo sutil y radiante a tu piel, para que luzcas luminosa en cualquier momento. ✨💖 Su fórmula ligera con vitaminas es ideal para utilizar después del baño o en cualquier momento del día, y su presentación de 200 ml es perfecta para disfrutar de tu fragancia favorita todos los días. 💦🌸\n\nAroma: Piña Colada 🍍🥥 · Contenido: 200 ml / 6.7 fl. oz."
   },
   {
     "id": "LV-1099",
@@ -3948,10 +3969,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash grande nuevo - girl boss1.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash nuevo 200ml girl boss - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash grande nuevo - girl boss1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash nuevo 200ml girl boss - frente.webp"
+    ],
+    "description": "🌸 GIRL BOSS – SPLASH CORPORAL 💕✨\n\nDisfruta una fragancia floral, fresca y encantadora con Girl Boss de Purpure, un splash corporal diseñado para perfumar y refrescar la piel y el cabello con un aroma floral y fresco, delicado y femenino. 🌷✨\n\nSu fórmula ligera con vitaminas es ideal para utilizar después del baño o en cualquier momento del día, dejando una sensación fresca y un aroma agradable. Además, su presentación de 200 ml es perfecta para disfrutar de tu fragancia favorita todos los días. 💦🌸\n\nAroma: Girl Boss / Floral y fresco 🌸 · Contenido: 200 ml / 6.7 fl. oz."
   },
   {
     "id": "LV-1100",
@@ -3968,11 +3990,11 @@
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla grande/purpure -Exfoliante grande - piña colada.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - exfoliante pina colada - frente.avif",
     "images": [
-      "/catalogo-img/Purpure/mantequilla grande/purpure -Exfoliante grande - piña colada.webp",
-      "/catalogo-img/Purpure/mantequilla grande/purpure -Exfoliante grande - piña colada1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - exfoliante pina colada - frente.avif"
+    ],
+    "description": "🍍 EXFOLIANTE CORPORAL PIÑA COLADA ✨🥥\n\nDale un toque tropical a tu rutina de cuidado corporal. El Exfoliante Piña Colada de Purpure presenta una suave textura granulada de color amarillo y un delicioso aroma tropical a piña y coco que ayuda a renovar la piel, dejándola suave, limpia y perfumada.\n\nUna opción ideal para complementar tus momentos de spa y cuidado personal en casa."
   },
   {
     "id": "LV-1101",
@@ -3989,11 +4011,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande nueva - maracuyazo.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla nueva 250ml blueberry - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande nueva - maracuyazo.webp",
-      "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande nueva - maracuyazo1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla nueva 250ml blueberry - frente.webp"
+    ],
+    "description": "🫐 BLUEBERRY – MANTEQUILLA CORPORAL 💜\n\nHidratación intensiva para tu piel. Mantequilla Corporal Blueberry de Purpure es una crema nutritiva que aporta frescura natural y un brillo delicado, con un dulce y refrescante aroma a arándano (blueberry).\n\nSu textura cremosa se desliza fácilmente, se absorbe rápido sin dejar sensación grasosa y su aroma te acompaña durante todo el día. 🛁\n\nAroma: Blueberry / Arándano · Contenido: 250 ml."
   },
   {
     "id": "LV-1102",
@@ -4010,11 +4032,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande nueva - maracuyazo.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla nueva 250ml mango crush - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande nueva - maracuyazo.webp",
-      "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande nueva - maracuyazo1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla nueva 250ml mango crush - frente.webp"
+    ],
+    "description": "🥭 MANGO CRUSH – MANTEQUILLA CORPORAL 💛\n\nHidratación intensiva para tu piel. Mantequilla Corporal Mango Crush de Purpure es una crema nutritiva que aporta frescura natural y un brillo delicado, con un aroma tropical, dulce y fresco a mango.\n\nSu textura cremosa se desliza fácilmente, se absorbe rápido sin sensación grasosa y su delicioso aroma te acompaña durante todo el día. 🛁\n\nAroma: Mango Crush / Mango · Contenido: 250 ml."
   },
   {
     "id": "LV-1103",
@@ -4032,11 +4054,11 @@
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "image": "https://catalogo-luna-viva.vercel.app/catalogo-img/Purpure/kits/Purpure-%20cartuchera%20sweet%20cherry.webp",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/kits/Purpure- cartuchera sweet cherry.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla nueva 250ml sweet cherry - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera sweet cherry.webp",
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera sweet cherry1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla nueva 250ml sweet cherry - frente.webp"
+    ],
+    "description": "🍒 SWEET CHERRY – MANTEQUILLA CORPORAL ❤️\n\nHidratación intensiva para tu piel. Mantequilla Corporal Sweet Cherry de Purpure es una crema nutritiva que aporta frescura natural y un brillo delicado, con un dulce y encantador aroma a cereza.\n\nSu textura cremosa se desliza fácilmente, se absorbe rápido sin sensación grasosa y su delicioso aroma te acompaña durante todo el día. 🛁\n\nAroma: Sweet Cherry / Cereza · Contenido: 250 ml."
   },
   {
     "id": "LV-1104",
@@ -4053,11 +4075,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande - Birthday cake.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla birthday cake 220ml - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande - Birthday cake.webp",
-      "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande - Birthday cake1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla birthday cake 220ml - frente.webp"
+    ],
+    "description": "🎂 BIRTHDAY CAKE – MANTEQUILLA CORPORAL 💕\n\nHidratación intensiva para tu piel. Mantequilla Corporal Birthday Cake de Purpure es una crema nutritiva que aporta frescura natural y un brillo delicado, con un dulce aroma a pastel de cumpleaños.\n\nEs libre de parabenos y libre de silicona, y su textura cremosa la convierte en tu aliada diaria después del baño. 🛁\n\nAroma: Birthday Cake / Pastel de cumpleaños · Contenido: 220 ml."
   },
   {
     "id": "LV-1105",
@@ -4095,10 +4117,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-27T20:16:13.449Z",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash grande - girl boss.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla girl boss 250ml - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash grande - girl boss.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla girl boss 250ml - frente.webp"
+    ],
+    "description": "🌸 GIRL BOSS IMPORTADA – MANTEQUILLA CORPORAL ✨\n\nHidratación intensiva para tu piel. Mantequilla Corporal Girl Boss Importada de Purpure es una crema nutritiva que aporta a tu piel frescura natural y un brillo delicado, con un delicado aroma floral.\n\nSu textura cremosa se desliza fácilmente y su aroma te acompaña durante el día. 🛁\n\nAroma: Girl Boss / Floral · Contenido: 250 ml."
   },
   {
     "id": "LV-1107",
@@ -4115,11 +4138,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-27T20:16:55.576Z",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande - candy bum.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla candy bum 220ml - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande - candy bum.webp",
-      "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande - candy bum1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla candy bum 220ml - frente.webp"
+    ],
+    "description": "🍬 CANDY BUM – MANTEQUILLA CORPORAL 💕\n\nHidratación intensiva para tu piel. Mantequilla Corporal Candy Bum de Purpure es una crema nutritiva que aporta a tu piel frescura natural y un brillo delicado, con un delicioso aroma a bombón.\n\nEs libre de parabenos y libre de silicona, y su textura cremosa la convierte en tu aliada diaria después del baño. 🛁\n\nAroma: Candy Bum / Bombón · Contenido: 220 ml."
   },
   {
     "id": "LV-1108",
@@ -4136,11 +4159,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/kits/Purpure- cartuchera sweet cherry.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla sweet lychee 220ml - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera sweet cherry.webp",
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera sweet cherry1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla sweet lychee 220ml - frente.webp"
+    ],
+    "description": "🍓 SWEET LYCHEE – MANTEQUILLA CORPORAL ✨\n\nHidratación intensiva para tu piel. Mantequilla Corporal Sweet Lychee de Purpure es una crema nutritiva que aporta a tu piel frescura natural y un brillo delicado, con un delicioso aroma a lychee.\n\nEs libre de parabenos y libre de silicona; su textura cremosa se desliza fácilmente y su aroma te acompaña durante el día. 🛁\n\nAroma: Sweet Lychee / Lichi · Contenido: 220 ml."
   },
   {
     "id": "LV-1109",
@@ -4157,11 +4180,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla pequeña/purpure -mantequilla mini nueva - watermelon.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla watermelon 220ml - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/mantequilla pequeña/purpure -mantequilla mini nueva - watermelon.webp",
-      "/catalogo-img/Purpure/mantequilla pequeña/purpure -mantequilla mini nueva - watermelon1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla watermelon 220ml - frente.webp"
+    ],
+    "description": "🍉 WATERMELON – MANTEQUILLA CORPORAL 💕\n\nHidratación intensiva para tu piel. Mantequilla Corporal Watermelon de Purpure es una crema nutritiva que aporta a tu piel frescura natural y un brillo delicado, con un aroma fresco y jugoso a sandía.\n\nEs libre de parabenos y libre de silicona, y su textura cremosa la convierte en tu aliada diaria después del baño. 🛁\n\nAroma: Watermelon / Sandía · Contenido: 220 ml."
   },
   {
     "id": "LV-1110",
@@ -4198,16 +4221,17 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash grande nuevo - candy bum.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash nuevo 215ml mango crush - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash grande nuevo - candy bum.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash nuevo 215ml mango crush - frente.webp"
+    ],
+    "description": "🥭 MANGO CRUSH – SPLASH CORPORAL TROPICAL GLOW 💛🌴\n\nDéjate envolver por un delicioso aroma a mango, dulce, tropical y refrescante. Este splash corporal de Purpure deja tu piel oliendo increíble y, además, sus hermosos destellos le dan un toque radiante y luminoso.\n\n🎀 Perfecto para esos días en los que quieres oler delicioso y llevar un poquito de glow en tu piel. ✨\n\nAroma: Mango Crush / Mango tropical · Contenido: 215 ml / 7.27 fl. oz."
   },
   {
     "id": "LV-1112",
     "barcode": "677144890585",
     "name": "Splash nuevo x215ml Sweet cherry",
-    "category": "Maquillaje",
+    "category": "Corporal",
     "brand": "Purpure",
     "cost": 17000,
     "price": 29000,
@@ -4218,11 +4242,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/kits/Purpure- cartuchera sweet cherry.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash nuevo 215ml sweet cherry - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera sweet cherry.webp",
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera sweet cherry1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash nuevo 215ml sweet cherry - frente.webp"
+    ],
+    "description": "🍒 SWEET CHERRY – SPLASH CORPORAL JUICE GLOW ❤️✨\n\nDéjate envolver por un delicioso aroma a cereza, dulce, jugoso y encantador, que deja una estela irresistible y llena de personalidad.\n\nSu presentación viene acompañada de hermosos destellos ✨, que aportan un toque mágico, femenino y sofisticado. 💫 Dulce • Coqueta • Elegante • Irresistible 💫\n\nPerfecto para quienes aman destacar, brillar y dejar una huella inolvidable. 🍒💕\n\nAroma: Sweet Cherry / Cereza dulce · Contenido: 215 ml / 7.27 fl. oz."
   },
   {
     "id": "LV-1113",
@@ -4239,11 +4263,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/kits/Purpure- cartuchera piña colada.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - crema espiral corporal pina colada 200ml - frente.avif",
     "images": [
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera piña colada.webp",
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera piña colada1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - crema espiral corporal pina colada 200ml - frente.avif"
+    ],
+    "description": "🍍 CREMA ESPIRAL CORPORAL PIÑA COLADA – PÚRPURE x 200 ml 🥥✨\n\nDale un toque tropical a tu rutina con la Crema Espiral Corporal Piña Colada de Púrpure by Angie Bedoya. Aporta hidratación y suavidad a la piel, mientras su presentación en espiral rosada y amarilla añade un detalle divertido a tus momentos de cuidado.\n\nReferencia: Piña Colada · Contenido: 200 ml."
   },
   {
     "id": "LV-1114",
@@ -4260,11 +4284,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/kits/Purpure- cartuchera candy.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - crema espiral corporal candy bum 200ml - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera candy.webp",
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera candy1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - crema espiral corporal candy bum 200ml - frente.webp"
+    ],
+    "description": "🍬 CANDY BUM – CREMA CORPORAL ESPIRAL 💕\n\nConsiente tu piel con la Crema Corporal Espiral Candy Bum de Purpure. Su textura cremosa ayuda a mantener la piel humectada y suave, mientras su irresistible aroma a bombón, dulce y delicioso, te acompaña durante el día. 😍\n\nViene en un empaque en forma de espiral 🌀, súper lindo y original, con un práctico dispensador que hace que aplicar tu crema sea más fácil, cómodo y rápido. 🎀\n\nAroma: Candy Bum / Bombón · Contenido: 200 ml / 6.76 fl. oz."
   },
   {
     "id": "LV-1115",
@@ -4280,7 +4304,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - kit corporal x4 rose lychee - cartuchera.webp",
+    "images": [
+      "/catalogo-img/Purpure/corporal/purpure - kit corporal x4 rose lychee - cartuchera.webp",
+      "/catalogo-img/Purpure/corporal/purpure - kit corporal x4 rose lychee - contenido.webp"
+    ],
+    "description": "🌸 KIT CORPORAL X4 ROSE LYCHEE – CARTUCHERA PÚRPURE 💕✨\n\nEl Kit Cartuchera x4 Rose Lychee de Púrpure es un conjunto completo de cuidado corporal en formato mini, presentado en una cartuchera transparente práctica y portátil, ideal para llevar a viajes o regalar.\n\nIncluye 4 productos con un delicioso aroma a lychee:\n• Gel de ducha (Shower Gel)\n• Splash corporal\n• Mantequilla corporal\n• Exfoliante corporal\n\nAroma: Rose Lychee / Lichi."
   },
   {
     "id": "LV-1116",
@@ -4297,11 +4327,12 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/kits/Purpure- cartuchera chocolate vibes.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - kit corporal x3 choco vibes - cartuchera.webp",
     "images": [
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera chocolate vibes.webp",
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera chocolate vibes1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - kit corporal x3 choco vibes - cartuchera.webp",
+      "/catalogo-img/Purpure/corporal/purpure - kit corporal x3 choco vibes - contenido.webp"
+    ],
+    "description": "🍫 KIT CORPORAL X3 CHOCO VIBES – CARTUCHERA PÚRPURE ✨\n\nDéjate envolver por el encanto del chocolate Dubái, una fragancia gourmand oriental que combina la dulzura del chocolate con la intensidad y sofisticación de los acordes especiados y amaderados.\n\nIncluye 3 productos en presentación portátil dentro de una práctica cartuchera:\n• Splash corporal Choco Vibes\n• Shower Gel (110 ml)\n• Mantequilla corporal (50 g)\n\nFamilia olfativa: Gourmand oriental · Perfil aromático: Chocolate, frutos secos, acordes especiados, vainilla y un fondo cálido amaderado · Estilo: Unisex, intenso, sofisticado y envolvente.\n\n✨ Importante: Dubai Chocolat no es el típico aroma a chocolate dulce y cremoso; es una interpretación oriental con matices especiados y amaderados que le aportan mayor personalidad y un toque de misterio."
   },
   {
     "id": "LV-1117",
@@ -4339,11 +4370,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/kits/Purpure- cartuchera maracuyazo.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - kit corporal x3 maracuyazo - cartuchera.webp",
     "images": [
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera maracuyazo.webp",
-      "/catalogo-img/Purpure/kits/Purpure- cartuchera maracuyazo1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - kit corporal x3 maracuyazo - cartuchera.webp"
+    ],
+    "description": "🍈 KIT CORPORAL X3 MARACUYAZO – CARTUCHERA PÚRPURE 💛✨\n\nDisfruta de una experiencia tropical única con el Kit Corporal Mini Aroma Maracuyá de Púrpure. Incluye gel de ducha corporal (Shower Gel), mantequilla corporal y splash corporal, ideales para limpiar, hidratar y perfumar tu piel con la deliciosa y refrescante fragancia del maracuyá.\n\nLa mantequilla corporal aporta hidratación profunda y deja la piel suave y radiante, mientras el splash brinda un toque de frescura irresistible y el gel de ducha deja tu piel limpia y delicadamente perfumada.\n\nTodo viene presentado en una hermosa cartuchera reutilizable, perfecta para guardar tus productos favoritos, maquillaje o accesorios. 🎁 El regalo perfecto para quienes aman los aromas frutales y tropicales."
   },
   {
     "id": "LV-1119",
@@ -4364,7 +4395,8 @@
     "images": [
       "/catalogo-img/Purpure/kits/Purpure- cartuchera candy.webp",
       "/catalogo-img/Purpure/kits/Purpure- cartuchera candy1.webp"
-    ]
+    ],
+    "description": "🍭 KIT CORPORAL X3 CANDY BUM – CARTUCHERA PÚRPURE 🍬✨\n\nDisfruta de un cuidado completo con el Kit Corporal x3 Candy Bum de Púrpure, que incluye gel de ducha, mantequilla corporal y splash mini, todo dentro de una hermosa cartuchera. Perfecto para llevar a todos lados contigo, manteniendo tus productos favoritos siempre a la mano. 👜\n\nCada producto te envolverá en un delicioso aroma a bombón, dejando tu piel hidratada, suave y perfumada por horas, con un toque dulce que te hará sentir como en el paraíso. 🍭🍬💦"
   },
   {
     "id": "LV-1120",
@@ -4380,7 +4412,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-27T20:46:43.234Z",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - kit corporal x3 bear cookies - cartuchera.webp",
+    "images": [
+      "/catalogo-img/Purpure/corporal/purpure - kit corporal x3 bear cookies - cartuchera.webp",
+      "/catalogo-img/Purpure/corporal/purpure - kit corporal x3 bear cookies - contenido.webp"
+    ],
+    "description": "🐻 KIT CORPORAL X3 BEAR COOKIES – CARTUCHERA PÚRPURE 🍪💖\n\nConsiente tu piel con el Kit Cartuchera Bear Cookies de Purpure, una rutina corporal completa con un dulce aroma a galletas que deja tu piel limpia, suave, hidratada y perfumada. Todo viene en una linda cartuchera transparente con cierre, perfecta para llevar contigo o para regalar. ✨\n\nIncluye:\n• Shower Gel Bear Cookies (110 ml): limpia tu piel suavemente dejando un aroma delicioso.\n• Mantequilla Corporal Bear Cookies (50 g): nutre e hidrata en profundidad, dejando la piel suave y sedosa.\n• Splash Corporal Bear Cookies: perfuma tu piel con un toque dulce y un acabado brillante.\n• Cartuchera transparente reutilizable con cierre."
   },
   {
     "id": "LV-1121",
@@ -4413,11 +4451,12 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande - Birthday cake.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - kit corporal x3 strawberry cake - caja.webp",
     "images": [
-      "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande - Birthday cake.webp",
-      "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande - Birthday cake1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - kit corporal x3 strawberry cake - caja.webp",
+      "/catalogo-img/Purpure/corporal/purpure - kit corporal x3 strawberry cake - contenido.webp"
+    ],
+    "description": "🍓 KIT CORPORAL X3 STRAWBERRY CAKE – PÚRPURE 💖✨\n\n¡Dulce, delicioso y súper irresistible! Consiente tu piel con el Kit Corporal Grande Strawberry Cake de Púrpure, perfecto para disfrutar una rutina de cuidado llena de suavidad, dulzura y una fragancia a fresa que te encantará.\n\nEste kit en caja de regalo incluye:\n• Splash corporal / Body Mist (150 ml): perfuma tu piel con un delicioso aroma dulce, frutal y destellos.\n• Mantequilla corporal / Body Butter (50 g): deja tu piel con una sensación suave, sedosa e hidratada.\n• Exfoliante corporal / Body Scrub (75 g): ayuda a dejar tu piel suave, renovada y luminosa.\n\n¡Un kit lleno de aroma a fresa, dulzura y mucho amor para consentir tu piel o regalar! 🍓💕"
   },
   {
     "id": "LV-1123",
@@ -4563,11 +4602,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Skincare/Purpure- Agua de rosas - x120ml.webp",
+    "mainImage": "/catalogo-img/Purpure/skincare/purpure - tonico de rosas 120ml - frente.avif",
     "images": [
-      "/catalogo-img/Purpure/Skincare/Purpure- Agua de rosas - x120ml.webp",
-      "/catalogo-img/Purpure/Skincare/Purpure- Agua de rosas - x250.webp"
-    ]
+      "/catalogo-img/Purpure/skincare/purpure - tonico de rosas 120ml - frente.avif"
+    ],
+    "description": "🌹 TÓNICO FACIAL AGUA DE ROSAS – PÚRPURE x 120 ml ✨\n\nRefresca y equilibra tu piel con el Tónico Facial Agua de Rosas Purpure. Su fórmula delicada calma, hidrata y revitaliza el rostro, dejando tu piel fresca, suave y radiante.\n\nIdeal para darle un toque de frescura y cuidado suave a tu rutina diaria de belleza, y perfecto en formato compacto de 120 ml para llevar contigo y usar antes, durante y después del maquillaje. 🌸"
   },
   {
     "id": "LV-1131",
@@ -4663,11 +4702,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - primer - pore filter.webp",
+    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - primer pore filter - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/maquillaje/purpure - primer - pore filter.webp",
-      "/catalogo-img/Purpure/maquillaje/purpure - primer - pore filter1.webp"
-    ]
+      "/catalogo-img/Purpure/maquillaje/purpure - primer pore filter - frente.webp"
+    ],
+    "description": "🌸 PRIMER PORE FILTER – MATIFICANTE & MINIMIZADOR DE POROS PÚRPURE 💖\n\nSu textura ligera se funde con la piel al instante, minimizando poros y controlando el brillo para brindar un efecto suave y mate al rostro. Prepara tu piel, mejora la adherencia del maquillaje y prolonga su duración sin sensación pesada.\n\nFormulado con ceramida y extracto de té verde · Contenido: 20 ml / 0.70 fl. oz."
   },
   {
     "id": "LV-1136",
@@ -4785,11 +4824,12 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - primer - pore filter.webp",
+    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - kit skin filter primer y fijador - caja.webp",
     "images": [
-      "/catalogo-img/Purpure/maquillaje/purpure - primer - pore filter.webp",
-      "/catalogo-img/Purpure/maquillaje/purpure - primer - pore filter1.webp"
-    ]
+      "/catalogo-img/Purpure/maquillaje/purpure - kit skin filter primer y fijador - caja.webp",
+      "/catalogo-img/Purpure/maquillaje/purpure - kit skin filter primer y fijador - contenido.webp"
+    ],
+    "description": "💜 KIT SKIN FILTER – PRIMER + FIJADOR PÚRPURE ✨\n\nLogra un efecto piel de filtro de principio a fin con el Kit Skin Filter de Purpure. El Primer Skin Filter prepara tu rostro para que el maquillaje se aplique más fácil y uniforme, y el Fijador Lock Filter en spray lo sella para que luzca impecable por más tiempo. 💄\n\nDos pasos, un solo resultado: un acabado suave, fresco y natural, ¡como si tuvieras un filtro todo el día! 📸\n\nEl kit incluye:\n• 1 Primer facial Skin Filter (30 ml — con ceramidas y extracto de té verde)\n• 1 Fijador de maquillaje en spray Lock Filter (60 ml — con niacinamida, té verde y ácido hialurónico)\n\nViene en una linda caja, ideal para regalar o regalarte. 🎁"
   },
   {
     "id": "LV-1142",
@@ -5011,7 +5051,8 @@
     "images": [
       "/catalogo-img/Purpure/Splash/purpure - splash mini - birthday cake.webp",
       "/catalogo-img/Purpure/Splash/purpure - splash mini - birthday cake1.webp"
-    ]
+    ],
+    "description": "🎂 BIRTHDAY CAKE – BODY SPLASH MINI 105 ml 💕\n\nTu aroma favorito para llevar a todas partes. Birthday Cake de Purpure tiene una fragancia dulce inspirada en un delicioso pastel de cumpleaños, perfecta para celebrar cada día. 🧁\n\nSu tamaño compacto es ideal para llevar en la cartera o la cosmetiquera y refrescarte con tu aroma favorito cuando quieras. 👜💖\n\nAroma: Pastel de cumpleaños 🎂 · Contenido: 105 ml."
   },
   {
     "id": "LV-1152",
@@ -5028,11 +5069,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash mini - birthday cake.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash mini 105ml sweet lychee - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash mini - birthday cake.webp",
-      "/catalogo-img/Purpure/Splash/purpure - splash mini - birthday cake1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash mini 105ml sweet lychee - frente.webp"
+    ],
+    "description": "🫧 SWEET LYCHEE – BODY SPLASH MINI 105 ml 💖\n\nTu aroma favorito para llevar a todas partes. Sweet Lychee de Purpure tiene una fragancia dulce y envolvente a lychee que te encantará al instante y deja un rastro irresistible. ✨\n\nSu tamaño compacto es ideal para llevar en la cartera o la cosmetiquera y refrescarte con tu aroma favorito cuando quieras. 👜💖\n\nAroma: Lychee dulce 🫧 · Contenido: 105 ml / 3.5 fl. oz."
   },
   {
     "id": "LV-1153",
@@ -5052,7 +5093,8 @@
     "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash mini - pistacho.webp",
     "images": [
       "/catalogo-img/Purpure/Splash/purpure - splash mini - pistacho.webp"
-    ]
+    ],
+    "description": "💚 PISTACHO – BODY SPLASH MINI 105 ml ✨\n\nTu aroma favorito para llevar a todas partes. Pistacho de Purpure es una fragancia corporal con deliciosas notas a pistacho: dulce, cálida y sofisticada, ideal para dejar una estela envolvente y diferente durante el día.\n\nSu tamaño compacto es perfecto para llevar en la cartera o la cosmetiquera y refrescarte en cualquier momento. 👜💖\n\nAroma: Pistacho dulce, cálido y sofisticado · Contenido: 105 ml."
   },
   {
     "id": "LV-1154",
@@ -5073,7 +5115,8 @@
     "images": [
       "/catalogo-img/Purpure/Splash/purpure - splash mini - girl boss.webp",
       "/catalogo-img/Purpure/Splash/purpure - splash mini - girl boss1.webp"
-    ]
+    ],
+    "description": "💜 GIRL BOSS – BODY SPLASH MINI 105 ml ✨\n\nTu aroma favorito para llevar a todas partes. Girl Boss de Purpure tiene una fragancia floral y fresca que no tiene comparación, perfecta para sentirte segura, poderosa y llena de brillo. 💫\n\nSu tamaño compacto es ideal para llevar en la cartera o la cosmetiquera y refrescarte con tu aroma favorito cuando quieras. 👜💖\n\nAroma: Floral y fresco 🌸 · Contenido: 105 ml."
   },
   {
     "id": "LV-1155",
@@ -5090,11 +5133,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-28T22:56:00.344Z",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash mini - candy bum.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash mini 105ml candy bum - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash mini - candy bum.webp",
-      "/catalogo-img/Purpure/Splash/purpure - splash mini - candy.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash mini 105ml candy bum - frente.webp"
+    ],
+    "description": "🍭 CANDY BUM – BODY SPLASH MINI 105 ml 💕\n\nDulzura irresistible para llevar a todas partes. Candy Bum de Purpure tiene una fragancia dulce y deliciosa inspirada en el mundo de las golosinas, perfecta para darle a tu día un toque divertido y encantador. 🍬✨\n\nSu tamaño compacto es ideal para llevar en la cartera o la cosmetiquera y refrescarte con tu aroma favorito cuando quieras. 👜💖\n\nAroma: Dulce, estilo golosinas 🍬 · Contenido: 105 ml / 3.5 fl. oz."
   },
   {
     "id": "LV-1156",
@@ -5111,10 +5154,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-28T22:56:04.852Z",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash mini - coconut.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - splash mini 105ml coconut - frente.avif",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash mini - coconut.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - splash mini 105ml coconut - frente.avif"
+    ],
+    "description": "🥥 COCONUT – BODY SPLASH MINI 105 ml 🌴✨\n\nLleva contigo una sensación fresca y envolvente con el Body Splash Mini Purpure Coconut. Su aroma inspirado en el coco aporta un toque tropical y agradable, perfecto para perfumar la piel y acompañarte durante el día.\n\nSu formato mini es ideal para llevar en el bolso, cartera o equipaje y reaplicar cuando quieras. 👜💖\n\nAroma: Coconut / Coco tropical 🥥 · Contenido: 105 ml."
   },
   {
     "id": "LV-1157",
@@ -5135,7 +5179,8 @@
     "images": [
       "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - maracuyazo.webp",
       "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - maracuyazo1.webp"
-    ]
+    ],
+    "description": "💛 MINI MARACUYAZO – MANTEQUILLA CORPORAL 50 g 🌴\n\nHidratación intensiva en tamaño mini. Mini Mantequilla Corporal Maracuyazo de Purpure es una crema nutritiva que aporta a tu piel frescura natural y un brillo delicado, con un aroma frutal y energizante a maracuyá.\n\nSu tamaño es perfecto para llevar contigo a todas partes. 👜\n\nAroma: Maracuyá dulce y tropical · Contenido: 50 g."
   },
   {
     "id": "LV-1158",
@@ -5156,7 +5201,8 @@
     "images": [
       "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - pistacho.webp",
       "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - pistacho1.webp"
-    ]
+    ],
+    "description": "💚 MINI PISTACHO – MANTEQUILLA CORPORAL 50 g ✨\n\nUna mantequilla corporal cremosa y sedosa que se derrite al contacto con tu piel, envolviéndola en una hidratación profunda y duradera. Su fórmula deja la piel súper suave, luminosa y con delicados brillos que reflejan la luz de manera elegante ✨, perfecta para realzar tu brillo natural.\n\nSu aroma a pistacho es dulce, cálido y sofisticado, te abraza con una sensación deliciosa que permanece en tu piel durante horas. Ideal para consentirte y brillar todos los días.\n\nAroma: Pistacho dulce, cálido y sofisticado · Contenido: 50 g."
   },
   {
     "id": "LV-1159",
@@ -5173,11 +5219,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/Splash/purpure - splash mini - girl boss.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla mini 50g girl boss - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/Splash/purpure - splash mini - girl boss.webp",
-      "/catalogo-img/Purpure/Splash/purpure - splash mini - girl boss1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla mini 50g girl boss - frente.webp"
+    ],
+    "description": "💜 MINI GIRLBOSS – MANTEQUILLA CORPORAL 50 g ✨\n\nHidratación intensiva en tamaño mini. Mini Mantequilla Corporal Girlboss de Purpure es una crema nutritiva que aporta a tu piel frescura natural y un brillo delicado, con un aroma floral y fresco que realza tu belleza.\n\nEs libre de parabenos y libre de silicona, y su tamaño es perfecto para llevar contigo a todas partes. 👜\n\nAroma: Girlboss / Floral y fresco · Contenido: 50 g."
   },
   {
     "id": "LV-1160",
@@ -5194,11 +5240,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - vainilla chill.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla mini 50g vainilla chill - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - vainilla chill.webp",
-      "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - vainilla chill1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla mini 50g vainilla chill - frente.webp"
+    ],
+    "description": "🍦 MINI VAINILLA CHILL – MANTEQUILLA CORPORAL 50 g 💕\n\nHidratación intensiva en tamaño mini. Mini Mantequilla Corporal Vainilla Chill de Purpure es una crema nutritiva que aporta a tu piel frescura natural y un brillo delicado, con un delicioso aroma a vainilla.\n\nEs libre de parabenos y libre de silicona, y su tamaño es perfecto para llevar contigo a todas partes. 👜\n\nAroma: Vainilla Chill · Contenido: 50 g."
   },
   {
     "id": "LV-1161",
@@ -5215,10 +5261,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - coconut1.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla mini 50g sweet lychee - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - coconut1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla mini 50g sweet lychee - frente.webp"
+    ],
+    "description": "🍓 MINI SWEET LYCHEE – MANTEQUILLA CORPORAL 50 g ✨\n\nHidratación intensiva en tamaño mini. Mini Mantequilla Corporal Sweet Lychee de Purpure es una crema nutritiva que aporta a tu piel frescura natural y un brillo delicado, con un delicioso aroma a lychee.\n\nLibre de parabenos y con textura sedosa; su tamaño es perfecto para llevar contigo a todas partes. 👜\n\nAroma: Sweet Lychee / Lichi · Contenido: 50 g."
   },
   {
     "id": "LV-1162",
@@ -5255,10 +5302,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande nueva - piña colada1.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla mini nueva 50g pina colada - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande nueva - piña colada1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla mini nueva 50g pina colada - frente.webp"
+    ],
+    "description": "🥥 MINI PIÑA COLADA IMPORTADA – MANTEQUILLA CORPORAL 50 g 🍍✨\n\nHidratación intensiva en tamaño mini. Mini Mantequilla Corporal Piña Colada Importada de Purpure es una crema nutritiva que aporta a tu piel frescura natural y un brillo delicado, con un irresistible aroma tropical a piña colada.\n\nSu tamaño es perfecto para llevar contigo a todas partes. 👜\n\nAroma: Piña Colada · Contenido: 50 g / 1.76 fl. oz."
   },
   {
     "id": "LV-1164",
@@ -5275,11 +5323,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini nueva - candy bum.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla mini nueva 50g bubble gum - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini nueva - candy bum.webp",
-      "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini nueva - candy bum1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla mini nueva 50g bubble gum - frente.webp"
+    ],
+    "description": "🍬 MINI BUBBLE GUM IMPORTADA – MANTEQUILLA CORPORAL 50 g 💖\n\nHidratación intensiva para tu piel en tamaño mini. Mantequilla Corporal Bubble Gum Importada de Purpure es una crema nutritiva que aporta frescura natural y un brillo delicado, con un delicioso aroma a chicle.\n\nSu textura cremosa se desliza fácilmente, su aroma te acompaña durante el día y su presentación mini es perfecta para llevar contigo. 🛁👜\n\nAroma: Bubble Gum / Chicle · Contenido: 50 g."
   },
   {
     "id": "LV-1165",
@@ -5296,11 +5344,11 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini nueva - candy bum.webp",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - mantequilla mini nueva 50g candy bum - frente.webp",
     "images": [
-      "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini nueva - candy bum.webp",
-      "/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini nueva - candy bum1.webp"
-    ]
+      "/catalogo-img/Purpure/corporal/purpure - mantequilla mini nueva 50g candy bum - frente.webp"
+    ],
+    "description": "🍭 MINI CANDY BUM IMPORTADA – MANTEQUILLA CORPORAL 50 g 💖\n\nHidratación intensiva en tamaño mini. Mini Mantequilla Corporal Candy Bum Importada de Purpure es una crema nutritiva que aporta a tu piel frescura natural y un brillo delicado, con un delicioso aroma a bombón.\n\nSu tamaño es perfecto para llevar contigo a todas partes. 👜\n\nAroma: Candy Bum / Bombón · Contenido: 50 g / 1.76 fl. oz."
   },
   {
     "id": "LV-1166",
@@ -5423,7 +5471,13 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-28T23:45:28.358Z",
     "image": "https://catalogo-luna-viva.vercel.app/img/papelitos%20bloomshell.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Otros/skincare/otros - gel hidratante de arroz - frente.webp",
+    "images": [
+      "/catalogo-img/Otros/skincare/otros - gel hidratante de arroz - frente.webp",
+      "/catalogo-img/Otros/skincare/otros - gel hidratante de arroz - respaldo.webp"
+    ],
+    "description": "Descubre el Gel Facial Hidratante de Arroz, una fórmula creada para consentir tu piel con una combinación de ingredientes que ayudan a mantenerla hidratada, suave, equilibrada y luminosa. Su textura ligera es ideal para pieles mixtas a grasas, proporcionando hidratación sin dejar una sensación pesada.\n\nEnriquecido con extracto de arroz, centella asiática, niacinamida y ácido hialurónico, este gel combina propiedades hidratantes, calmantes, antioxidantes y reparadoras que ayudan a fortalecer la barrera cutánea, mejorar la apariencia de la piel y mantener un rostro fresco y saludable.\n\nSu fórmula también contiene ingredientes como aloe vera, agua de coco, trehalosa y vitamina E, que complementan el cuidado de la piel, aportando hidratación y ayudando a conservar su suavidad y elasticidad. Es perfecto para incorporar en tu rutina de skincare tanto de día como de noche."
   },
   {
     "id": "LV-1172",
@@ -5834,7 +5888,13 @@
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00",
     "image": "https://catalogo-luna-viva.vercel.app/img/banner%20candy%20bum.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Otros/corporal/otros - splash corporal paisita dulce - frente.webp",
+    "images": [
+      "/catalogo-img/Otros/corporal/otros - splash corporal paisita dulce - frente.webp",
+      "/catalogo-img/Otros/corporal/otros - splash corporal paisita dulce - cerezas.webp"
+    ],
+    "description": "¡Dulce, coqueta y con mucho encanto paisa! 🍒💗\n\nDéjate conquistar por Paisita Dulce, un splash corporal inspirado en la dulzura, alegría y personalidad de las paisitas. Su delicioso aroma a cereza intensa combina notas frutales y dulces para envolverte en una fragancia encantadora, femenina y llena de personalidad.\n\nSu fórmula está diseñada para refrescar y perfumar la piel, dejando una agradable sensación de frescura y un aroma irresistible. Es ideal para complementar tu rutina diaria y darle a cada momento un toque dulce y especial."
   },
   {
     "id": "LV-1191",
@@ -5923,7 +5983,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-28T23:50:29.618Z",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Purpure/corporal/purpure - shimmer burst glitter spray - tonos.webp",
+    "images": [
+      "/catalogo-img/Purpure/corporal/purpure - shimmer burst glitter spray - tonos.webp",
+      "/catalogo-img/Purpure/corporal/purpure - shimmer burst glitter spray - tono 01.webp"
+    ],
+    "description": "✨ SHIMMER BURST – GLITTER SPRAY PÚRPURE 💖\n\n¡Haz que tu piel sea la protagonista! Shimmer Burst Glitter Spray de Purpure es un brillo corporal (para cuerpo y rostro) que aporta un efecto luminoso y radiante, ideal para realzar la piel y darle ese toque glow que transforma cualquier look.\n\nSu fórmula con partículas de brillo se distribuye fácilmente sobre la piel, dejando un acabado luminoso que puedes graduar según la intensidad que desees. Perfecto para aplicar en brazos, piernas, hombros y escote.\n\nTono sujeto a disponibilidad · Contenido: 70 ml / 2.37 fl. oz."
   },
   {
     "id": "LV-1196",
@@ -6088,7 +6154,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-10T01:39:54.5821+00:00",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - kit bear obsession - caja.webp",
+    "images": [
+      "/catalogo-img/Purpure/maquillaje/purpure - kit bear obsession - caja.webp",
+      "/catalogo-img/Purpure/maquillaje/purpure - kit bear obsession - contenido.webp"
+    ],
+    "description": "🧸 KIT BEAR OBSESSION – PÚRPURE 💖✨\n\nEnamórate del Kit Bear Obsession de Purpure, el set más tierno para tener tus labios perfectos en todo momento. Incluye todo lo que necesitas para definir, dar brillo y llevar tu gloss contigo a donde vayas, en una hermosa caja de regalo con ventana en forma de corazón y diseño de ositos.\n\nIncluye:\n• Porta Lip Gloss: estuche en cuero sintético rosado con broche, espejo de corazón, charm de osito y argolla dorada para colgar en tu bolso.\n• Lip Gloss Bear Gloss: aporta un brillo jugoso y un toque de color a tus labios.\n• Lápiz Delineador Bear Precision: define y realza la forma de tus labios.\n\n¡Un kit tan adorable que te vas a obsesionar! 🧸💋"
   },
   {
     "id": "LV-1204",
@@ -6126,7 +6198,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-10T01:39:54.5821+00:00",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Purpure/accesorios/purpure - cosmetiquera acolchada puffy - rosada.webp",
+    "images": [
+      "/catalogo-img/Purpure/accesorios/purpure - cosmetiquera acolchada puffy - rosada.webp",
+      "/catalogo-img/Purpure/accesorios/purpure - cosmetiquera acolchada puffy - colores.webp"
+    ],
+    "description": "💖 COSMETIQUERA ACOLCHADA PUFFY – PÚRPURE ✨\n\nDale un toque tierno, moderno y súper chic a tu rutina con esta Cosmetiquera Acolchada Purpure. Su diseño tipo puffy la convierte en el accesorio perfecto para llevar tus esenciales de maquillaje a donde vayas.\n\nCaracterísticas:\n• Diseño acolchado (puffy): costuras en patrón de cuadros con textura suave, tridimensional y muy agradable al tacto.\n• Corazón central: parche en forma de corazón con el logotipo de Purpure y una delicada silueta de mariposa.\n• Práctica y portátil: incluye una correa de mano removible a juego.\n• Cierre superior seguro: cremallera suave con deslizador metálico que mantiene tus productos protegidos.\n\nColor sujeto a disponibilidad. El accesorio que tu cartera estaba esperando. 💕"
   },
   {
     "id": "LV-1206",
@@ -6181,7 +6259,13 @@
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-10T01:39:54.5821+00:00",
     "tone": "",
-    "image": "https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp"
+    "image": "https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp",
+    "mainImage": "/catalogo-img/Pestanas/ojos/pestanas - punto a punto 10d - bandeja.webp",
+    "images": [
+      "/catalogo-img/Pestanas/ojos/pestanas - punto a punto 10d - bandeja.webp",
+      "/catalogo-img/Pestanas/ojos/pestanas - punto a punto 10d - detalle.webp"
+    ],
+    "description": "Pestañas punto a punto 10D elaboradas con fibras sintéticas de alta calidad y base ultraligera de algodón negro, que ofrecen durabilidad, comodidad y un acabado suave que se siente natural sobre los párpados.\n\nCuentan con una longitud entre 1 cm y 1.5 cm, proporcionando un efecto de alargamiento sutil, definido y realista sin verse exagerado. Hechas a mano con diseño DIY, permiten un montaje personalizado y flexible para adaptar el volumen y estilo a tu mirada."
   },
   {
     "id": "LV-1209",
@@ -6198,7 +6282,13 @@
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-10T01:39:54.5821+00:00",
     "tone": "",
-    "image": "https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp"
+    "image": "https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp",
+    "mainImage": "/catalogo-img/Pestanas/ojos/pestanas - punto a punto 20d - bandeja.webp",
+    "images": [
+      "/catalogo-img/Pestanas/ojos/pestanas - punto a punto 20d - bandeja.webp",
+      "/catalogo-img/Pestanas/ojos/pestanas - punto a punto 20d - rizo.webp"
+    ],
+    "description": "Pestañas punto a punto 20D en presentación de 60 grupos por caja, ideales para experimentar con diferentes estilos y lograr un volumen definido y duradero.\n\nFabricadas con fibras sintéticas tipo visón y rizo C suave y elegante, ofrecen un volumen realista sin verse artificiales, perfectas tanto para un look diario como para maquillaje de noche.\n\nElaboradas con material sintético de alta calidad y libre de químicos irritantes, son resistentes, ligeras y aptas para ojos y pieles sensibles, garantizando comodidad durante todo el día."
   },
   {
     "id": "LV-1211",
@@ -6257,10 +6347,18 @@
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-29T00:35:59.633Z",
     "tone": "3 y 3,4 amelia y emma (mismo codigo)",
-    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo - candy love tono 03.webp",
+    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - caja y estuche.avif",
     "images": [
-      "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo - candy love tono 03.webp"
-    ]
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - caja y estuche.avif",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tono 1 mariana.avif",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tono 2 elena.avif",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tono 3 amelia.avif",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tono 3-4 emma.webp",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tonos claros medios.webp",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tonos medios oscuros.webp"
+    ],
+    "toneImage": "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tono 3-4 emma.webp",
+    "description": "💜 POLVO BASE GIRL BOSS – PÚRPURE ✨\n\n¿Buscas una base que te brinde cobertura, versatilidad y un acabado mate impecable? 💖 El Polvo Base Girl Boss de Purpure combina un diseño práctico y fórmula de alto rendimiento para lograr una piel pareja, fresca y uniforme todo el día.\n\n🔹 Dos fórmulas en una: combina base en crema y polvo compacto en un mismo estuche doble con espejo. Usa la crema para mayor cobertura y sella con el polvo para un acabado mate y aterciopelado.\n🔹 Larga duración: fórmula de alta fijación resistente al calor y la humedad, sin retoques constantes.\n🔹 Cobertura personalizable: desde un acabado natural hasta un look de impacto.\n🔹 Textura ligera libre de aceites: apta para pieles secas, mixtas y grasas.\n🔹 Incluye pomo aplicador integrado.\n\nContenido neto: 12.5 g · Acabado mate."
   },
   {
     "id": "LV-1214",
@@ -6277,10 +6375,18 @@
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-29T00:35:11.586Z",
     "tone": "2 y 1 Elena y mariana (mismo codigo)",
-    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo - candy love tono 03.webp",
+    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - caja y estuche.avif",
     "images": [
-      "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo - candy love tono 03.webp"
-    ]
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - caja y estuche.avif",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tono 1 mariana.avif",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tono 2 elena.avif",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tono 3 amelia.avif",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tono 3-4 emma.webp",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tonos claros medios.webp",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tonos medios oscuros.webp"
+    ],
+    "toneImage": "/catalogo-img/Purpure/maquillaje/purpure - polvo base girl boss - tono 1 mariana.avif",
+    "description": "💜 POLVO BASE GIRL BOSS – PÚRPURE ✨\n\n¿Buscas una base que te brinde cobertura, versatilidad y un acabado mate impecable? 💖 El Polvo Base Girl Boss de Purpure combina un diseño práctico y fórmula de alto rendimiento para lograr una piel pareja, fresca y uniforme todo el día.\n\n🔹 Dos fórmulas en una: combina base en crema y polvo compacto en un mismo estuche doble con espejo. Usa la crema para mayor cobertura y sella con el polvo para un acabado mate y aterciopelado.\n🔹 Larga duración: fórmula de alta fijación resistente al calor y la humedad, sin retoques constantes.\n🔹 Cobertura personalizable: desde un acabado natural hasta un look de impacto.\n🔹 Textura ligera libre de aceites: apta para pieles secas, mixtas y grasas.\n🔹 Incluye pomo aplicador integrado.\n\nContenido neto: 12.5 g · Acabado mate."
   },
   {
     "id": "LV-1215",
@@ -6317,7 +6423,16 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-29T00:35:35.765Z",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Piel Canela/rostro/piel canela - polvo base - coleccion tonos.webp",
+    "images": [
+      "/catalogo-img/Piel Canela/rostro/piel canela - polvo base - coleccion tonos.webp",
+      "/catalogo-img/Piel Canela/rostro/piel canela - polvo base - tono frida.webp",
+      "/catalogo-img/Piel Canela/rostro/piel canela - polvo base - tono juana de arco.webp",
+      "/catalogo-img/Piel Canela/rostro/piel canela - polvo base - tono malala.webp",
+      "/catalogo-img/Piel Canela/rostro/piel canela - polvo base - tono ana frank.webp"
+    ],
+    "description": "Polvo Base compacto de Piel Canela con alta cobertura y acabado mate natural de hasta 8 horas, ideal para unificar el tono del rostro y controlar el brillo durante todo el día sin sentirse pesado.\n\nSu fórmula ligera con filtro solar protege la piel y no tapa los poros, permitiéndote lucir un acabado aterciopelado, uniforme y duradero. Presentación rendidora de 20 g con estuche de espejo (rinde hasta 2 meses)."
   },
   {
     "id": "LV-1217",
@@ -6400,7 +6515,8 @@
     "mainImage": "/catalogo-img/Purpure/Splash/purpure - llavero en splash - candy bum.webp",
     "images": [
       "/catalogo-img/Purpure/Splash/purpure - llavero en splash - candy bum.webp"
-    ]
+    ],
+    "description": "🍬 PERFUME CAPILAR Y CORPORAL EN LLAVERO CANDY BUM – PÚRPURE ✨\n\n¡Endulza tu día con un aroma irresistible! Nuestro Splash Capilar y Corporal en llavero con aroma a bombón envuelve tu piel y tu cabello con una fragancia dulce y encantadora, mientras deja hermosos destellos que aportan un brillo sutil y radiante.\n\n• Delicioso aroma dulce a bombón\n• Destellos luminosos para un toque de brillo\n• Ideal para cabello y cuerpo\n• Formato en llavero práctico y portátil para llevar contigo a donde vayas\n\n¡Luce radiante, huele delicioso y lleva un toque de dulzura contigo en todo momento! ✨"
   },
   {
     "id": "LV-1221",
@@ -6502,11 +6618,13 @@
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-10T01:39:54.5821+00:00",
     "tone": "",
-    "mainImage": "/catalogo-img/anik/polvos/anik - Polvo suelto - Carlota translucido.webp",
+    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - polvo suelto translucido - tono 1.avif",
     "images": [
-      "/catalogo-img/anik/polvos/anik - Polvo suelto - Carlota translucido.webp",
-      "/catalogo-img/anik/polvos/anik - Polvo suelto - Carlota translucido1.webp"
-    ]
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo suelto translucido - tono 1.avif",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo suelto translucido - textura y borla.webp",
+      "/catalogo-img/Purpure/maquillaje/purpure - polvo suelto translucido - espejo y borla.webp"
+    ],
+    "description": "💜 POLVO SUELTO TRANSLÚCIDO LOOSE SETTING POWDER – PÚRPURE ✨\n\nPolvo suelto ultra fino y sedoso que ayuda a controlar el brillo excesivo del rostro absorbiendo la grasa y dejando una apariencia mate natural.\n\nAdemás, sella y fija tu maquillaje dándole mayor duración sin aportar peso ni resecar, e incluye compartimiento práctico con espejo y borla aplicadora integrada para tus retoques diarios."
   },
   {
     "id": "LV-1226",
@@ -6932,7 +7050,8 @@
     "images": [
       "/catalogo-img/Purpure/maquillaje/Purpure- papelitos de arroz - clean skin 1.webp",
       "/catalogo-img/Purpure/maquillaje/Purpure- papelitos de arroz - clean skin.webp"
-    ]
+    ],
+    "description": "🌸 PAPELITOS DE ARROZ ANTIGRASA CLEAN SKIN – PÚRPURE ✨\n\nMantén tu piel fresca y libre de brillo durante todo el día con los Papelitos de Arroz Clean Skin Purpure. Perfectos para absorber el exceso de sebo al instante sin arruinar ni correr el maquillaje, dejando tu piel mate, limpia y radiante.\n\nFormato portátil y práctico para llevar siempre en la cartera. ¡Un must-have para una piel perfecta!"
   },
   {
     "id": "LV-1246",
@@ -8057,7 +8176,21 @@
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-29T22:53:59.390Z",
     "image": "https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+    "images": [
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - comparativa cepillos.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon cafe.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen borgona.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - microfibra.webp"
+    ],
+    "toneImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional.webp",
+    "description": "Las mejores pestañinas del mercado: fórmula 4 en 1 a prueba de agua que no baja el rizo, nutre tus pestañas y ofrece resultados increíbles a un precio súper accesible.\n\nElige tu referencia favorita según el efecto que buscas:\n• Profesional y Profesional Silicón (Negro o Café): efecto alargador y definición precisa.\n• Maxi Volumen, Maxi Volumen Silicón y Maxi Volumen Borgoña: máximo espesor y volumen intenso.\n• Microfibra: efecto extensiones que alarga y engrosa visiblemente cada pestaña."
   },
   {
     "id": "LV-1296",
@@ -8073,7 +8206,21 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-29T22:53:49.064Z",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+    "images": [
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - comparativa cepillos.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon cafe.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen borgona.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - microfibra.webp"
+    ],
+    "toneImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon cafe.webp",
+    "description": "Las mejores pestañinas del mercado: fórmula 4 en 1 a prueba de agua que no baja el rizo, nutre tus pestañas y ofrece resultados increíbles a un precio súper accesible.\n\nElige tu referencia favorita según el efecto que buscas:\n• Profesional y Profesional Silicón (Negro o Café): efecto alargador y definición precisa.\n• Maxi Volumen, Maxi Volumen Silicón y Maxi Volumen Borgoña: máximo espesor y volumen intenso.\n• Microfibra: efecto extensiones que alarga y engrosa visiblemente cada pestaña."
   },
   {
     "id": "LV-1297",
@@ -8090,7 +8237,21 @@
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-10T01:39:54.5821+00:00",
     "image": "https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+    "images": [
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - comparativa cepillos.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon cafe.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen borgona.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - microfibra.webp"
+    ],
+    "toneImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen silicon.webp",
+    "description": "Las mejores pestañinas del mercado: fórmula 4 en 1 a prueba de agua que no baja el rizo, nutre tus pestañas y ofrece resultados increíbles a un precio súper accesible.\n\nElige tu referencia favorita según el efecto que buscas:\n• Profesional y Profesional Silicón (Negro o Café): efecto alargador y definición precisa.\n• Maxi Volumen, Maxi Volumen Silicón y Maxi Volumen Borgoña: máximo espesor y volumen intenso.\n• Microfibra: efecto extensiones que alarga y engrosa visiblemente cada pestaña."
   },
   {
     "id": "LV-1298",
@@ -8107,7 +8268,21 @@
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-10T01:39:54.5821+00:00",
     "image": "https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+    "images": [
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - comparativa cepillos.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon cafe.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen borgona.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - microfibra.webp"
+    ],
+    "toneImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - microfibra.webp",
+    "description": "Las mejores pestañinas del mercado: fórmula 4 en 1 a prueba de agua que no baja el rizo, nutre tus pestañas y ofrece resultados increíbles a un precio súper accesible.\n\nElige tu referencia favorita según el efecto que buscas:\n• Profesional y Profesional Silicón (Negro o Café): efecto alargador y definición precisa.\n• Maxi Volumen, Maxi Volumen Silicón y Maxi Volumen Borgoña: máximo espesor y volumen intenso.\n• Microfibra: efecto extensiones que alarga y engrosa visiblemente cada pestaña."
   },
   {
     "id": "LV-1299",
@@ -8124,7 +8299,21 @@
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-29T22:55:11.927Z",
     "image": "https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+    "images": [
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - comparativa cepillos.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon cafe.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen borgona.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - microfibra.webp"
+    ],
+    "toneImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen.webp",
+    "description": "Las mejores pestañinas del mercado: fórmula 4 en 1 a prueba de agua que no baja el rizo, nutre tus pestañas y ofrece resultados increíbles a un precio súper accesible.\n\nElige tu referencia favorita según el efecto que buscas:\n• Profesional y Profesional Silicón (Negro o Café): efecto alargador y definición precisa.\n• Maxi Volumen, Maxi Volumen Silicón y Maxi Volumen Borgoña: máximo espesor y volumen intenso.\n• Microfibra: efecto extensiones que alarga y engrosa visiblemente cada pestaña."
   },
   {
     "id": "LV-1300",
@@ -8140,7 +8329,21 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.5821+00:00",
     "updated_at": "2026-11-29T22:55:22.134Z",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+    "images": [
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - comparativa cepillos.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon cafe.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen borgona.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - microfibra.webp"
+    ],
+    "toneImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen borgona.webp",
+    "description": "Las mejores pestañinas del mercado: fórmula 4 en 1 a prueba de agua que no baja el rizo, nutre tus pestañas y ofrece resultados increíbles a un precio súper accesible.\n\nElige tu referencia favorita según el efecto que buscas:\n• Profesional y Profesional Silicón (Negro o Café): efecto alargador y definición precisa.\n• Maxi Volumen, Maxi Volumen Silicón y Maxi Volumen Borgoña: máximo espesor y volumen intenso.\n• Microfibra: efecto extensiones que alarga y engrosa visiblemente cada pestaña."
   },
   {
     "id": "LV-1301",
@@ -8157,7 +8360,21 @@
     "created_at": "2026-11-10T01:39:54.870774+00:00",
     "updated_at": "2026-11-29T22:55:48.972Z",
     "image": "https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+    "images": [
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - coleccion.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - comparativa cepillos.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon cafe.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen silicon.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - maxi volumen borgona.webp",
+      "/catalogo-img/Prosa/ojos/prosa - pestanina - microfibra.webp"
+    ],
+    "toneImage": "/catalogo-img/Prosa/ojos/prosa - pestanina - profesional silicon.webp",
+    "description": "Las mejores pestañinas del mercado: fórmula 4 en 1 a prueba de agua que no baja el rizo, nutre tus pestañas y ofrece resultados increíbles a un precio súper accesible.\n\nElige tu referencia favorita según el efecto que buscas:\n• Profesional y Profesional Silicón (Negro o Café): efecto alargador y definición precisa.\n• Maxi Volumen, Maxi Volumen Silicón y Maxi Volumen Borgoña: máximo espesor y volumen intenso.\n• Microfibra: efecto extensiones que alarga y engrosa visiblemente cada pestaña."
   },
   {
     "id": "LV-1302",
@@ -9118,10 +9335,13 @@
     "updated_at": "2026-12-05T22:08:08.596Z",
     "tone": "01",
     "image": "https://catalogo-luna-viva.vercel.app/catalogo-img/Purpure/maquillaje/purpure%20-%20rubor%20en%20polvo%20-%20candy%20love%20tono%2003.webp",
-    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo - candy love tono 03.webp",
+    "mainImage": "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo candy love - tono 01.avif",
     "images": [
-      "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo - candy love tono 03.webp"
-    ]
+      "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo candy love - tono 01.avif",
+      "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo candy love - tono 03.avif"
+    ],
+    "toneImage": "/catalogo-img/Purpure/maquillaje/purpure - rubor en polvo candy love - tono 01.avif",
+    "description": "💖 RUBOR EN POLVO CANDY LOVE – PÚRPURE ✨\n\nAñade un toque de frescura a tu rostro con el Rubor Candy Love de Purpure. Su fórmula suave y de acabado natural se difumina fácilmente sobre la piel, realzando tus mejillas con un tono dulce, vibrante y radiante.\n\n¡Dale vida y color a tu piel con un rubor que enamora!"
   },
   {
     "id": "LV-1343",
@@ -10300,7 +10520,13 @@
     "notes": "",
     "created_at": "2026-11-10T01:39:54.870774+00:00",
     "updated_at": "2026-11-10T01:39:54.870774+00:00",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Prosa/ojos/prosa - aceite 4 en 1 - caja y frasco.webp",
+    "images": [
+      "/catalogo-img/Prosa/ojos/prosa - aceite 4 en 1 - caja y frasco.webp",
+      "/catalogo-img/Prosa/ojos/prosa - aceite 4 en 1 - frasco.webp"
+    ],
+    "description": "Aceite 4 en 1 de PROSA® para cuidar, regenerar y acelerar el crecimiento de tus pestañas, además de fortalecerlas desde la raíz para ayudar a evitar su caída.\n\nSe recomienda utilizarlo diariamente como aceite desmaquillante suave o como tratamiento nocturno nutritivo. Formulado con 4 aceites naturales (Sábila, Jojoba, Hueso de Mamey y Germen de Trigo) enriquecidos con Vitamina E.\n\nProducto 100% original con elementos de seguridad: tapa grabada con el logo de PROSA®, holograma visible, lote y fecha de caducidad impresos en envase y caja, sello de garantía y código de barras. Contenido: 15 ml."
   },
   {
     "id": "LV-1395",
@@ -11716,11 +11942,12 @@
     "updated_at": "2026-11-10T01:39:55.182201+00:00",
     "image": "https://catalogo-luna-viva.vercel.app/catalogo-img/Trendy/Labios/Trendy%20-%20Tinta%20gloss%20-%20gloss%20tint%20corazon.webp",
     "tone": "",
-    "mainImage": "/catalogo-img/Trendy/Labios/Trendy - Tinta gloss - gloss tint corazon.webp",
+    "mainImage": "/catalogo-img/Otros/labios/otros - click gloss corazon - tonos.webp",
     "images": [
-      "/catalogo-img/Trendy/Labios/Trendy - Tinta gloss - gloss tint corazon.webp",
-      "/catalogo-img/Trendy/Labios/Trendy - Tinta gloss - gloss tint corazon1.webp"
-    ]
+      "/catalogo-img/Otros/labios/otros - click gloss corazon - tonos.webp",
+      "/catalogo-img/Otros/labios/otros - click gloss corazon - empaque.webp"
+    ],
+    "description": "Descubre el Lip Gloss Cremoso Retráctil Black de Gege Bear, un brillo de labios único que combina sensualidad y practicidad. Su diseño tipo click en forma de corazón realza los labios con un acabado cremoso, luminoso y elegante, perfecto para looks de día o noche cuando quieras destacar con un estilo audaz y sofisticado."
   },
   {
     "id": "LV-1461",
@@ -12184,7 +12411,14 @@
     "created_at": "2026-11-10T01:39:55.182201+00:00",
     "updated_at": "2026-11-10T01:39:55.182201+00:00",
     "image": "https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Otros/labios/otros - lip care economico - tonos.webp",
+    "images": [
+      "/catalogo-img/Otros/labios/otros - lip care economico - tonos.webp",
+      "/catalogo-img/Otros/labios/otros - lip care economico - abierto.webp",
+      "/catalogo-img/Otros/labios/otros - lip care economico - aplicador.webp"
+    ],
+    "description": "Bálsamo labial hidratante que ayuda a mantener los labios suaves, humectados y con una apariencia saludable. Su textura ligera y cómoda aporta un brillo sutil mientras protege de la resequedad, dejando los labios con sensación fresca y nutrida durante el día."
   },
   {
     "id": "LV-1482",
@@ -12847,7 +13081,7 @@
     "id": "LV-1514",
     "barcode": "286773848347",
     "name": "Lima para uñas",
-    "category": "Maquillaje",
+    "category": "Accesorios de Maquillaje",
     "brand": "Otros",
     "cost": 373,
     "price": 2000,
@@ -12858,7 +13092,12 @@
     "created_at": "2026-11-10T01:39:55.457536+00:00",
     "updated_at": "2026-11-30T01:42:28.664Z",
     "image": "https://catalogo-luna-viva.vercel.app/img/BloomCapuchicBloomshell_1.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Otros/accesorios/otros - lima para unas - 100-180.webp",
+    "images": [
+      "/catalogo-img/Otros/accesorios/otros - lima para unas - 100-180.webp"
+    ],
+    "description": "Lima para uñas profesional doble grano 100/180, elaborada con papel de lija de alta resistencia en la superficie, capa interna acolchada en espuma EVA y núcleo rígido de plástico PP para un limado firme, cómodo y preciso.\n\nEs una herramienta esencial para dar forma y preparar las uñas antes de tratamientos, esmaltado, extensiones o procedimientos de manicura. Se puede utilizar tanto en uñas naturales como en uñas postizas, acrílicas o en gel, siendo perfecta para el cuidado personal en casa y uso profesional en salón."
   },
   {
     "id": "LV-1515",
@@ -13519,10 +13758,12 @@
     "updated_at": "2026-11-30T19:58:49.551Z",
     "image": "https://catalogo-luna-viva.vercel.app/catalogo-img/Bloomshell/encrespadores/bloomshell-encrespador%20de%20pesta%C3%B1as%20-%20bloom%20amore%20curl.webp",
     "tone": "",
-    "mainImage": "/catalogo-img/Bloomshell/encrespadores/bloomshell-encrespador de pestañas - bloom amore curl.webp",
+    "mainImage": "/catalogo-img/Pestanas/ojos/pestanas - libro 640 30d 40d y 50d - kit completo.webp",
     "images": [
-      "/catalogo-img/Bloomshell/encrespadores/bloomshell-encrespador de pestañas - bloom amore curl.webp"
-    ]
+      "/catalogo-img/Pestanas/ojos/pestanas - libro 640 30d 40d y 50d - kit completo.webp",
+      "/catalogo-img/Pestanas/ojos/pestanas - libro 640 10d y 20d - accesorios.webp"
+    ],
+    "description": "Libro completo de 640 pestañas punto a punto en diferentes longitudes (8 mm a 16 mm) con grosor 30D, 40D y 50D, ideal para lograr un efecto tupido, glamuroso y elegante con acabado de salón desde casa.\n\nIncluye todo lo necesario para tu aplicación y retiro:\n• Pegante y sellante (Bond & Seal)\n• Removedor de pegante (Remover)\n• Pinzas aplicadoras con peine\n• Brocha para cejas con spoolie"
   },
   {
     "id": "LV-1545",
@@ -13540,10 +13781,13 @@
     "updated_at": "2026-11-30T19:55:38.994Z",
     "image": "https://catalogo-luna-viva.vercel.app/catalogo-img/Bloomshell/encrespadores/bloomshell-encrespador%20de%20pesta%C3%B1as%20-%20bloom%20amore%20curl.webp",
     "tone": "",
-    "mainImage": "/catalogo-img/Bloomshell/encrespadores/bloomshell-encrespador de pestañas - bloom amore curl.webp",
+    "mainImage": "/catalogo-img/Pestanas/ojos/pestanas - libro 640 10d y 20d - kit completo.webp",
     "images": [
-      "/catalogo-img/Bloomshell/encrespadores/bloomshell-encrespador de pestañas - bloom amore curl.webp"
-    ]
+      "/catalogo-img/Pestanas/ojos/pestanas - libro 640 10d y 20d - kit completo.webp",
+      "/catalogo-img/Pestanas/ojos/pestanas - libro 640 10d y 20d - accesorios.webp",
+      "/catalogo-img/Pestanas/ojos/pestanas - libro 640 10d y 20d - aplicacion.webp"
+    ],
+    "description": "Libro completo de 640 pestañas punto a punto en diferentes longitudes (8 mm a 16 mm) con grosor 10D y 20D, ideal para lograr un efecto muy natural, definido y personalizado desde casa.\n\nIncluye todo lo necesario para tu aplicación y retiro:\n• Pegante y sellante (Bond & Seal)\n• Removedor de pegante (Remover)\n• Pinzas aplicadoras con peine\n• Brocha para cejas con spoolie"
   },
   {
     "id": "LV-1546",
@@ -14028,10 +14272,13 @@
     "updated_at": "2026-11-12T02:39:00.453334+00:00",
     "image": "https://catalogo-luna-viva.vercel.app/catalogo-img/Purpure/accesorios/Purpure-%20Beauty%20blender-%20Magic.webp",
     "tone": "",
-    "mainImage": "/catalogo-img/Purpure/accesorios/Purpure- Beauty blender- Magic.webp",
+    "mainImage": "/catalogo-img/Otros/accesorios/otros - beauty blender x9 - bolsa.webp",
     "images": [
-      "/catalogo-img/Purpure/accesorios/Purpure- Beauty blender- Magic.webp"
-    ]
+      "/catalogo-img/Otros/accesorios/otros - beauty blender x9 - bolsa.webp",
+      "/catalogo-img/Otros/accesorios/otros - beauty blender x9 - colores.webp",
+      "/catalogo-img/Otros/accesorios/otros - beauty blender x9 - formas.webp"
+    ],
+    "description": "Kit de 9 esponjas de maquillaje ideales para aplicar y difuminar productos líquidos y en crema de manera uniforme. Sus diferentes formas permiten trabajar cómodamente distintas zonas del rostro, desde áreas amplias hasta espacios que requieren mayor precisión.\n\nSu textura suave facilita la aplicación de base, corrector, contorno y otros productos, ayudando a conseguir un acabado uniforme y bien difuminado."
   },
   {
     "id": "LV-1569",
@@ -14197,7 +14444,12 @@
     "created_at": "2026-11-12T02:39:00.453334+00:00",
     "updated_at": "2026-11-12T02:39:00.453334+00:00",
     "image": "https://catalogo-luna-viva.vercel.app/img/beauty%20blender.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Otros/accesorios/otros - cosmetiquera transparente con estampado.webp",
+    "images": [
+      "/catalogo-img/Otros/accesorios/otros - cosmetiquera transparente con estampado.webp"
+    ],
+    "description": "Cosmetiquera transparente con divertidos estampados y detalles de colores, ideal para guardar maquillaje, productos de cuidado personal y pequeños accesorios, permitiendo visualizar fácilmente lo que llevas en su interior.\n\nCuenta con formato rectangular, cierre de cremallera y agarradera lateral, perfecta para llevar dentro del bolso, maleta o equipaje y mantener tus productos siempre organizados."
   },
   {
     "id": "LV-1578",
@@ -14281,7 +14533,12 @@
     "created_at": "2026-11-12T02:39:00.453334+00:00",
     "updated_at": "2026-11-12T02:39:00.453334+00:00",
     "image": "https://catalogo-luna-viva.vercel.app/img/papelitos%20bloomshell.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Otros/skincare/otros - paquete de pomys x80 - soft cotton pads.webp",
+    "images": [
+      "/catalogo-img/Otros/skincare/otros - paquete de pomys x80 - soft cotton pads.webp"
+    ],
+    "description": "Los Pomys Pequeños V&C Soft Cotton Pads son el complemento ideal para tu rutina diaria de limpieza facial, desmaquillado y cuidado de la piel.\n\nElaborados con 100% algodón, ofrecen una textura suave y cómoda al contacto con el rostro. Su excelente capacidad de absorción permite aplicar fácilmente productos líquidos como agua micelar, tónicos y desmaquillantes, ayudando a retirar residuos de maquillaje e impurezas de manera práctica.\n\nSu presentación de 80 unidades es ideal para el uso diario. Gracias a su formato pequeño, son cómodos de utilizar y perfectos para complementar tus rutinas de skincare y belleza."
   },
   {
     "id": "LV-1582",
@@ -14315,7 +14572,13 @@
     "created_at": "2026-11-12T02:39:00.453334+00:00",
     "updated_at": "2026-11-12T02:39:00.453334+00:00",
     "image": "https://catalogo-luna-viva.vercel.app/img/beauty%20blender.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Otros/accesorios/otros - kit perfiladores x3 - empaque.webp",
+    "images": [
+      "/catalogo-img/Otros/accesorios/otros - kit perfiladores x3 - empaque.webp",
+      "/catalogo-img/Otros/accesorios/otros - kit perfiladores x3 - detalle.webp"
+    ],
+    "description": "Consigue unas cejas más definidas y cuidadas con el Kit de Perfiladores Tinrile x3, un práctico set de cuchillas diseñado para retirar el vello fino del rostro y dar forma a las cejas de manera sencilla y precisa.\n\nCada perfilador cuenta con una cuchilla de acero inoxidable, mango ergonómico y cubierta protectora para mayor seguridad al guardarlo. Su diseño ligero facilita el manejo y permite trabajar zonas pequeñas que requieren mayor precisión."
   },
   {
     "id": "LV-1584",
@@ -14332,7 +14595,14 @@
     "created_at": "2026-11-12T02:39:00.453334+00:00",
     "updated_at": "2026-11-30T20:31:51.137Z",
     "image": "https://catalogo-luna-viva.vercel.app/img/beauty%20blender.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Otros/accesorios/otros - kit de brochas rosadas x11 - estuche.webp",
+    "images": [
+      "/catalogo-img/Otros/accesorios/otros - kit de brochas rosadas x11 - estuche.webp",
+      "/catalogo-img/Otros/accesorios/otros - kit de brochas rosadas x11 - rostro.webp",
+      "/catalogo-img/Otros/accesorios/otros - kit de brochas rosadas x11 - ojos.webp"
+    ],
+    "description": "¡Un kit completo para lograr maquillajes increíbles! El Kit de Brochas Rosadas x 11 incluye diferentes tipos de brochas diseñadas para aplicar, distribuir y difuminar productos de maquillaje en el rostro y los ojos.\n\nSus cerdas suaves permiten trabajar productos en polvo, crema y líquidos, facilitando una aplicación uniforme y un acabado más pulido. Cuenta con mangos rosados y detalles metálicos dorados que le dan un estilo delicado y elegante.\n\nGracias a la variedad de tamaños y formas, es ideal tanto para maquillajes naturales de todos los días como para looks más elaborados."
   },
   {
     "id": "LV-1585",
@@ -14391,7 +14661,13 @@
     "created_at": "2026-11-12T02:39:00.453334+00:00",
     "updated_at": "2026-11-12T02:39:00.453334+00:00",
     "image": "https://catalogo-luna-viva.vercel.app/img/banner%20candy%20bum.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Otros/corporal/otros - splash corporal costenita tropical - frente.webp",
+    "images": [
+      "/catalogo-img/Otros/corporal/otros - splash corporal costenita tropical - frente.webp",
+      "/catalogo-img/Otros/corporal/otros - splash corporal costenita tropical - sandia.webp"
+    ],
+    "description": "¡Fresca, alegre y con todo el sabor del Caribe! 🍉🌴💗\n\nDéjate conquistar por Costeñita Tropical, un splash corporal inspirado en la alegría, frescura y energía contagiosa de las costeñitas. Su delicioso aroma a sandía jugosa combina notas frutales, dulces y refrescantes para envolverte en una fragancia tropical, divertida y llena de vida.\n\nSu fórmula está diseñada para refrescar y perfumar la piel, dejando una agradable sensación de frescura y un aroma irresistible. Es ideal para acompañarte durante el día y transportarte a esos momentos de sol, playa y brisa caribeña con cada aplicación."
   },
   {
     "id": "LV-1588",
@@ -14408,7 +14684,13 @@
     "created_at": "2026-11-12T02:39:00.453334+00:00",
     "updated_at": "2026-11-12T02:39:00.453334+00:00",
     "image": "https://catalogo-luna-viva.vercel.app/img/banner%20candy%20bum.webp",
-    "tone": ""
+    "tone": "",
+    "mainImage": "/catalogo-img/Otros/corporal/otros - splash corporal islenita coqueta - frente.webp",
+    "images": [
+      "/catalogo-img/Otros/corporal/otros - splash corporal islenita coqueta - frente.webp",
+      "/catalogo-img/Otros/corporal/otros - splash corporal islenita coqueta - coco masmelo.webp"
+    ],
+    "description": "¡Dulce, tropical y con todo el encanto de una isleñita! 🥥💗🌴\n\nDéjate conquistar por Isleñita Coqueta, un splash corporal inspirado en la belleza, alegría y encanto de las mujeres de San Andrés y las islas del Caribe colombiano. Su delicioso aroma a coco masmelo combina la esencia tropical del coco con la dulzura suave y cremosa del masmelo, creando una fragancia irresistible, cálida, femenina y llena de personalidad.\n\nSu fórmula está diseñada para refrescar y perfumar la piel, dejando una agradable sensación de frescura y un aroma dulce y envolvente. Es ideal para acompañarte durante el día y transportarte a un paraíso de playas de arena blanca, palmeras y aguas de siete colores con cada aplicación."
   },
   {
     "id": "LV-1589",

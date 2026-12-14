@@ -46223,9 +46223,9 @@ function getDayOfWeekEs(dateInput) {
 // CONFIGURACIÓN SUPABASE & PERSISTENCIA NUBE RESILIENTE
 // ============================================================================
 const SUPABASE_CONFIG = {
-  url: "https://oytdvgeyvuxqafxmgtcp.supabase.co/rest/v1",
-  key: (typeof atob === "function" ? atob("c2JfcHVibGlzaGFibGVfX29HOHNXNU4yVTdCZzAxOHdmUEwzd18zeFdpald0aA==") : "sb_publishable__oG8sW5N2U7Bg018wfPL3w_3xWijWth"),
-  isPaused: true // Pausa de cuota gratuita activa hasta el 10 de diciembre (Modo Local Seguro)
+  url: "https://zjwvqwjcmskbavphmvqh.supabase.co/rest/v1",
+  key: "sb_publishable_jJiN-s_KiE4k-AdHO03ZAw_smfxh7p1",
+  isPaused: false
 };
 
 function queueOfflineSync(entity, data) {
