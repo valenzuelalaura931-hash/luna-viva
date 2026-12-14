@@ -46184,6 +46184,19 @@ function sanitizeProductForSupabase(p) {
   if (clean.price !== undefined) clean.price = Number(clean.price) || 0;
   if (clean.cost !== undefined) clean.cost = Number(clean.cost) || 0;
   if (clean.minStock !== undefined) clean.minStock = Number(clean.minStock) || 0;
+
+  // Persistir el campo tone dentro de notes JSON para que no se pierda entre dispositivos
+  const toneVal = (p.tone || '').toString().trim();
+  if (toneVal) {
+    let meta = {};
+    if (typeof clean.notes === 'string' && clean.notes.trim().startsWith('{')) {
+      try { meta = JSON.parse(clean.notes) || {}; } catch (e) { meta = {}; }
+    } else if (typeof clean.notes === 'string' && clean.notes.trim()) {
+      meta.userNote = clean.notes.trim();
+    }
+    meta.tone = toneVal;
+    clean.notes = JSON.stringify(meta);
+  }
   return clean;
 }
 
@@ -46315,21 +46328,38 @@ async function fetchCloudSync(silent = false) {
           if (lp && lp.id && !REMOVED_LEGACY_IDS.has(lp.id)) localMap.set(lp.id, lp);
         });
 
+        const initialToneMap = new Map();
+        INITIAL_PRODUCTS.forEach(ip => {
+          if (ip && ip.id && ip.tone) initialToneMap.set(ip.id, String(ip.tone).trim());
+        });
+
+        const extractToneFromNotes = (notesStr) => {
+          if (typeof notesStr !== "string" || !notesStr.trim().startsWith("{")) return "";
+          try {
+            const meta = JSON.parse(notesStr);
+            return meta && meta.tone ? String(meta.tone).trim() : "";
+          } catch (e) {
+            return "";
+          }
+        };
+
         const prodMap = new Map();
         remoteProd.forEach(rp => {
           if (!rp || !rp.id) return;
           const lp = localMap.get(rp.id);
+          const remoteTone = extractToneFromNotes(rp.notes);
+          const resolvedTone = remoteTone || (lp && lp.tone ? String(lp.tone).trim() : "") || initialToneMap.get(rp.id) || "";
           if (lp) {
             // Validación de timestamp para evitar que la nube sobrescriba cambios locales recientes
             const localTime = new Date(lp.updated_at || 0).getTime();
             const remoteTime = new Date(rp.updated_at || 0).getTime();
             if (localTime > remoteTime) {
-              prodMap.set(rp.id, { ...rp, ...lp, stock: lp.stock, updated_at: lp.updated_at });
+              prodMap.set(rp.id, { ...rp, ...lp, stock: lp.stock, tone: resolvedTone, updated_at: lp.updated_at });
               syncDirectToSupabase("products", lp);
               return;
             }
           }
-          prodMap.set(rp.id, rp);
+          prodMap.set(rp.id, { ...rp, tone: resolvedTone });
         });
 
         // UNIÓN SEGURA: Preservar productos locales que aún no existan en la nube
@@ -46347,6 +46377,7 @@ async function fetchCloudSync(silent = false) {
           const idxB = orderMap.has(b.id) ? orderMap.get(b.id) : 999999;
           return idxA - idxB;
         });
+        if (typeof migrateProductTonesInPlace === "function") migrateProductTonesInPlace(state.products);
         if (typeof hydrateKitsFromNotes === "function") hydrateKitsFromNotes(state.products);
         if (typeof recalculateAllKitsStock === "function") recalculateAllKitsStock();
         try { localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(state.products)); } catch (e) { }
