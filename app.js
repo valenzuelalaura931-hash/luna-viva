@@ -406,21 +406,6 @@ const INITIAL_PRODUCTS = [
     "updated_at": "2026-11-25T22:18:24.447Z"
   },
   {
-    "id": "LV-1008",
-    "barcode": "634240138126",
-    "name": "Perfume capilar grande",
-    "category": "Capilar",
-    "brand": "Lluvia de Estrellas",
-    "cost": 23845,
-    "price": 41000,
-    "stock": 0,
-    "minStock": 1,
-    "location": "Boutique",
-    "notes": "{\"description\": \"Perfume capilar grande de la marca Lluvia de Estrellas. Producto 100% original garantizado por Luna Viva Boutique Calarcá.\", \"mainImage\": \"/img/lluvia de estrellas chocolate shampoo.webp\", \"images\": [\"/img/lluvia de estrellas chocolate shampoo.webp\"], \"hidden\": false}",
-    "created_at": "2026-11-10T01:39:54.029534+00:00",
-    "updated_at": "2026-11-25T22:18:36.802Z"
-  },
-  {
     "id": "LV-1009",
     "barcode": "770472104000",
     "name": "Tratamiento plex",
@@ -659,21 +644,6 @@ const INITIAL_PRODUCTS = [
     "notes": "{\"description\": \"Acondicionador de arroz de la marca Olé. Producto 100% original garantizado por Luna Viva Boutique Calarcá.\", \"mainImage\": \"/img/lluvia de estrellas chocolate shampoo.webp\", \"images\": [\"/img/lluvia de estrellas chocolate shampoo.webp\"], \"hidden\": false}",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-10T01:39:54.029534+00:00"
-  },
-  {
-    "id": "LV-1025",
-    "barcode": "7709071982170",
-    "name": "Acondicionador de arroz mini",
-    "category": "Capilar",
-    "brand": "Olé",
-    "cost": 8550,
-    "price": 12000,
-    "stock": 0,
-    "minStock": 1,
-    "location": "Boutique",
-    "notes": "{\"description\": \"Acondicionador de arroz mini de la marca Olé. Producto 100% original garantizado por Luna Viva Boutique Calarcá.\", \"mainImage\": \"/img/lluvia de estrellas chocolate shampoo.webp\", \"images\": [\"/img/lluvia de estrellas chocolate shampoo.webp\"], \"hidden\": false}",
-    "created_at": "2026-11-10T01:39:54.029534+00:00",
-    "updated_at": "2026-11-25T22:21:47.234Z"
   },
   {
     "id": "LV-1026",
@@ -1173,21 +1143,6 @@ const INITIAL_PRODUCTS = [
     "updated_at": "2026-11-27T20:05:23.515Z"
   },
   {
-    "id": "LV-1059",
-    "barcode": "7709507915567",
-    "name": "Splash dorado pequeño",
-    "category": "Corporal",
-    "brand": "Glow Shine",
-    "cost": 15250,
-    "price": 26000,
-    "stock": 1,
-    "minStock": 1,
-    "location": "Boutique",
-    "notes": "{\"description\": \"Splash dorado pequeño de la marca Glow Shine. Producto 100% original garantizado por Luna Viva Boutique Calarcá.\", \"mainImage\": \"/img/Logo luna sin fondo.png\", \"images\": [\"/img/Logo luna sin fondo.png\"], \"hidden\": false}",
-    "created_at": "2026-11-10T01:39:54.029534+00:00",
-    "updated_at": "2026-11-10T01:39:54.029534+00:00"
-  },
-  {
     "id": "LV-1060",
     "barcode": "7709507915529",
     "name": "Mantequilla corporal mini dorada",
@@ -1201,36 +1156,6 @@ const INITIAL_PRODUCTS = [
     "notes": "{\"description\": \"Mantequilla corporal mini dorada de la marca Glow Shine. Producto 100% original garantizado por Luna Viva Boutique Calarcá.\", \"mainImage\": \"/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - coconut1.webp\", \"images\": [\"/catalogo-img/Purpure/mantequilla pequeña/purpure - -mantequilla mini - coconut1.webp\"], \"hidden\": false}",
     "created_at": "2026-11-10T01:39:54.029534+00:00",
     "updated_at": "2026-11-27T20:05:29.903Z"
-  },
-  {
-    "id": "LV-1061",
-    "barcode": "770895840830",
-    "name": "Splash grande rosado",
-    "category": "Corporal",
-    "brand": "Glow Shine",
-    "cost": 20760,
-    "price": 29500,
-    "stock": 0,
-    "minStock": 1,
-    "location": "Boutique",
-    "notes": "{\"description\": \"Splash grande rosado de la marca Glow Shine. Producto 100% original garantizado por Luna Viva Boutique Calarcá.\", \"mainImage\": \"/catalogo-img/Purpure/Splash/purpure - splash grande - birthday cake.webp\", \"images\": [\"/catalogo-img/Purpure/Splash/purpure - splash grande - birthday cake.webp\"], \"hidden\": false}",
-    "created_at": "2026-11-10T01:39:54.029534+00:00",
-    "updated_at": "2026-11-10T01:39:54.029534+00:00"
-  },
-  {
-    "id": "LV-1062",
-    "barcode": "7709163330971",
-    "name": "Mantequilla rosada grande",
-    "category": "Corporal",
-    "brand": "Glow Shine",
-    "cost": 20760,
-    "price": 30000,
-    "stock": 0,
-    "minStock": 1,
-    "location": "Boutique",
-    "notes": "{\"description\": \"Mantequilla rosada grande de la marca Glow Shine. Producto 100% original garantizado por Luna Viva Boutique Calarcá.\", \"mainImage\": \"/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande - Birthday cake.webp\", \"images\": [\"/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande - Birthday cake.webp\", \"/catalogo-img/Purpure/mantequilla grande/purpure -mantequilla grande - Birthday cake1.webp\"], \"hidden\": false}",
-    "created_at": "2026-11-10T01:39:54.029534+00:00",
-    "updated_at": "2026-11-10T01:39:54.029534+00:00"
   },
   {
     "id": "LV-1063",
@@ -2206,21 +2131,6 @@ const INITIAL_PRODUCTS = [
     "minStock": 1,
     "location": "Boutique",
     "notes": "{\"description\": \"Agua de rosas de la marca Sagui. Producto 100% original garantizado por Luna Viva Boutique Calarcá.\", \"mainImage\": \"/catalogo-img/Purpure/Skincare/Purpure- Agua de rosas - x120ml.webp\", \"images\": [\"/catalogo-img/Purpure/Skincare/Purpure- Agua de rosas - x120ml.webp\", \"/catalogo-img/Purpure/Skincare/Purpure- Agua de rosas - x250.webp\"], \"hidden\": false}",
-    "created_at": "2026-11-10T01:39:54.304188+00:00",
-    "updated_at": "2026-11-10T01:39:54.304188+00:00"
-  },
-  {
-    "id": "LV-1128",
-    "barcode": "7709411597897",
-    "name": "Contorno de ojos",
-    "category": "Skincare",
-    "brand": "Dream On",
-    "cost": 16815,
-    "price": 29000,
-    "stock": 0,
-    "minStock": 1,
-    "location": "Boutique",
-    "notes": "{\"description\": \"Contorno de ojos de la marca Dream On. Producto 100% original garantizado por Luna Viva Boutique Calarcá.\", \"mainImage\": \"/catalogo-img/Bioaqua/arroz/bioaqua - Contorno de ojos - Arroz.webp\", \"images\": [\"/catalogo-img/Bioaqua/arroz/bioaqua - Contorno de ojos - Arroz.webp\"], \"hidden\": false}",
     "created_at": "2026-11-10T01:39:54.304188+00:00",
     "updated_at": "2026-11-10T01:39:54.304188+00:00"
   },
@@ -7629,21 +7539,6 @@ const INITIAL_PRODUCTS = [
     "minStock": 1,
     "location": "Boutique",
     "notes": "{\"description\": \"Brocha de corrector mini de la marca Trendy. Producto 100% original garantizado por Luna Viva Boutique Calarcá.\", \"mainImage\": \"/catalogo-img/Trendy/accesorios/trendy_brocha_individual_corrector_mini_p210.webp\", \"images\": [\"/catalogo-img/Trendy/accesorios/trendy_brocha_individual_corrector_mini_p210.webp\", \"/catalogo-img/Trendy/accesorios/trendy_brocha_individual_corrector_mini_p210_1.webp\"], \"hidden\": false}",
-    "created_at": "2026-11-10T01:39:55.182201+00:00",
-    "updated_at": "2026-11-10T01:39:55.182201+00:00"
-  },
-  {
-    "id": "LV-1489",
-    "barcode": "736372978547",
-    "name": "Brocha minimi para rubor",
-    "category": "Accesorios de Maquillaje",
-    "brand": "Montoc",
-    "cost": 13200,
-    "price": 22000,
-    "stock": 0,
-    "minStock": 1,
-    "location": "Boutique",
-    "notes": "{\"description\": \"Brocha minimi para rubor de la marca Montoc. Producto 100% original garantizado por Luna Viva Boutique Calarcá.\", \"mainImage\": \"/catalogo-img/montoc/montoc - rubor compacto - pocket blush tono matic.webp\", \"images\": [\"/catalogo-img/montoc/montoc - rubor compacto - pocket blush tono matic.webp\", \"/catalogo-img/montoc/montoc - rubor compacto - pocket blush.webp\"], \"hidden\": false}",
     "created_at": "2026-11-10T01:39:55.182201+00:00",
     "updated_at": "2026-11-10T01:39:55.182201+00:00"
   },
@@ -46414,9 +46309,10 @@ async function fetchCloudSync(silent = false) {
     if (resProd.ok) {
       const remoteProd = await resProd.json();
       if (Array.isArray(remoteProd) && remoteProd.length > 0) {
+        const REMOVED_LEGACY_IDS = new Set(["LV-1008", "LV-1025", "LV-1059", "LV-1061", "LV-1062", "LV-1128", "LV-1489"]);
         const localMap = new Map();
         (state.products || []).forEach(lp => {
-          if (lp && lp.id) localMap.set(lp.id, lp);
+          if (lp && lp.id && !REMOVED_LEGACY_IDS.has(lp.id)) localMap.set(lp.id, lp);
         });
 
         const prodMap = new Map();
@@ -46984,10 +46880,11 @@ function loadState() {
   }
 
   // Carga Limpia de Productos Oficiales (619 referencias)
+  const REMOVED_LEGACY_LOAD = new Set(["LV-1008", "LV-1025", "LV-1059", "LV-1061", "LV-1062", "LV-1128", "LV-1489"]);
   const storedProd = localStorage.getItem(STORAGE_KEY_PRODUCTS);
   if (storedProd) {
     try {
-      state.products = JSON.parse(storedProd);
+      state.products = JSON.parse(storedProd).filter(p => p && !REMOVED_LEGACY_LOAD.has(p.id));
     } catch (e) {
       state.products = INITIAL_PRODUCTS.map(p => ({ ...p }));
     }
