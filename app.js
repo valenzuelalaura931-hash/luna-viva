@@ -47661,7 +47661,7 @@ function renderCatalogTable() {
   // Render Tabla (Optimizado con paginación fluida)
   if (tbody) {
     if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:2rem; color:var(--text-muted);">No se encontraron productos que coincidan con la búsqueda.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:2rem; color:var(--text-muted);">No se encontraron productos que coincidan con la búsqueda.</td></tr>`;
     } else {
       const limit = window.catalogDisplayLimit || 80;
       const toDisplay = filtered.slice(0, limit);
@@ -47685,14 +47685,8 @@ function renderCatalogTable() {
             ).join("")}</div>`
           : "";
 
-        const prodImg = getProductImage(p.id);
         return `
           <tr><td><input type="checkbox" class="row-checkbox" data-id="${p.id}"></td>
-            <td style="text-align: center; width: 44px; padding: 4px;">
-              <div class="table-prod-thumb-wrapper" onclick="openPhotoModal('${p.id}')" title="Clic para ver o cambiar foto">
-                <img src="${prodImg}" alt="${p.name}" class="table-prod-thumb" onerror="this.src='https://catalogo-luna-viva.vercel.app/img/Logo%20luna%20sin%20fondo.png'">
-              </div>
-            </td>
             <td><span class="barcode-badge-mono">${p.barcode}</span></td>
             <td>
               <div class="prod-title-group">
@@ -47728,7 +47722,7 @@ function renderCatalogTable() {
       }).join("");
 
       if (filtered.length > limit) {
-        html += `<tr><td colspan="13" style="text-align:center; padding:1.25rem;"><button type="button" class="btn btn-outline-sm" onclick="window.catalogDisplayLimit = (window.catalogDisplayLimit || 80) + 80; renderCatalogTable();">Mostrando ${limit} de ${filtered.length} productos · Cargar más</button></td></tr>`;
+        html += `<tr><td colspan="12" style="text-align:center; padding:1.25rem;"><button type="button" class="btn btn-outline-sm" onclick="window.catalogDisplayLimit = (window.catalogDisplayLimit || 80) + 80; renderCatalogTable();">Mostrando ${limit} de ${filtered.length} productos · Cargar más</button></td></tr>`;
       }
       tbody.innerHTML = html;
     }
