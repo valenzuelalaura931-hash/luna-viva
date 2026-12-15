@@ -159,14 +159,16 @@ def bidirectional_sync_worker():
         save_json_file('sales.json', sales_list)
         save_json_file('recovered_sales.json', sales_list)
 
-        # 4. Sincronizar Cuentas
-        local_acc = {a['id']: a for a in load_json_file('recovered_accounts.json', [])}
-        a_req = urllib.request.Request(f'{SUPABASE_URL}/accounts?select=*&limit=1000', headers=SUPABASE_HEADERS)
+        # 4. Sincronizar Cuentas de mostrador (excluyendo clientes/carritos web)
+        local_acc = {a['id']: a for a in load_json_file('recovered_accounts.json', []) if a.get('channel') not in ('web_customer', 'web_cart')}
+        a_req = urllib.request.Request(f'{SUPABASE_URL}/accounts?or=(channel.is.null,and(channel.neq.web_customer,channel.neq.web_cart))&select=*&limit=1000', headers=SUPABASE_HEADERS)
         with urllib.request.urlopen(a_req, timeout=10) as res:
             cloud_acc_list = json.loads(res.read().decode('utf-8'))
         
         merged_acc = dict(local_acc)
         for ca in cloud_acc_list:
+            if ca.get('channel') in ('web_customer', 'web_cart'):
+                continue
             aid = ca.get('id')
             if aid and aid not in merged_acc:
                 merged_acc[aid] = ca

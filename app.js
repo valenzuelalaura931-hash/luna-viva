@@ -46567,13 +46567,16 @@ async function fetchCloudSync(silent = false) {
       }
     }
 
-    // 4. Obtener cuentas de clientes
-    const resAcc = await fetch(`${SUPABASE_CONFIG.url}/accounts?select=*`, { headers });
+    // 4. Obtener cuentas de clientes de mostrador (excluyendo clientes/carritos web)
+    const resAcc = await fetch(`${SUPABASE_CONFIG.url}/accounts?or=(channel.is.null,and(channel.neq.web_customer,channel.neq.web_cart))&select=*`, { headers });
     if (resAcc.ok) {
       const remoteAcc = await resAcc.json();
-      if (Array.isArray(remoteAcc) && remoteAcc.length > 0) {
-        state.accounts = remoteAcc;
-        try { localStorage.setItem(STORAGE_KEY_ACCOUNTS, JSON.stringify(state.accounts)); } catch (e) { }
+      if (Array.isArray(remoteAcc)) {
+        const posAccounts = remoteAcc.filter(acc => acc && acc.channel !== 'web_customer' && acc.channel !== 'web_cart');
+        if (posAccounts.length > 0) {
+          state.accounts = posAccounts;
+          try { localStorage.setItem(STORAGE_KEY_ACCOUNTS, JSON.stringify(state.accounts)); } catch (e) { }
+        }
       }
     }
 
@@ -50003,7 +50006,10 @@ function loadAccountsState() {
   const stored = localStorage.getItem(STORAGE_KEY_ACCOUNTS);
   if (stored) {
     try {
-      state.accounts = JSON.parse(stored);
+      const parsedAcc = JSON.parse(stored);
+      state.accounts = Array.isArray(parsedAcc)
+        ? parsedAcc.filter(acc => acc && acc.channel !== 'web_customer' && acc.channel !== 'web_cart')
+        : [];
     } catch (e) {
       state.accounts = [];
     }
