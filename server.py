@@ -89,8 +89,10 @@ def bidirectional_sync_worker():
         req = urllib.request.Request(f'{SUPABASE_URL}/products?select=*&limit=2000', headers=SUPABASE_HEADERS)
         with urllib.request.urlopen(req, timeout=10) as res:
             cloud_prods = json.loads(res.read().decode('utf-8'))
-        
-        merged_prods = dict(local_prods)
+
+        cloud_ids = {cp.get('id') for cp in cloud_prods if cp.get('id')}
+        # Respetar eliminaciones en la nube cuando cloud_prods tiene datos válidos
+        merged_prods = {pid: p for pid, p in local_prods.items() if pid in cloud_ids} if cloud_ids else dict(local_prods)
         has_new_cloud_prods = False
         for cp in cloud_prods:
             pid = cp.get('id')
@@ -100,7 +102,7 @@ def bidirectional_sync_worker():
                 merged_prods[pid] = cp
                 has_new_cloud_prods = True
             else:
-                # Actualizar stock si en la nube hubo movimientos
+                # Actualizar si en la nube hubo movimientos o cambios más recientes
                 if cp.get('updated_at') and cp.get('updated_at') > merged_prods[pid].get('updated_at', ''):
                     merged_prods[pid] = cp
                     has_new_cloud_prods = True

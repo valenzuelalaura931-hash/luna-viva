@@ -46166,6 +46166,92 @@ async function processOfflineQueue() {
   } catch (e) { }
 }
 
+const DELETED_PRODUCT_TOMBSTONE_KEY = "LV_DELETED_PRODUCTS_TOMBSTONES";
+const PENDING_CREATE_PRODUCT_KEY = "LV_PENDING_CREATE_IDS";
+const TOMBSTONE_GRACE_MS = 120000;
+
+function readDeletedProductTombstones() {
+  try {
+    const raw = localStorage.getItem(DELETED_PRODUCT_TOMBSTONE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    const now = Date.now();
+    const cleaned = {};
+    let changed = false;
+    Object.keys(parsed || {}).forEach(id => {
+      const entry = parsed[id];
+      if (!entry) { changed = true; return; }
+      if (entry.pending || (now - (entry.ts || 0)) < TOMBSTONE_GRACE_MS) {
+        cleaned[id] = entry;
+      } else {
+        changed = true;
+      }
+    });
+    if (changed) {
+      localStorage.setItem(DELETED_PRODUCT_TOMBSTONE_KEY, JSON.stringify(cleaned));
+    }
+    return cleaned;
+  } catch (e) {
+    return {};
+  }
+}
+
+function markDeletedProductTombstones(ids, pending = true) {
+  try {
+    const list = Array.isArray(ids) ? ids : [ids];
+    const map = readDeletedProductTombstones();
+    const now = Date.now();
+    list.forEach(id => {
+      if (id) map[id] = { ts: now, pending: Boolean(pending) };
+    });
+    localStorage.setItem(DELETED_PRODUCT_TOMBSTONE_KEY, JSON.stringify(map));
+  } catch (e) { }
+}
+
+function finalizeDeletedProductTombstones(ids) {
+  try {
+    const list = Array.isArray(ids) ? ids : [ids];
+    const map = readDeletedProductTombstones();
+    const now = Date.now();
+    list.forEach(id => {
+      if (id) map[id] = { ts: now, pending: false };
+    });
+    localStorage.setItem(DELETED_PRODUCT_TOMBSTONE_KEY, JSON.stringify(map));
+  } catch (e) { }
+}
+
+function readPendingCreateIds() {
+  try {
+    const raw = localStorage.getItem(PENDING_CREATE_PRODUCT_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function markPendingCreateProduct(id) {
+  try {
+    if (!id) return;
+    const set = readPendingCreateIds();
+    set.add(id);
+    localStorage.setItem(PENDING_CREATE_PRODUCT_KEY, JSON.stringify(Array.from(set)));
+  } catch (e) { }
+}
+
+function clearPendingCreateProducts(ids) {
+  try {
+    const list = Array.isArray(ids) ? ids : [ids];
+    const set = readPendingCreateIds();
+    let changed = false;
+    list.forEach(id => {
+      if (set.delete(id)) changed = true;
+    });
+    if (changed) {
+      localStorage.setItem(PENDING_CREATE_PRODUCT_KEY, JSON.stringify(Array.from(set)));
+    }
+  } catch (e) { }
+}
+
 const VALID_SUPABASE_PRODUCT_COLUMNS = new Set([
   'id', 'barcode', 'name', 'category', 'brand',
   'cost', 'price', 'stock', 'minStock', 'location',
@@ -46185,7 +46271,7 @@ function sanitizeProductForSupabase(p) {
   if (clean.cost !== undefined) clean.cost = Number(clean.cost) || 0;
   if (clean.minStock !== undefined) clean.minStock = Number(clean.minStock) || 0;
 
-  // Persistir el campo tone dentro de notes JSON para que no se pierda entre dispositivos
+  // Persistir el campo tone dentro de notes JSON (o limpiarlo si quedó vacío)
   const toneVal = (p.tone || '').toString().trim();
   if (toneVal) {
     let meta = {};
@@ -46196,12 +46282,19 @@ function sanitizeProductForSupabase(p) {
     }
     meta.tone = toneVal;
     clean.notes = JSON.stringify(meta);
+  } else if (typeof clean.notes === 'string' && clean.notes.trim().startsWith('{')) {
+    try {
+      const meta = JSON.parse(clean.notes) || {};
+      if (meta && typeof meta === 'object' && 'tone' in meta) {
+        delete meta.tone;
+        clean.notes = JSON.stringify(meta);
+      }
+    } catch (e) { }
   }
   return clean;
 }
 
 function syncDirectToSupabase(entity, data) {
-  // Pausado preventivamente hasta el 10 de diciembre por cuota de egress en Supabase
   if (SUPABASE_CONFIG.isPaused) return;
   if (typeof navigator !== "undefined" && !navigator.onLine) {
     queueOfflineSync(entity, data);
@@ -46233,7 +46326,9 @@ function syncDirectToSupabase(entity, data) {
           },
           body: JSON.stringify(chunk)
         }).then(res => {
-          if (!res.ok) {
+          if (res.ok) {
+            if (entity === "products") clearPendingCreateProducts(chunk.map(c => c.id));
+          } else {
             res.text().then(errTxt => console.error(`[Supabase Error] ${entity} chunk error:`, errTxt)).catch(() => {});
             queueOfflineSync(entity, chunk);
           }
@@ -46253,6 +46348,7 @@ function syncDirectToSupabase(entity, data) {
         body: JSON.stringify(payload)
       }).then(res => {
         if (res.ok) {
+          if (entity === "products") clearPendingCreateProducts(payload.map(c => c.id));
           const syncIndicator = typeof document !== "undefined" ? document.getElementById("cloud-sync-status") : null;
           if (syncIndicator) {
             const now = new Date();
@@ -46272,16 +46368,37 @@ function syncDirectToSupabase(entity, data) {
   }
 }
 
-function deleteDirectFromSupabase(entity, id) {
+async function deleteDirectFromSupabase(entity, idOrIds) {
+  const ids = (Array.isArray(idOrIds) ? idOrIds : [idOrIds]).filter(Boolean);
+  if (ids.length === 0) return true;
+  if (entity === "products") markDeletedProductTombstones(ids, true);
+
   try {
-    fetch(`${SUPABASE_CONFIG.url}/${entity}?id=eq.${id}`, {
-      method: "DELETE",
-      headers: {
-        "apikey": SUPABASE_CONFIG.key,
-        "Authorization": `Bearer ${SUPABASE_CONFIG.key}`
+    const chunkSize = 80;
+    for (let i = 0; i < ids.length; i += chunkSize) {
+      const batch = ids.slice(i, i + chunkSize);
+      const filter = batch.length === 1
+        ? `id=eq.${encodeURIComponent(batch[0])}`
+        : `id=in.(${batch.map(x => encodeURIComponent(x)).join(",")})`;
+      const res = await fetch(`${SUPABASE_CONFIG.url}/${entity}?${filter}`, {
+        method: "DELETE",
+        headers: {
+          "apikey": SUPABASE_CONFIG.key,
+          "Authorization": `Bearer ${SUPABASE_CONFIG.key}`
+        }
+      });
+      if (!res.ok) {
+        const errTxt = await res.text().catch(() => "");
+        console.error(`[Supabase Delete Error] ${entity}:`, res.status, errTxt);
+        return false;
       }
-    }).catch(() => { });
-  } catch (e) { }
+      if (entity === "products") finalizeDeletedProductTombstones(batch);
+    }
+    return true;
+  } catch (e) {
+    console.warn(`[Supabase Delete Offline] ${entity}:`, e);
+    return false;
+  }
 }
 window.deleteDirectFromSupabase = deleteDirectFromSupabase;
 
@@ -46312,12 +46429,22 @@ async function fetchCloudSync(silent = false) {
   try {
     await processOfflineQueue();
 
+    // Reintentar borrados pendientes antes de descargar productos de la nube
+    const tombstones = readDeletedProductTombstones();
+    const pendingDeletes = Object.keys(tombstones).filter(id => tombstones[id]?.pending);
+    if (pendingDeletes.length > 0) {
+      await deleteDirectFromSupabase("products", pendingDeletes);
+    }
+
+    const activeTombstones = readDeletedProductTombstones();
+    const pendingCreateIds = readPendingCreateIds();
+
     const headers = {
       "apikey": SUPABASE_CONFIG.key,
       "Authorization": `Bearer ${SUPABASE_CONFIG.key}`
     };
 
-    // 1. Obtener productos de la nube con UNIÓN SEGURA (NUNCA borrar productos creados localmente)
+    // 1. Obtener productos de la nube respetando eliminaciones y cambios locales recientes
     const resProd = await fetch(`${SUPABASE_CONFIG.url}/products?select=*&limit=2000`, { headers });
     if (resProd.ok) {
       const remoteProd = await resProd.json();
@@ -46325,7 +46452,9 @@ async function fetchCloudSync(silent = false) {
         const REMOVED_LEGACY_IDS = new Set(["LV-1008", "LV-1025", "LV-1059", "LV-1061", "LV-1062", "LV-1128", "LV-1489"]);
         const localMap = new Map();
         (state.products || []).forEach(lp => {
-          if (lp && lp.id && !REMOVED_LEGACY_IDS.has(lp.id)) localMap.set(lp.id, lp);
+          if (lp && lp.id && !REMOVED_LEGACY_IDS.has(lp.id) && !activeTombstones[lp.id]) {
+            localMap.set(lp.id, lp);
+          }
         });
 
         const initialToneMap = new Map();
@@ -46345,7 +46474,7 @@ async function fetchCloudSync(silent = false) {
 
         const prodMap = new Map();
         remoteProd.forEach(rp => {
-          if (!rp || !rp.id) return;
+          if (!rp || !rp.id || REMOVED_LEGACY_IDS.has(rp.id) || activeTombstones[rp.id]) return;
           const lp = localMap.get(rp.id);
           const remoteTone = extractToneFromNotes(rp.notes);
           const resolvedTone = remoteTone || (lp && lp.tone ? String(lp.tone).trim() : "") || initialToneMap.get(rp.id) || "";
@@ -46362,9 +46491,9 @@ async function fetchCloudSync(silent = false) {
           prodMap.set(rp.id, { ...rp, tone: resolvedTone });
         });
 
-        // UNIÓN SEGURA: Preservar productos locales que aún no existan en la nube
+        // Subir únicamente productos recién creados localmente pendientes de sincronizar
         localMap.forEach((localP, id) => {
-          if (!prodMap.has(id)) {
+          if (!prodMap.has(id) && pendingCreateIds.has(id)) {
             prodMap.set(id, localP);
             syncDirectToSupabase("products", localP);
           }
@@ -47690,7 +47819,7 @@ function renderCatalogTable() {
   // Acción de borrado masivo
   if (bulkDeleteBtn) {
     updateBulkDeleteBtnState();
-    bulkDeleteBtn.onclick = () => {
+    bulkDeleteBtn.onclick = async () => {
       const checked = tbody.querySelectorAll('.row-checkbox:checked');
       if (checked.length === 0) {
         showToast('No hay productos seleccionados. Marca las casillas de los productos que deseas eliminar.', 'info');
@@ -47698,13 +47827,18 @@ function renderCatalogTable() {
       }
       if (!confirm(`¿Eliminar ${checked.length} productos seleccionados del catálogo de Luna Viva?\nEsta acción no se puede deshacer.`)) return;
       const idsToDelete = Array.from(checked).map(cb => cb.dataset.id);
-      idsToDelete.forEach(id => deleteDirectFromSupabase("products", id));
+      markDeletedProductTombstones(idsToDelete, true);
       state.products = state.products.filter(p => !idsToDelete.includes(p.id));
-      saveProducts();
+      saveProducts(false);
+      if (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
+        fetch("/api/save-products", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(state.products) }).catch(() => {});
+      }
       populateBrandFilters();
       updateBadgesAndKPIs();
       renderCatalogTable();
-      showToast(`${idsToDelete.length} productos eliminados correctamente.`, 'success');
+      if (typeof renderKitsView === "function") renderKitsView();
+      const ok = await deleteDirectFromSupabase("products", idsToDelete);
+      showToast(ok ? `${idsToDelete.length} productos eliminados correctamente.` : `${idsToDelete.length} productos eliminados localmente (se sincronizarán al reconectar).`, ok ? 'success' : 'warning');
     };
   }
 }
@@ -47751,7 +47885,7 @@ window.editProduct = function (productId) {
   }
 };
 
-window.deleteProduct = function (productId) {
+window.deleteProduct = async function (productId) {
   const p = state.products.find(item => item.id === productId);
   if (!p) return;
   const affectedKits = !isProductKit(p)
@@ -47761,14 +47895,23 @@ window.deleteProduct = function (productId) {
     ? `\n\n⚠️ Nota: Este producto hace parte de ${affectedKits.length} kit(s): ${affectedKits.map(k => k.name).join(", ")}. Esos kits pasarán a Agotado hasta que los edites.`
     : "";
   if (confirm(`¿Estás segura de eliminar "${getProductDisplayName(p)}" del catálogo de Luna Viva?\nEsta acción no se puede deshacer.${extraWarning}`)) {
-    deleteDirectFromSupabase("products", productId);
+    markDeletedProductTombstones(productId, true);
     state.products = state.products.filter(item => item.id !== productId);
-    saveProducts();
+    saveProducts(false);
+    if (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
+      fetch("/api/save-products", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(state.products) }).catch(() => {});
+    }
     populateBrandFilters();
     updateBadgesAndKPIs();
     renderCatalogTable();
     if (typeof renderKitsView === "function") renderKitsView();
-    showToast(`${isProductKit(p) ? 'Kit eliminado' : 'Producto eliminado'}: ${getProductDisplayName(p)}`, "warning");
+    const ok = await deleteDirectFromSupabase("products", productId);
+    showToast(
+      ok
+        ? `${isProductKit(p) ? 'Kit eliminado' : 'Producto eliminado'}: ${getProductDisplayName(p)}`
+        : `${isProductKit(p) ? 'Kit eliminado' : 'Producto eliminado'} localmente (pendiente nube): ${getProductDisplayName(p)}`,
+      "warning"
+    );
   }
 };
 
@@ -48813,7 +48956,8 @@ function initProductModal() {
           stock,
           minStock,
           location,
-          notes: preservedNotes
+          notes: preservedNotes,
+          updated_at: new Date().toISOString()
         };
         showToast(`Producto actualizado: ${getProductDisplayName(state.products[idx])}`, "success");
         saveProducts(true, state.products[idx]);
@@ -48830,6 +48974,7 @@ function initProductModal() {
         nextIdNum++;
       }
 
+      const nowIso = new Date().toISOString();
       const newProduct = {
         id: `LV-${nextIdNum}`,
         barcode,
@@ -48842,8 +48987,11 @@ function initProductModal() {
         stock,
         minStock,
         location: location || "Boutique",
-        notes
+        notes,
+        created_at: nowIso,
+        updated_at: nowIso
       };
+      markPendingCreateProduct(newProduct.id);
       state.products.unshift(newProduct);
       recordKardexMovement("ENTRADA", newProduct, stock, 0, stock, "Inventario Inicial", "Alta de nuevo producto en catálogo");
       showToast(`✨ Nuevo producto guardado con éxito: ${getProductDisplayName(newProduct)}`, "success");
@@ -49503,6 +49651,7 @@ function initKitModal() {
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString()
       };
+      markPendingCreateProduct(newId);
       state.products.unshift(savedKit);
       showToast(`🎁 Kit creado con éxito: ${savedKit.name} (${savedKit.stock} kits disp.)`, "success");
     }
