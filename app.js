@@ -33637,7 +33637,7 @@ const INITIAL_SALES = [
     "grandTotal": 56000,
     "cashReceived": 56000,
     "cashChange": 0,
-    "notes": "{\"email\":\"lunaviva423@gmail.com\",\"password\":\"lqur@123\",\"name\":\"Laura Rosero\",\"role\":\"admin\",\"updatedAt\":\"2026-11-17T22:51:08.790Z\"}",
+    "notes": "",
     "created_at": "2026-11-17T23:13:05.088441+00:00"
   },
   {
@@ -45817,38 +45817,107 @@ const state = {
 };
 
 // ============================================================================
-// SISTEMA DE CONTROL DE ACCESO, ROLES & LOGIN (LUNA VIVA)
+// SISTEMA DE CONTROL DE ACCESO, ROLES & LOGIN PRIVADO (LUNA VIVA)
 // ============================================================================
 const AUTH_CONFIG = {
-  USERS: {
-    "Laura": {
+  SALT: "LV_INV_2026_AUTH_#91a",
+  PROFILES: [
+    {
       name: "Laura",
       role: "admin",
-      pin: "5924",
       label: "Administración & Finanzas",
-      icon: "👑"
+      icon: "👑",
+      hashes: [
+        "93cf2ed604f586c1443dcbdd68d47e6281d78016fce17fd0337753bd18a8c826",
+        "1d8c689c39a77ab628fc8680131a2c37688953391f6c775c06f16ebdc2f713ee"
+      ]
     },
-    "Colaborador": {
+    {
       name: "Colaborador",
       role: "colaborador",
-      pin: "0000",
       label: "Turno / Mostrador",
-      icon: "💄"
+      icon: "💄",
+      hashes: [
+        "da34dc5194fba6eb62885a1400adb34578f04b6e391ed40ea84feeb4ac86b7e9"
+      ]
     }
-  },
-  STORAGE_KEY_SESSION: "luna_viva_auth_session_v1"
+  ],
+  STORAGE_KEY_SESSION: "luna_viva_auth_session_v2",
+  LEGACY_SESSION_KEY: "luna_viva_auth_session_v1",
+  SESSION_TTL_MS: 12 * 60 * 60 * 1000
 };
 
-let selectedLoginUsername = "Laura";
+function sha256Hex(str) {
+  const utf8 = unescape(encodeURIComponent(String(str)));
+  const words = [];
+  for (let i = 0; i < utf8.length; i++) {
+    words[i >> 2] |= (utf8.charCodeAt(i) & 0xff) << (24 - (i % 4) * 8);
+  }
+  const bitLen = utf8.length * 8;
+  words[bitLen >> 5] |= 0x80 << (24 - (bitLen % 32));
+  words[(((bitLen + 64) >> 9) << 4) + 15] = bitLen;
 
-function openLoginModal(preselectUser = null) {
+  const K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  let H = [
+    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+    0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+  ];
+  const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+
+  for (let i = 0; i < words.length; i += 16) {
+    const w = new Array(64);
+    for (let t = 0; t < 16; t++) w[t] = words[i + t] | 0;
+    for (let t = 16; t < 64; t++) {
+      const s0 = rotr(7, w[t - 15]) ^ rotr(18, w[t - 15]) ^ (w[t - 15] >>> 3);
+      const s1 = rotr(17, w[t - 2]) ^ rotr(19, w[t - 2]) ^ (w[t - 2] >>> 10);
+      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let t = 0; t < 64; t++) {
+      const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+      const ch = (e & f) ^ (~e & g);
+      const temp1 = (h + S1 + ch + K[t] + w[t]) | 0;
+      const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + temp1) | 0;
+      d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+    }
+    H = [
+      (H[0] + a) | 0, (H[1] + b) | 0, (H[2] + c) | 0, (H[3] + d) | 0,
+      (H[4] + e) | 0, (H[5] + f) | 0, (H[6] + g) | 0, (H[7] + h) | 0
+    ];
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
+}
+
+function buildSessionSignature(name, role, issuedAt) {
+  return sha256Hex(`${AUTH_CONFIG.SALT}::SESSION::${name}::${role}::${issuedAt}`);
+}
+
+let lvAppBootstrapped = false;
+let lvFailedAttempts = 0;
+let lvLockoutUntil = 0;
+
+function openLoginModal() {
   const overlay = document.getElementById("login-modal-overlay");
   if (!overlay) return;
 
-  const targetUser = preselectUser || state.activeUser || "Laura";
-  selectedLoginUsername = targetUser in AUTH_CONFIG.USERS ? targetUser : "Laura";
-  updateLoginProfileButtons();
+  const closeBtn = document.getElementById("btn-close-login-modal");
+  if (closeBtn) {
+    closeBtn.style.display = state.currentUser ? "block" : "none";
+  }
 
+  const emailInput = document.getElementById("login-email-input");
   const pinInput = document.getElementById("login-pin-input");
   if (pinInput) {
     pinInput.value = "";
@@ -45864,71 +45933,96 @@ function openLoginModal(preselectUser = null) {
   if (errBanner) errBanner.style.display = "none";
 
   overlay.style.display = "flex";
-  setTimeout(() => pinInput?.focus(), 150);
+  setTimeout(() => (emailInput && !emailInput.value ? emailInput.focus() : pinInput?.focus()), 120);
 }
 window.openLoginModal = openLoginModal;
 
 function closeLoginModal() {
+  if (!state.currentUser) return;
   const overlay = document.getElementById("login-modal-overlay");
   if (overlay) overlay.style.display = "none";
 }
 window.closeLoginModal = closeLoginModal;
 
-function updateLoginProfileButtons() {
-  const btnLaura = document.getElementById("btn-select-laura");
-  const btnColab = document.getElementById("btn-select-colab");
-  const labelText = document.getElementById("login-pin-label-text");
+function loginUser(email, password) {
+  const now = Date.now();
+  const errBanner = document.getElementById("login-error-banner");
+  const errText = document.getElementById("login-error-text");
 
-  if (selectedLoginUsername === "Laura") {
-    btnLaura?.classList.add("active");
-    btnColab?.classList.remove("active");
-    if (labelText) labelText.textContent = "Ingresa el PIN de Laura (5924):";
-  } else {
-    btnColab?.classList.add("active");
-    btnLaura?.classList.remove("active");
-    if (labelText) labelText.textContent = "Ingresa el PIN de Colaborador (0000):";
-  }
-}
-
-function loginUser(username, pin) {
-  const user = AUTH_CONFIG.USERS[username];
-  if (!user) return false;
-
-  const trimmedPin = (pin || "").trim();
-  if (trimmedPin === user.pin) {
-    const session = {
-      name: user.name,
-      role: user.role,
-      loginAt: new Date().toISOString()
-    };
-    try {
-      localStorage.setItem(AUTH_CONFIG.STORAGE_KEY_SESSION, JSON.stringify(session));
-    } catch (e) { }
-
-    closeLoginModal();
-    applyUserRolePermissions(user.name, user.role, true);
-    return true;
-  } else {
-    const errBanner = document.getElementById("login-error-banner");
-    const errText = document.getElementById("login-error-text");
+  if (now < lvLockoutUntil) {
+    const waitSec = Math.ceil((lvLockoutUntil - now) / 1000);
     if (errBanner) {
-      if (errText) errText.textContent = `PIN incorrecto para ${username}. Intenta de nuevo.`;
+      if (errText) errText.textContent = `Demasiados intentos fallidos. Espera ${waitSec}s para intentar de nuevo.`;
       errBanner.style.display = "flex";
       if (window.lucide) lucide.createIcons();
     }
-    const pinInput = document.getElementById("login-pin-input");
-    if (pinInput) {
-      pinInput.value = "";
-      pinInput.focus();
-    }
-    if (state.audio?.playError) state.audio.playError();
     return false;
   }
+
+  const cleanEmail = (email || "").trim().toLowerCase();
+  const cleanPwd = (password || "").trim();
+  const digest = sha256Hex(`${AUTH_CONFIG.SALT}::${cleanEmail}::${cleanPwd}`);
+
+  const matched = AUTH_CONFIG.PROFILES.find(p => p.hashes.includes(digest));
+  if (matched) {
+    lvFailedAttempts = 0;
+    lvLockoutUntil = 0;
+    const issuedAt = now;
+    const session = {
+      name: matched.name,
+      role: matched.role,
+      issuedAt,
+      sig: buildSessionSignature(matched.name, matched.role, issuedAt)
+    };
+    try {
+      localStorage.setItem(AUTH_CONFIG.STORAGE_KEY_SESSION, JSON.stringify(session));
+      localStorage.removeItem(AUTH_CONFIG.LEGACY_SESSION_KEY);
+    } catch (e) { }
+
+    document.body.classList.add("lv-authenticated");
+    applyUserRolePermissions(matched.name, matched.role, true);
+    closeLoginModal();
+
+    if (!lvAppBootstrapped && typeof window.startAuthenticatedApp === "function") {
+      window.startAuthenticatedApp();
+    }
+    return true;
+  }
+
+  lvFailedAttempts += 1;
+  if (lvFailedAttempts >= 5) {
+    lvLockoutUntil = Date.now() + 30000;
+  }
+
+  if (errBanner) {
+    if (errText) {
+      errText.textContent = lvFailedAttempts >= 5
+        ? "Demasiados intentos fallidos. Bloqueado por 30 segundos."
+        : "Correo o contraseña incorrectos. Verifica tus datos.";
+    }
+    errBanner.style.display = "flex";
+    if (window.lucide) lucide.createIcons();
+  }
+  const pinInput = document.getElementById("login-pin-input");
+  if (pinInput) {
+    pinInput.value = "";
+    pinInput.focus();
+  }
+  if (state.audio?.playError) state.audio.playError();
+  return false;
 }
 
 function logoutUser() {
-  const targetUser = state.activeUser === "Laura" ? "Colaborador" : "Laura";
-  openLoginModal(targetUser);
+  try {
+    localStorage.removeItem(AUTH_CONFIG.STORAGE_KEY_SESSION);
+    localStorage.removeItem(AUTH_CONFIG.LEGACY_SESSION_KEY);
+  } catch (e) { }
+  state.currentUser = null;
+  state.activeUser = null;
+  document.body.classList.remove("lv-authenticated", "role-admin", "role-colaborador");
+  const emailInput = document.getElementById("login-email-input");
+  if (emailInput) emailInput.value = "";
+  openLoginModal();
 }
 window.logoutUser = logoutUser;
 
@@ -45960,48 +46054,42 @@ function applyUserRolePermissions(name, role, notify = false) {
   }
 
   if (window.lucide) lucide.createIcons();
-  if (typeof renderCatalogTable === "function") renderCatalogTable();
-  if (typeof updateBadgesAndKPIs === "function") updateBadgesAndKPIs();
+  if (lvAppBootstrapped) {
+    if (typeof renderCatalogTable === "function") renderCatalogTable();
+    if (typeof updateBadgesAndKPIs === "function") updateBadgesAndKPIs();
+  }
 
   if (notify) {
     const roleTitle = role === "admin" ? "Administración" : "Turno Mostrador";
-    showToast(`Turno cambiado a: ${name} (${roleTitle})`, "success");
+    showToast(`Sesión iniciada: ${name} (${roleTitle})`, "success");
     if (state.audio?.playSuccess) state.audio.playSuccess();
   }
 }
 
+function getValidStoredSession() {
+  try {
+    localStorage.removeItem(AUTH_CONFIG.LEGACY_SESSION_KEY);
+    const raw = localStorage.getItem(AUTH_CONFIG.STORAGE_KEY_SESSION);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.name || !parsed.role || !parsed.issuedAt || !parsed.sig) return null;
+    if (Date.now() - Number(parsed.issuedAt) > AUTH_CONFIG.SESSION_TTL_MS) {
+      localStorage.removeItem(AUTH_CONFIG.STORAGE_KEY_SESSION);
+      return null;
+    }
+    const expected = buildSessionSignature(parsed.name, parsed.role, parsed.issuedAt);
+    if (parsed.sig !== expected) {
+      localStorage.removeItem(AUTH_CONFIG.STORAGE_KEY_SESSION);
+      return null;
+    }
+    const validProfile = AUTH_CONFIG.PROFILES.find(p => p.name === parsed.name && p.role === parsed.role);
+    return validProfile ? parsed : null;
+  } catch (e) {
+    return null;
+  }
+}
+
 function initAuthSystem() {
-  document.getElementById("btn-select-laura")?.addEventListener("click", () => {
-    selectedLoginUsername = "Laura";
-    updateLoginProfileButtons();
-    document.getElementById("login-pin-input")?.focus();
-  });
-
-  document.getElementById("btn-select-colab")?.addEventListener("click", () => {
-    selectedLoginUsername = "Colaborador";
-    updateLoginProfileButtons();
-    document.getElementById("login-pin-input")?.focus();
-  });
-
-  document.querySelectorAll(".keypad-btn[data-key]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const pinInput = document.getElementById("login-pin-input");
-      if (pinInput && pinInput.value.length < 8) {
-        pinInput.value += btn.dataset.key;
-      }
-    });
-  });
-
-  document.getElementById("btn-keypad-clear")?.addEventListener("click", () => {
-    const pinInput = document.getElementById("login-pin-input");
-    if (pinInput) pinInput.value = "";
-  });
-
-  document.getElementById("btn-keypad-back")?.addEventListener("click", () => {
-    const pinInput = document.getElementById("login-pin-input");
-    if (pinInput) pinInput.value = pinInput.value.slice(0, -1);
-  });
-
   document.getElementById("btn-toggle-pin-visibility")?.addEventListener("click", () => {
     const pinInput = document.getElementById("login-pin-input");
     if (!pinInput) return;
@@ -46016,8 +46104,9 @@ function initAuthSystem() {
 
   document.getElementById("login-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const pin = document.getElementById("login-pin-input")?.value || "";
-    loginUser(selectedLoginUsername, pin);
+    const email = document.getElementById("login-email-input")?.value || "";
+    const password = document.getElementById("login-pin-input")?.value || "";
+    loginUser(email, password);
   });
 
   document.getElementById("btn-logout")?.addEventListener("click", (e) => {
@@ -46028,10 +46117,10 @@ function initAuthSystem() {
   const userCard = document.querySelector(".user-session-card");
   if (userCard) {
     userCard.style.cursor = "pointer";
-    userCard.setAttribute("title", "Haz clic para cambiar de personal");
+    userCard.setAttribute("title", "Haz clic para cambiar de cuenta");
     userCard.addEventListener("click", (e) => {
       if (e.target.closest("#btn-logout")) return;
-      openLoginModal(state.activeUser === "Laura" ? "Colaborador" : "Laura");
+      openLoginModal();
     });
   }
 
@@ -46043,16 +46132,18 @@ function initAuthSystem() {
     }
   });
 
-  let activeSession = null;
-  try {
-    const stored = localStorage.getItem(AUTH_CONFIG.STORAGE_KEY_SESSION);
-    if (stored) activeSession = JSON.parse(stored);
-  } catch (e) { }
-
-  if (activeSession && activeSession.name && activeSession.role && AUTH_CONFIG.USERS[activeSession.name]) {
+  const activeSession = getValidStoredSession();
+  if (activeSession) {
+    document.body.classList.add("lv-authenticated");
     applyUserRolePermissions(activeSession.name, activeSession.role, false);
+    closeLoginModal();
+    return true;
   } else {
-    applyUserRolePermissions("Laura", "admin", false);
+    state.currentUser = null;
+    state.activeUser = null;
+    document.body.classList.remove("lv-authenticated", "role-admin", "role-colaborador");
+    openLoginModal();
+    return false;
   }
 }
 window.initAuthSystem = initAuthSystem;
@@ -52571,13 +52662,15 @@ function populateBrandFilters() {
 }
 
 // ============================================================================
-// 19. ARRANQUE PRINCIPAL
+// 19. ARRANQUE PRINCIPAL (BLOQUEADO HASTA AUTENTICACIÓN VÁLIDA)
 // ============================================================================
-document.addEventListener("DOMContentLoaded", () => {
+function startAuthenticatedApp() {
+  if (lvAppBootstrapped || !state.currentUser) return;
+  lvAppBootstrapped = true;
+
   loadState();
   initHardwareBarcodeListener();
   initUIEvents();
-  initAuthSystem();
   initPOSSearchAndBarcode();
   initProductModal();
   initKitModal();
@@ -52608,6 +52701,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   window.addEventListener("popstate", (e) => {
+    if (!state.currentUser) return;
     // 1. Si algún modal está visible al dar Atrás, cerrarlo manteniendo el catálogo y sus filtros
     const openModals = Array.from(document.querySelectorAll(".modal")).filter(m => m && m.style.display && m.style.display !== "none");
     if (openModals.length > 0) {
@@ -52626,22 +52720,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Sincronización en tiempo real con Supabase
+  // Sincronización en tiempo real con Supabase (solo con sesión autenticada)
   fetchCloudSync(false);
   setInterval(() => {
-    if (document.visibilityState === "visible") {
+    if (state.currentUser && document.visibilityState === "visible") {
       fetchCloudSync(true);
     }
   }, 8000);
   window.addEventListener("focus", () => {
-    if (document.visibilityState === "visible") fetchCloudSync(true);
+    if (state.currentUser && document.visibilityState === "visible") fetchCloudSync(true);
   });
-  window.addEventListener("online", () => fetchCloudSync(false));
+  window.addEventListener("online", () => {
+    if (state.currentUser) fetchCloudSync(false);
+  });
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") fetchCloudSync(true);
+    if (state.currentUser && document.visibilityState === "visible") fetchCloudSync(true);
   });
 
   console.log("🌸 Luna Viva Inventory System & Cuentas de Clientes Inicializado con éxito.");
+}
+window.startAuthenticatedApp = startAuthenticatedApp;
+
+document.addEventListener("DOMContentLoaded", () => {
+  const isAuthenticated = initAuthSystem();
+  if (window.lucide) lucide.createIcons();
+  if (isAuthenticated) {
+    startAuthenticatedApp();
+  }
 });
 
 window.restoreCatalogFilters = restoreCatalogFilters;
