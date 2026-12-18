@@ -47516,9 +47516,6 @@ function processScannedProduct(product) {
   renderScannedProductCard(product, state.activeMode, qty, prevStock, newStock, reason);
   addRecentScan(product, state.activeMode, qty);
   initProductImages();
-  initPhotoEditorModal();
-  initPhotosManagerEvents();
-  updatePhotosBadge();
   renderCatalogTable();
   renderKardexTable();
 
@@ -47952,9 +47949,6 @@ window.quickAdjustStock = function (productId, delta) {
   recordKardexMovement(type, p, Math.abs(delta), prevStock, newStock, reason);
   saveProducts(true, p);
   initProductImages();
-  initPhotoEditorModal();
-  initPhotosManagerEvents();
-  updatePhotosBadge();
   renderCatalogTable();
   if (typeof renderKitsView === "function") renderKitsView();
   renderKardexTable();
@@ -50963,9 +50957,6 @@ function confirmCheckoutAndExit() {
   saveAccountsState();
   renderPOS();
   initProductImages();
-  initPhotoEditorModal();
-  initPhotosManagerEvents();
-  updatePhotosBadge();
   renderCatalogTable();
   if (typeof renderKitsView === "function") renderKitsView();
   renderKardexTable();
@@ -52544,7 +52535,6 @@ function switchTab(tabId, pushHistory = true) {
     "tab-scanner": "Pistola / Escáner de Código de Barras",
     "tab-catalog": "Catálogo de Productos & Control de Stock",
     "tab-kits": "🎁 Kits & Combos de Inventario",
-    "tab-photos": "📸 Gestor de Fotos & Catálogo Visual",
     "tab-kardex": "Kardex / Historial de Movimientos",
     "tab-barcode-generator": "Impresión de Etiquetas con Código de Barras",
     "tab-analytics": "Métricas, Resumen Financiero & Alertas"
@@ -52680,9 +52670,6 @@ function startAuthenticatedApp() {
   restoreCatalogFilters();
   renderPOS();
   initProductImages();
-  initPhotoEditorModal();
-  initPhotosManagerEvents();
-  updatePhotosBadge();
   renderCatalogTable();
   renderKitsView();
   renderKardexTable();
