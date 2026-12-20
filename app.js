@@ -46211,8 +46211,15 @@ function getDayOfWeekEs(dateInput) {
 const SUPABASE_CONFIG = {
   url: "https://zjwvqwjcmskbavphmvqh.supabase.co/rest/v1",
   key: "sb_publishable_jJiN-s_KiE4k-AdHO03ZAw_smfxh7p1",
-  isPaused: false
+  isPaused: false,
+  quotaBlocked: false
 };
+
+let lvLastProdUpdatedAt = "";
+let lvLastKardexTs = "";
+let lvLastSalesTs = "";
+let lvLastPruneCheckAt = 0;
+let lvLastCloudSyncAt = 0;
 
 function queueOfflineSync(entity, data) {
   // Desactivado mientras Supabase esté en pausa de cuota para proteger el localStorage (límite 5MB)
@@ -46506,11 +46513,16 @@ async function fetchCloudSync(silent = false) {
   }
 
   if (SUPABASE_CONFIG.isPaused) {
-    console.log("[Luna Viva] Modo Local Seguro activo. Supabase pausado hasta el 10 de diciembre.");
+    console.log("[Luna Viva] Modo Local Seguro activo.");
+    return;
+  }
+
+  if (SUPABASE_CONFIG.quotaBlocked && silent) {
     return;
   }
 
   if (isSyncingCloud) return;
+  if (silent && (Date.now() - lvLastCloudSyncAt < 10000)) return;
   isSyncingCloud = true;
 
   if (syncIndicator && !silent) {
@@ -46535,10 +46547,38 @@ async function fetchCloudSync(silent = false) {
       "Authorization": `Bearer ${SUPABASE_CONFIG.key}`
     };
 
-    // 1. Obtener productos de la nube respetando eliminaciones y cambios locales recientes
-    const resProd = await fetch(`${SUPABASE_CONFIG.url}/products?select=*&limit=2000`, { headers });
+    const handleQuota402 = () => {
+      SUPABASE_CONFIG.quotaBlocked = true;
+      if (syncIndicator) {
+        syncIndicator.innerHTML = '🟠 Cuota Nube Agotada (Modo Local)';
+        syncIndicator.title = 'Cuota mensual de Supabase alcanzada (402). Guardando en tu equipo; haz clic para reintentar.';
+      }
+    };
+
+    // 1. Obtener productos de la nube de forma incremental en segundo plano (ahorra ~99% de tráfico)
+    const isDeltaProd = Boolean(silent && lvLastProdUpdatedAt && (state.products || []).length > 0);
+    const prodSelect = "id,barcode,name,category,brand,cost,price,stock,minStock,location,notes,created_at,updated_at";
+    const prodUrl = isDeltaProd
+      ? `${SUPABASE_CONFIG.url}/products?select=${prodSelect}&updated_at=gt.${encodeURIComponent(lvLastProdUpdatedAt)}&limit=500`
+      : `${SUPABASE_CONFIG.url}/products?select=${prodSelect}&limit=2000`;
+
+    const resProd = await fetch(prodUrl, { headers });
+    if (resProd.status === 402) {
+      handleQuota402();
+      return;
+    }
     if (resProd.ok) {
+      SUPABASE_CONFIG.quotaBlocked = false;
       const remoteProd = await resProd.json();
+      let maxProdTs = lvLastProdUpdatedAt;
+      if (Array.isArray(remoteProd)) {
+        remoteProd.forEach(rp => {
+          if (rp?.updated_at && (!maxProdTs || rp.updated_at > maxProdTs)) {
+            maxProdTs = rp.updated_at;
+          }
+        });
+      }
+
       if (Array.isArray(remoteProd) && remoteProd.length > 0) {
         const REMOVED_LEGACY_IDS = new Set(["LV-1008", "LV-1025", "LV-1059", "LV-1061", "LV-1062", "LV-1128", "LV-1489"]);
         const localMap = new Map();
@@ -46563,7 +46603,7 @@ async function fetchCloudSync(silent = false) {
           }
         };
 
-        const prodMap = new Map();
+        const prodMap = isDeltaProd ? new Map(localMap) : new Map();
         remoteProd.forEach(rp => {
           if (!rp || !rp.id || REMOVED_LEGACY_IDS.has(rp.id) || activeTombstones[rp.id]) return;
           const lp = localMap.get(rp.id);
@@ -46603,11 +46643,35 @@ async function fetchCloudSync(silent = false) {
         try { localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(state.products)); } catch (e) { }
         if (typeof renderKitsView === "function" && state.activeTab === "tab-kits") renderKitsView();
       }
+      if (maxProdTs) lvLastProdUpdatedAt = maxProdTs;
     }
 
-    // 2. Obtener movimientos de Kardex (rápido en segundo plano, completo si es inicio)
-    if (silent && state.kardex && state.kardex.length > 0) {
-      const resK = await fetch(`${SUPABASE_CONFIG.url}/kardex?select=*&order=timestamp.desc&limit=50`, { headers });
+    // Chequeo ligero de eliminados remotos solo cada 5 minutos (únicamente columna id)
+    if (isDeltaProd && (Date.now() - lvLastPruneCheckAt > 300000)) {
+      lvLastPruneCheckAt = Date.now();
+      try {
+        const resIds = await fetch(`${SUPABASE_CONFIG.url}/products?select=id&limit=2000`, { headers });
+        if (resIds.ok) {
+          const idRows = await resIds.json();
+          if (Array.isArray(idRows) && idRows.length >= 100) {
+            const remoteIds = new Set(idRows.map(r => r?.id).filter(Boolean));
+            const beforeLen = state.products.length;
+            state.products = state.products.filter(p => remoteIds.has(p.id) || pendingCreateIds.has(p.id));
+            if (state.products.length !== beforeLen) {
+              if (typeof recalculateAllKitsStock === "function") recalculateAllKitsStock();
+              try { localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(state.products)); } catch (e) { }
+            }
+          }
+        }
+      } catch (e) {}
+    } else if (!isDeltaProd) {
+      lvLastPruneCheckAt = Date.now();
+    }
+
+    // 2. Obtener movimientos de Kardex (incremental tras el arranque)
+    if (silent && lvLastKardexTs && state.kardex && state.kardex.length > 0) {
+      const resK = await fetch(`${SUPABASE_CONFIG.url}/kardex?select=*&timestamp=gt.${encodeURIComponent(lvLastKardexTs)}&order=timestamp.desc&limit=50`, { headers });
+      if (resK.status === 402) { handleQuota402(); return; }
       if (resK.ok) {
         const recentK = await resK.json();
         if (Array.isArray(recentK) && recentK.length > 0) {
@@ -46615,29 +46679,34 @@ async function fetchCloudSync(silent = false) {
           recentK.forEach(k => { if (k && k.id) kMap.set(k.id, k); });
           (state.kardex || []).forEach(k => { if (k && k.id && !kMap.has(k.id)) kMap.set(k.id, k); });
           state.kardex = Array.from(kMap.values()).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+          lvLastKardexTs = state.kardex[0]?.timestamp || lvLastKardexTs;
           try { localStorage.setItem(STORAGE_KEY_KARDEX, JSON.stringify(state.kardex)); } catch (e) { }
         }
       }
     } else {
-      let allKardex = [];
-      let kOffset = 0;
-      while (true) {
-        const resK = await fetch(`${SUPABASE_CONFIG.url}/kardex?select=*&order=timestamp.desc&limit=1000&offset=${kOffset}`, { headers });
-        if (!resK.ok) break;
-        const batch = await resK.json();
-        if (!batch || batch.length === 0) break;
-        allKardex = allKardex.concat(batch);
-        if (batch.length < 1000) break;
-        kOffset += 1000;
-      }
-      if (allKardex.length > 0) {
-        state.kardex = allKardex;
-        try { localStorage.setItem(STORAGE_KEY_KARDEX, JSON.stringify(state.kardex)); } catch (e) { }
+      const resK = await fetch(`${SUPABASE_CONFIG.url}/kardex?select=*&order=timestamp.desc&limit=250`, { headers });
+      if (resK.status === 402) { handleQuota402(); return; }
+      if (resK.ok) {
+        const recentK = await resK.json();
+        if (Array.isArray(recentK) && recentK.length > 0) {
+          const kMap = new Map();
+          recentK.forEach(k => { if (k && k.id) kMap.set(k.id, k); });
+          (state.kardex || []).forEach(k => { if (k && k.id && !kMap.has(k.id)) kMap.set(k.id, k); });
+          state.kardex = Array.from(kMap.values()).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+          lvLastKardexTs = state.kardex[0]?.timestamp || lvLastKardexTs;
+          try { localStorage.setItem(STORAGE_KEY_KARDEX, JSON.stringify(state.kardex)); } catch (e) { }
+        }
       }
     }
 
-    // 3. Obtener ventas con unión segura para nunca perder ventas locales
-    const resSales = await fetch(`${SUPABASE_CONFIG.url}/sales?select=*&order=timestamp.desc&limit=2000`, { headers });
+    // 3. Obtener ventas (incremental tras el arranque; antes bajaba 2,000 tickets completos cada 8s)
+    const isDeltaSales = Boolean(silent && lvLastSalesTs && (state.salesHistory || []).length > 0);
+    const salesUrl = isDeltaSales
+      ? `${SUPABASE_CONFIG.url}/sales?select=*&timestamp=gt.${encodeURIComponent(lvLastSalesTs)}&order=timestamp.desc&limit=50`
+      : `${SUPABASE_CONFIG.url}/sales?select=*&order=timestamp.desc&limit=250`;
+
+    const resSales = await fetch(salesUrl, { headers });
+    if (resSales.status === 402) { handleQuota402(); return; }
     if (resSales.ok) {
       const remoteSales = await resSales.json();
       if (Array.isArray(remoteSales) && remoteSales.length > 0) {
@@ -46648,13 +46717,16 @@ async function fetchCloudSync(silent = false) {
         (state.salesHistory || []).forEach(s => {
           if (s && s.id && !salesMap.has(s.id)) {
             salesMap.set(s.id, s);
-            syncDirectToSupabase("sales", s);
+            if (!isDeltaSales) syncDirectToSupabase("sales", s);
           }
         });
         state.salesHistory = Array.from(salesMap.values()).sort((a, b) => {
           return new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime();
         });
+        lvLastSalesTs = state.salesHistory[0]?.timestamp || lvLastSalesTs;
         try { localStorage.setItem(STORAGE_KEY_SALES, JSON.stringify(state.salesHistory)); } catch (e) { }
+      } else if (!lvLastSalesTs && (state.salesHistory || []).length > 0) {
+        lvLastSalesTs = state.salesHistory[0]?.timestamp || "";
       }
     }
 
@@ -46715,6 +46787,7 @@ async function fetchCloudSync(silent = false) {
       syncIndicator.title = `Sincronizado con Supabase (${timeStr}). Haz clic para refrescar ahora.`;
     }
 
+    lvLastCloudSyncAt = Date.now();
     if (!silent) console.log("[Supabase Sync] ✓ Nube sincronizada con éxito en tiempo real.");
   } catch (err) {
     console.warn("[Supabase Sync] Error sincronizando:", err);
@@ -52707,18 +52780,21 @@ function startAuthenticatedApp() {
     }
   });
 
-  // Sincronización en tiempo real con Supabase (solo con sesión autenticada)
+  // Sincronización en tiempo real incremental con Supabase (gasta ~99% menos cuota)
   fetchCloudSync(false);
   setInterval(() => {
     if (state.currentUser && document.visibilityState === "visible") {
       fetchCloudSync(true);
     }
-  }, 8000);
+  }, 25000);
   window.addEventListener("focus", () => {
     if (state.currentUser && document.visibilityState === "visible") fetchCloudSync(true);
   });
   window.addEventListener("online", () => {
-    if (state.currentUser) fetchCloudSync(false);
+    if (state.currentUser) {
+      SUPABASE_CONFIG.quotaBlocked = false;
+      fetchCloudSync(false);
+    }
   });
   document.addEventListener("visibilitychange", () => {
     if (state.currentUser && document.visibilityState === "visible") fetchCloudSync(true);
