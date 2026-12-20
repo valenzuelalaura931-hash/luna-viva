@@ -46209,8 +46209,8 @@ function getDayOfWeekEs(dateInput) {
 // CONFIGURACIÓN SUPABASE & PERSISTENCIA NUBE RESILIENTE
 // ============================================================================
 const SUPABASE_CONFIG = {
-  url: "https://zjwvqwjcmskbavphmvqh.supabase.co/rest/v1",
-  key: "sb_publishable_jJiN-s_KiE4k-AdHO03ZAw_smfxh7p1",
+  url: "https://pflxpwdpbrkzffmzjvxu.supabase.co/rest/v1",
+  key: "sb_publishable_Lywvh935jLFkXbx1QGNSUw_du5ewL5k",
   isPaused: false,
   quotaBlocked: false
 };
