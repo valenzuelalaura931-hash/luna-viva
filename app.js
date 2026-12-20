@@ -46967,7 +46967,7 @@ function openTonePickerModal(matches, barcode, onSelect) {
 // MOTOR DE KITS & COMBOS (STOCK DINÁMICO DESDE PRODUCTOS POR UNIDAD)
 // ============================================================================
 function isProductKit(p) {
-  return Boolean(p && (p.isKit === true || (Array.isArray(p.kitItems) && p.kitItems.length > 0)));
+  return Boolean(p && Array.isArray(p.kitItems) && p.kitItems.length > 0);
 }
 window.isProductKit = isProductKit;
 
@@ -46994,21 +46994,27 @@ function hydrateKitsFromNotes(productsList) {
       try { meta = JSON.parse(p.notes); } catch (e) { meta = null; }
     }
 
-    if (meta && (meta.isKit === true || (Array.isArray(meta.kitItems) && meta.kitItems.length > 0))) {
+    const metaItems = meta && Array.isArray(meta.kitItems) ? normalizeKitItems(meta.kitItems) : [];
+    const prodItems = Array.isArray(p.kitItems) ? normalizeKitItems(p.kitItems) : [];
+    const resolvedItems = prodItems.length > 0 ? prodItems : metaItems;
+
+    // Solo es Kit armado si realmente tiene componentes creados desde Kits & Combos
+    if (resolvedItems.length > 0) {
       p.isKit = true;
-      p.kitItems = normalizeKitItems(p.kitItems && p.kitItems.length > 0 ? p.kitItems : meta.kitItems);
-      hydrated++;
-    } else if (p.isKit === true && Array.isArray(p.kitItems)) {
-      p.kitItems = normalizeKitItems(p.kitItems);
-      // Asegurar persistencia en notes JSON para compatibilidad con Supabase
-      const nextMeta = meta ? { ...meta } : {};
-      if (!meta && typeof p.notes === "string" && p.notes.trim()) {
-        nextMeta.userNote = p.notes.trim();
+      p.kitItems = resolvedItems;
+      if (!meta || meta.isKit !== true || !Array.isArray(meta.kitItems) || meta.kitItems.length === 0) {
+        const nextMeta = meta ? { ...meta } : {};
+        if (!meta && typeof p.notes === "string" && p.notes.trim()) {
+          nextMeta.userNote = p.notes.trim();
+        }
+        nextMeta.isKit = true;
+        nextMeta.kitItems = p.kitItems;
+        p.notes = JSON.stringify(nextMeta);
       }
-      nextMeta.isKit = true;
-      nextMeta.kitItems = p.kitItems;
-      p.notes = JSON.stringify(nextMeta);
       hydrated++;
+    } else {
+      p.isKit = false;
+      delete p.kitItems;
     }
   }
   return hydrated;
