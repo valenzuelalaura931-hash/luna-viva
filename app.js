@@ -46350,6 +46350,61 @@ function clearPendingCreateProducts(ids) {
   } catch (e) { }
 }
 
+const REVOKED_SALE_IDS = new Set(["TKT-880384"]);
+const REVOKED_KARDEX_IDS = new Set(["K-880311", "K-880332", "K-880352"]);
+const DELETED_SALES_KEY = "luna_viva_deleted_sales_v1";
+const PENDING_SALE_SYNC_KEY = "luna_viva_pending_sales_v1";
+
+function readDeletedSaleIds() {
+  try {
+    const raw = localStorage.getItem(DELETED_SALES_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    const set = new Set(Array.isArray(arr) ? arr : []);
+    REVOKED_SALE_IDS.forEach(id => set.add(id));
+    return set;
+  } catch (e) {
+    return new Set(REVOKED_SALE_IDS);
+  }
+}
+
+function markDeletedSaleId(id) {
+  try {
+    if (!id) return;
+    const set = readDeletedSaleIds();
+    set.add(id);
+    localStorage.setItem(DELETED_SALES_KEY, JSON.stringify(Array.from(set)));
+  } catch (e) { }
+}
+
+function readPendingSaleSyncIds() {
+  try {
+    const raw = localStorage.getItem(PENDING_SALE_SYNC_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function markPendingSaleSync(ids) {
+  try {
+    const list = Array.isArray(ids) ? ids : [ids];
+    const set = readPendingSaleSyncIds();
+    list.forEach(id => { if (id) set.add(id); });
+    localStorage.setItem(PENDING_SALE_SYNC_KEY, JSON.stringify(Array.from(set)));
+  } catch (e) { }
+}
+
+function clearPendingSaleSync(ids) {
+  try {
+    const list = Array.isArray(ids) ? ids : [ids];
+    const set = readPendingSaleSyncIds();
+    let changed = false;
+    list.forEach(id => { if (set.delete(id)) changed = true; });
+    if (changed) localStorage.setItem(PENDING_SALE_SYNC_KEY, JSON.stringify(Array.from(set)));
+  } catch (e) { }
+}
+
 const VALID_SUPABASE_PRODUCT_COLUMNS = new Set([
   'id', 'barcode', 'name', 'category', 'brand',
   'cost', 'price', 'stock', 'minStock', 'location',
@@ -46394,6 +46449,10 @@ function sanitizeProductForSupabase(p) {
 
 function syncDirectToSupabase(entity, data) {
   if (SUPABASE_CONFIG.isPaused) return;
+  if (entity === "sales") {
+    const itemsList = Array.isArray(data) ? data : [data];
+    markPendingSaleSync(itemsList.map(x => x?.id));
+  }
   if (typeof navigator !== "undefined" && !navigator.onLine) {
     queueOfflineSync(entity, data);
     return;
@@ -46426,6 +46485,7 @@ function syncDirectToSupabase(entity, data) {
         }).then(res => {
           if (res.ok) {
             if (entity === "products") clearPendingCreateProducts(chunk.map(c => c.id));
+            if (entity === "sales") clearPendingSaleSync(chunk.map(c => c.id));
           } else {
             res.text().then(errTxt => console.error(`[Supabase Error] ${entity} chunk error:`, errTxt)).catch(() => {});
             queueOfflineSync(entity, chunk);
@@ -46447,6 +46507,7 @@ function syncDirectToSupabase(entity, data) {
       }).then(res => {
         if (res.ok) {
           if (entity === "products") clearPendingCreateProducts(payload.map(c => c.id));
+          if (entity === "sales") clearPendingSaleSync(payload.map(c => c.id));
           const syncIndicator = typeof document !== "undefined" ? document.getElementById("cloud-sync-status") : null;
           if (syncIndicator) {
             const now = new Date();
@@ -46676,8 +46737,8 @@ async function fetchCloudSync(silent = false) {
         const recentK = await resK.json();
         if (Array.isArray(recentK) && recentK.length > 0) {
           const kMap = new Map();
-          recentK.forEach(k => { if (k && k.id) kMap.set(k.id, k); });
-          (state.kardex || []).forEach(k => { if (k && k.id && !kMap.has(k.id)) kMap.set(k.id, k); });
+          recentK.forEach(k => { if (k && k.id && !REVOKED_KARDEX_IDS.has(k.id)) kMap.set(k.id, k); });
+          (state.kardex || []).forEach(k => { if (k && k.id && !REVOKED_KARDEX_IDS.has(k.id) && !kMap.has(k.id)) kMap.set(k.id, k); });
           state.kardex = Array.from(kMap.values()).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
           lvLastKardexTs = state.kardex[0]?.timestamp || lvLastKardexTs;
           try { localStorage.setItem(STORAGE_KEY_KARDEX, JSON.stringify(state.kardex)); } catch (e) { }
@@ -46689,9 +46750,17 @@ async function fetchCloudSync(silent = false) {
       if (resK.ok) {
         const recentK = await resK.json();
         if (Array.isArray(recentK) && recentK.length > 0) {
+          const oldestKTs = recentK.reduce((min, k) => {
+            const t = k?.timestamp ? new Date(k.timestamp).getTime() : Infinity;
+            return t < min ? t : min;
+          }, Infinity);
           const kMap = new Map();
-          recentK.forEach(k => { if (k && k.id) kMap.set(k.id, k); });
-          (state.kardex || []).forEach(k => { if (k && k.id && !kMap.has(k.id)) kMap.set(k.id, k); });
+          recentK.forEach(k => { if (k && k.id && !REVOKED_KARDEX_IDS.has(k.id)) kMap.set(k.id, k); });
+          (state.kardex || []).forEach(k => {
+            if (!k || !k.id || REVOKED_KARDEX_IDS.has(k.id) || kMap.has(k.id)) return;
+            const kt = k.timestamp ? new Date(k.timestamp).getTime() : 0;
+            if (kt < oldestKTs) kMap.set(k.id, k);
+          });
           state.kardex = Array.from(kMap.values()).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
           lvLastKardexTs = state.kardex[0]?.timestamp || lvLastKardexTs;
           try { localStorage.setItem(STORAGE_KEY_KARDEX, JSON.stringify(state.kardex)); } catch (e) { }
@@ -46709,15 +46778,29 @@ async function fetchCloudSync(silent = false) {
     if (resSales.status === 402) { handleQuota402(); return; }
     if (resSales.ok) {
       const remoteSales = await resSales.json();
+      const deletedSalesSet = readDeletedSaleIds();
+      const pendingSalesSet = readPendingSaleSyncIds();
       if (Array.isArray(remoteSales) && remoteSales.length > 0) {
+        const oldestSaleTs = !isDeltaSales
+          ? remoteSales.reduce((min, s) => {
+              const t = s?.timestamp ? new Date(s.timestamp).getTime() : Infinity;
+              return t < min ? t : min;
+            }, Infinity)
+          : Infinity;
         const salesMap = new Map();
         remoteSales.forEach(s => {
-          if (s && s.id) salesMap.set(s.id, s);
+          if (s && s.id && !deletedSalesSet.has(s.id)) salesMap.set(s.id, s);
         });
         (state.salesHistory || []).forEach(s => {
-          if (s && s.id && !salesMap.has(s.id)) {
+          if (!s || !s.id || deletedSalesSet.has(s.id) || salesMap.has(s.id)) return;
+          if (isDeltaSales) {
             salesMap.set(s.id, s);
-            if (!isDeltaSales) syncDirectToSupabase("sales", s);
+            return;
+          }
+          const st = s.timestamp ? new Date(s.timestamp).getTime() : 0;
+          if (st < oldestSaleTs || pendingSalesSet.has(s.id)) {
+            salesMap.set(s.id, s);
+            if (pendingSalesSet.has(s.id)) syncDirectToSupabase("sales", s);
           }
         });
         state.salesHistory = Array.from(salesMap.values()).sort((a, b) => {
@@ -47229,12 +47312,12 @@ function loadState() {
   const storedKardex = localStorage.getItem(STORAGE_KEY_KARDEX);
   if (storedKardex) {
     try {
-      state.kardex = JSON.parse(storedKardex);
+      state.kardex = JSON.parse(storedKardex).filter(k => k && !REVOKED_KARDEX_IDS.has(k.id));
     } catch (e) {
-      state.kardex = INITIAL_KARDEX.map(k => ({ ...k }));
+      state.kardex = INITIAL_KARDEX.filter(k => k && !REVOKED_KARDEX_IDS.has(k.id)).map(k => ({ ...k }));
     }
   } else {
-    state.kardex = INITIAL_KARDEX.map(k => ({ ...k }));
+    state.kardex = INITIAL_KARDEX.filter(k => k && !REVOKED_KARDEX_IDS.has(k.id)).map(k => ({ ...k }));
   }
 
   // Migración automática segura de tonos ("... tono X" -> campo tone) sin perder stocks ni datos
@@ -50198,12 +50281,17 @@ function loadAccountsState() {
     } catch (e) { }
   }
 
-  // Fusión con INITIAL_SALES
+  // Fusión con INITIAL_SALES excluyendo ventas anuladas/revocadas
+  const deletedSalesSet = readDeletedSaleIds();
   const salesMap = new Map();
   if (typeof INITIAL_SALES !== 'undefined' && Array.isArray(INITIAL_SALES)) {
-    INITIAL_SALES.forEach(s => salesMap.set(s.id, { ...s }));
+    INITIAL_SALES.forEach(s => {
+      if (s && s.id && !deletedSalesSet.has(s.id)) salesMap.set(s.id, { ...s });
+    });
   }
-  localSales.forEach(s => salesMap.set(s.id, { ...s }));
+  localSales.forEach(s => {
+    if (s && s.id && !deletedSalesSet.has(s.id)) salesMap.set(s.id, { ...s });
+  });
 
   state.salesHistory = Array.from(salesMap.values()).sort((a, b) => {
     return new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime();
@@ -51220,10 +51308,105 @@ function renderSaleRowHTML(s) {
         <button type="button" class="btn-action-icon" title="Editar venta (teléfono, clienta, pago)" onclick="openEditSaleModal('${s.id}')"><i data-lucide="pencil"></i></button>
         <button type="button" class="btn-action-icon" title="Ver e imprimir comprobante" onclick="reprintTicket('${s.id}')"><i data-lucide="printer"></i></button>
         <button type="button" class="btn-action-icon" title="Enviar por WhatsApp" onclick="resendWhatsApp('${s.id}')"><i data-lucide="message-circle"></i></button>
+        <button type="button" class="btn-action-icon danger" title="Anular venta y devolver stock" onclick="cancelAndRevertSale('${s.id}')"><i data-lucide="rotate-ccw"></i></button>
       </td>
     </tr>
   `;
 }
+
+window.cancelAndRevertSale = async function (ticketId) {
+  const sale = state.salesHistory.find(s => s.id === ticketId);
+  if (!sale) {
+    showToast("No se encontró la venta " + ticketId, "error");
+    return;
+  }
+
+  const okConfirm = confirm(
+    `¿Deseas anular y revertir la cuenta ${sale.id} (${sale.customerName || 'Cliente Mostrador'} · ${formatCOP(sale.grandTotal || 0)})?\n\n` +
+    `Esto eliminará el ticket del historial y devolverá las unidades disponibles al inventario.`
+  );
+  if (!okConfirm) return;
+
+  const modifiedMap = new Map();
+  const items = Array.isArray(sale.items) ? sale.items : [];
+  for (const item of items) {
+    const prod = state.products.find(p => p.id === item.productId);
+    const qty = Math.max(1, Number(item.quantity) || 1);
+    if (!prod) continue;
+
+    if (isProductKit(prod)) {
+      const kitInfo = getKitComponentsInfo(prod);
+      kitInfo.items.forEach(comp => {
+        if (!comp.product) return;
+        const restoreQty = comp.qty * qty;
+        const prevCompStock = Number(comp.product.stock) || 0;
+        const newCompStock = prevCompStock + restoreQty;
+        comp.product.stock = newCompStock;
+        comp.product.updated_at = new Date().toISOString();
+        modifiedMap.set(comp.product.id, comp.product);
+
+        recordKardexMovement(
+          "ENTRADA",
+          comp.product,
+          restoreQty,
+          prevCompStock,
+          newCompStock,
+          `Anulación Venta ${sale.id} (${sale.customerName || 'Cliente'})`,
+          `Devolución Kit "${getProductDisplayName(prod)}" (x${qty})`
+        );
+      });
+      prod.updated_at = new Date().toISOString();
+      modifiedMap.set(prod.id, prod);
+    } else {
+      const prevStock = Number(prod.stock) || 0;
+      const newStock = prevStock + qty;
+      prod.stock = newStock;
+      prod.updated_at = new Date().toISOString();
+      modifiedMap.set(prod.id, prod);
+
+      recordKardexMovement(
+        "ENTRADA",
+        prod,
+        qty,
+        prevStock,
+        newStock,
+        `Anulación Venta ${sale.id} (${sale.customerName || 'Cliente'})`,
+        `Devolución al inventario (${sale.paymentMethod || 'Efectivo'})`
+      );
+    }
+  }
+
+  const recalculatedKits = recalculateAllKitsStock();
+  recalculatedKits.forEach(k => {
+    k.updated_at = new Date().toISOString();
+    modifiedMap.set(k.id, k);
+  });
+  const modifiedProds = Array.from(modifiedMap.values());
+
+  markDeletedSaleId(sale.id);
+  clearPendingSaleSync(sale.id);
+  state.salesHistory = state.salesHistory.filter(s => s.id !== sale.id);
+  saveSalesHistory(false);
+  saveProducts(true, modifiedProds.length > 0 ? modifiedProds : null);
+
+  const okRemote = await deleteDirectFromSupabase("sales", sale.id);
+
+  renderPOS();
+  renderCatalogTable();
+  if (typeof renderKitsView === "function") renderKitsView();
+  renderKardexTable();
+  renderSalesHistoryView();
+  if (typeof renderMonthlyHistoryView === "function") renderMonthlyHistoryView();
+  if (typeof renderMonthlyDetailTable === "function") renderMonthlyDetailTable();
+  updateSalesHistoryBadge();
+
+  showToast(
+    okRemote
+      ? `Cuenta ${sale.id} anulada y stock restaurado.`
+      : `Cuenta ${sale.id} anulada localmente (revisa conexión a la nube).`,
+    okRemote ? "success" : "warning"
+  );
+};
 
 // ----------------------------------------------------------------------------
 // VISTA DE HISTORIAL DE SALIDAS DEL DÍA & APARTADO DEL MES
