@@ -47972,9 +47972,9 @@ function renderCatalogTable() {
             <td>${p.tone ? `<span class="badge-tone">${p.tone}</span>` : `<span style="color:var(--text-muted); font-size:0.78rem;">—</span>`}</td>
             <td><span class="badge-tag">${p.category}</span></td>
             <td><span class="badge-tag badge-brand">${p.brand}</span></td>
-            <td>${formatCOP(p.cost)}</td>
+            <td class="admin-only-col">${formatCOP(p.cost)}</td>
             <td><strong>${formatCOP(p.price)}</strong></td>
-            <td><span style="color:var(--success); font-weight:700;">${margin}%</span></td>
+            <td class="admin-only-col"><span style="color:var(--success); font-weight:700;">${margin}%</span></td>
             <td><span class="badge-stock ${stockClass}">${stockLabel}</span></td>
             <td>${p.stock > p.minStock ? '<span style="color:var(--success); font-size:0.75rem;">● Óptimo</span>' : (p.stock <= 0 ? '<span style="color:var(--danger); font-size:0.75rem;">● Agotado</span>' : '<span style="color:var(--warning); font-size:0.75rem;">▲ Reponer</span>')}</td>
             <td>
