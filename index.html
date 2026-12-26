@@ -174,7 +174,7 @@
                   <i data-lucide="receipt"></i> <span>Historial del Día</span>
                   <span class="badge-count-sm" id="badge-history-count">0</span>
                 </button>
-                <button type="button" class="btn-toggle" id="btn-pos-view-monthly">
+                <button type="button" class="btn-toggle admin-only-field" id="btn-pos-view-monthly">
                   <i data-lucide="calendar"></i> <span>Historial del Mes</span>
                 </button>
               </div>
@@ -366,13 +366,13 @@
                 <button type="button" class="btn-date-preset active" id="btn-date-today" data-mode="today">
                   <i data-lucide="sun"></i> <span>Hoy</span>
                 </button>
-                <button type="button" class="btn-date-preset" id="btn-date-yesterday" data-mode="yesterday">
+                <button type="button" class="btn-date-preset admin-only-field" id="btn-date-yesterday" data-mode="yesterday">
                   <i data-lucide="history"></i> <span>Ayer</span>
                 </button>
-                <button type="button" class="btn-date-preset" id="btn-date-all" data-mode="all">
+                <button type="button" class="btn-date-preset admin-only-field" id="btn-date-all" data-mode="all">
                   <i data-lucide="layers"></i> <span>Todas</span>
                 </button>
-                <div class="date-picker-inline">
+                <div class="date-picker-inline admin-only-field">
                   <label for="pos-history-date-picker"><i data-lucide="calendar"></i></label>
                   <input type="date" id="pos-history-date-picker" title="Seleccionar un día específico">
                 </div>
@@ -444,7 +444,7 @@
           </div>
 
           <!-- CONTENIDO 3: APARTADO DE HISTORIAL DEL MES -->
-          <div id="pos-view-monthly-container" class="pos-monthly-container" style="display: none;">
+          <div id="pos-view-monthly-container" class="pos-monthly-container admin-only-card" style="display: none;">
             <!-- Header con Selector de Mes y Navegación -->
             <div class="pos-monthly-header-card">
               <div class="monthly-header-info">
@@ -2093,7 +2093,7 @@
 
   <!-- SCRIPT PRINCIPAL -->
   <script src="product-images.js?v=20261114_multi_v5"></script>
-  <script src="app.js?v=20261220_kits_v6"></script>
+  <script src="app.js?v=20261226_role_v7"></script>
 </body>
 
 </html>

@@ -46053,10 +46053,31 @@ function applyUserRolePermissions(name, role, notify = false) {
     checkoutUserSelect.value = name;
   }
 
+  // En perfil colaborador no se muestran métricas del mes ni totales, solo las del día en curso
+  if (role === "colaborador") {
+    state.historyDateMode = "today";
+    if (state.activePOSView === "monthly") {
+      state.activePOSView = "active";
+      document.getElementById("btn-pos-view-monthly")?.classList.remove("active");
+      document.getElementById("btn-pos-view-history")?.classList.remove("active");
+      document.getElementById("btn-pos-view-active")?.classList.add("active");
+      const containerActive = document.getElementById("pos-view-active-container");
+      const containerHistory = document.getElementById("pos-view-history-container");
+      const containerMonthly = document.getElementById("pos-view-monthly-container");
+      if (containerActive) containerActive.style.display = "grid";
+      if (containerHistory) containerHistory.style.display = "none";
+      if (containerMonthly) containerMonthly.style.display = "none";
+    }
+  }
+
   if (window.lucide) lucide.createIcons();
   if (lvAppBootstrapped) {
     if (typeof renderCatalogTable === "function") renderCatalogTable();
     if (typeof updateBadgesAndKPIs === "function") updateBadgesAndKPIs();
+    if (typeof updateSalesHistoryBadge === "function") updateSalesHistoryBadge();
+    if (state.activePOSView === "history" && typeof renderSalesHistoryView === "function") {
+      renderSalesHistoryView();
+    }
   }
 
   if (notify) {
@@ -50355,7 +50376,12 @@ function updateOpenAccountsBadge() {
 function updateSalesHistoryBadge() {
   const badge = document.getElementById("badge-history-count");
   if (badge) {
-    badge.textContent = state.salesHistory.length;
+    if (state.currentUser?.role === "colaborador") {
+      const todayKey = getLocalDateKey(new Date());
+      badge.textContent = state.salesHistory.filter(s => getLocalDateKey(s.timestamp) === todayKey).length;
+    } else {
+      badge.textContent = state.salesHistory.length;
+    }
   }
 }
 
@@ -51415,6 +51441,10 @@ function renderSalesHistoryView() {
   const tbody = document.getElementById("pos-history-table-body");
   if (!tbody) return;
 
+  if (state.currentUser?.role === "colaborador") {
+    state.historyDateMode = "today";
+  }
+
   const searchInput = document.getElementById("pos-history-search");
   const filterMethod = document.getElementById("pos-history-filter-method");
   const datePicker = document.getElementById("pos-history-date-picker");
@@ -51512,6 +51542,7 @@ function renderSalesHistoryView() {
 // APARTADO: HISTORIAL DEL MES (CONSOLIDADO MENSUAL & KPIs)
 // ----------------------------------------------------------------------------
 function renderMonthlyHistoryView() {
+  if (state.currentUser?.role === "colaborador") return;
   const container = document.getElementById("pos-view-monthly-container");
   if (!container) return;
 
@@ -51783,6 +51814,7 @@ function renderMonthlyDetailTable(monthSalesInput = null) {
 }
 
 window.viewSpecificDayHistory = function (dateKey) {
+  if (state.currentUser?.role === "colaborador") return;
   state.activePOSView = "history";
   state.historyDateMode = "custom";
   state.historyCustomDate = dateKey;
@@ -52060,7 +52092,8 @@ function saveEditedSale(e) {
 window.saveEditedSale = saveEditedSale;
 
 function exportSalesCSV() {
-  const targetDateKey = state.historyDateMode === "today" ? getLocalDateKey(new Date()) : (state.historyDateMode === "yesterday" ? getLocalDateKey(Date.now() - 86400000) : (state.historyDateMode === "custom" ? state.historyCustomDate : null));
+  const effectiveMode = state.currentUser?.role === "colaborador" ? "today" : state.historyDateMode;
+  const targetDateKey = effectiveMode === "today" ? getLocalDateKey(new Date()) : (effectiveMode === "yesterday" ? getLocalDateKey(Date.now() - 86400000) : (effectiveMode === "custom" ? state.historyCustomDate : null));
   const toExport = targetDateKey ? state.salesHistory.filter(s => getLocalDateKey(s.timestamp) === targetDateKey) : state.salesHistory;
 
   if (toExport.length === 0) {
@@ -52512,6 +52545,7 @@ function initUIEvents() {
   });
 
   btnViewMonthly?.addEventListener("click", () => {
+    if (state.currentUser?.role === "colaborador") return;
     state.activePOSView = "monthly";
     btnViewMonthly.classList.add("active");
     btnViewActive?.classList.remove("active");
@@ -52709,14 +52743,17 @@ function initUIEvents() {
     renderSalesHistoryView();
   });
   document.getElementById("btn-date-yesterday")?.addEventListener("click", () => {
+    if (state.currentUser?.role === "colaborador") return;
     state.historyDateMode = "yesterday";
     renderSalesHistoryView();
   });
   document.getElementById("btn-date-all")?.addEventListener("click", () => {
+    if (state.currentUser?.role === "colaborador") return;
     state.historyDateMode = "all";
     renderSalesHistoryView();
   });
   document.getElementById("pos-history-date-picker")?.addEventListener("change", (e) => {
+    if (state.currentUser?.role === "colaborador") return;
     if (e.target.value) {
       state.historyDateMode = "custom";
       state.historyCustomDate = e.target.value;
